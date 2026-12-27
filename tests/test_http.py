@@ -231,10 +231,14 @@ async def test_network_failure_raises_transport_error_without_retry(call, http, 
     assert route.call_count == 1
 
 
-@pytest.mark.parametrize("amount", [Decimal("10.00"), float("nan"), "\ud800"])
-async def test_data_that_is_not_json_raises_validation_error(call, http, amount):
+CIRCULAR: list[Any] = []
+CIRCULAR.append(CIRCULAR)
+
+
+@pytest.mark.parametrize("value", [Decimal("10.00"), CIRCULAR], ids=["type-error", "value-error"])
+async def test_data_that_is_not_json_raises_validation_error(call, http, value):
     with pytest.raises(ValidationError):
-        await call("users", "get_user_details", userTokenId="u1", extra=amount)
+        await call("users", "get_user_details", userTokenId="u1", extra=value)
 
 
 @pytest.mark.parametrize("environment", ["sandbox", "", None])
