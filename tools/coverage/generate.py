@@ -22,6 +22,7 @@ REFERENCES = {"main": "main/indexMain_v1_0.html?json", "advanced": "advanced/ind
 
 DONE = "done"
 PLANNED = "planned"
+UNVERIFIED = "unverified"
 BROWSER = "out of scope: browser or mobile SDK"
 PLUGIN = "out of scope: e-commerce plugin"
 PANEL = "out of scope: Control Panel screen with no API"
@@ -76,6 +77,7 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     ),
     "additional-links/rest-2-0/features/authentication": (DONE, "`api_key`"),
     "additional-links/rest-2-0/features/card-flows-operations/non-3d-secure": (DONE, "`payments.create`"),
+    "additional-links/rest-2-0/features/dispute-management": (UNVERIFIED, "`v2` `disputes` and `parse_dispute_event`"),
     "additional-links/rest-2-0/features/financial-operations/auth-and-settle": (DONE, "`payments.settle`"),
     "additional-links/rest-2-0/features/financial-operations/refund": (DONE, "`payments.refund` and `refund_settle`"),
     "additional-links/rest-2-0/features/financial-operations/void": (DONE, "`payments.void` and the `void_` methods"),
@@ -128,6 +130,10 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc"
     "/dcc-in-web-sdk-workflows": (BROWSER, ""),
     "features/financial-operations/payout": (DONE, "`financial.payout`, `financial.get_payout_status`"),
+    "features/financial-operations/pre-chargeback": (
+        UNVERIFIED,
+        "`parse_dispute_event`, `disputes.pre_dispute_decision`",
+    ),
     "features/financial-operations/refund": (DONE, "`financial.refund_transaction`"),
     "features/financial-operations/void": (DONE, "`financial.void_transaction`"),
     "global-guides": (LOCAL_METHOD, ""),
@@ -136,7 +142,7 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "integration/payment-facilitators": (PLANNED, "Not reviewed yet"),
     "integration/response-handling": (PLANNED, "Error codes mapped to exceptions"),
     "integration/webhooks": (PLANNED, "Webhook verification"),
-    "integration/webhooks/control-panel": (DONE, "`verify_event_webhook`. No real event received yet"),
+    "integration/webhooks/control-panel": (UNVERIFIED, "`verify_event_webhook`, `parse_dispute_event`"),
     "integration/webhooks/payment-dmns": (DONE, "`verify_webhook`. Checked with real sandbox deliveries"),
     "integration/webhooks/withdrawal-dmns": (DONE, "`verify_withdrawal_webhook`"),
     "latin-america-guides": (LOCAL_METHOD, ""),
@@ -153,7 +159,7 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "plugins-docs": (PLUGIN, ""),
     "security": (REFERENCE, ""),
     "security-docs": (REFERENCE, ""),
-    "security-docs/risk-guide/chargebacks": (PLANNED, "Chargeback events and reason codes"),
+    "security-docs/risk-guide/chargebacks": (DONE, "`nuvei.disputes`"),
     "us-and-canada-guides": (LOCAL_METHOD, ""),
     "us-and-canada-guides/playplus-guide-2/playplus-guide-web-sdk": (BROWSER, ""),
 }
@@ -230,15 +236,18 @@ def render() -> str:
         "",
         "- **done**: implemented and tested offline. `tests/test_sandbox.py` also runs the main REST 1.0 card flows "
         "against Nuvei's sandbox. REST 2.0 support is a beta version.",
+        "- **unverified**: implemented as documented and tested offline, with a point only the real service can "
+        "confirm. See [open questions](rest2-open-questions.md).",
         "- **planned**: missing, incomplete, or not reviewed yet.",
         "- **out of scope**: not something a server-side Python SDK can cover, with the reason.",
         "",
-        "| Section | Done | Planned | Out of scope |",
-        "|---|---|---|---|",
+        "| Section | Done | Unverified | Planned | Out of scope |",
+        "|---|---|---|---|---|",
     ]
     for title, _, rows in sections:
         counts = Counter(status.split(":")[0] for _, (status, _) in rows)
-        lines.append(f"| {title} | {counts['done']} | {counts['planned']} | {counts['out of scope']} |")
+        cells = [title, *(str(counts[status]) for status in (DONE, UNVERIFIED, PLANNED, "out of scope"))]
+        lines.append(f"| {' | '.join(cells)} |")
     for title, heading, rows in sections:
         lines += ["", f"## {title}", "", *table(heading, rows)]
     return "\n".join(lines) + "\n"
