@@ -7,6 +7,7 @@ import logging
 import random
 import time
 import uuid
+import warnings
 from collections.abc import Sequence
 from datetime import datetime, timezone
 from typing import Any
@@ -90,6 +91,11 @@ def _invalid_response(response: httpx.Response, endpoint: str) -> InvalidRespons
     )
 
 
+def _warn_deprecated(problem: str) -> None:
+    # Level 4 is the line that creates the client: this function, _ClientBase and the client class come first.
+    warnings.warn(f"{problem} and will be removed in 2.0.0", DeprecationWarning, stacklevel=4)
+
+
 def _is_temporary(error: TransportError) -> bool:
     """Return whether a lookup that failed with *error* is worth sending again."""
     status = getattr(error, "http_status", None)
@@ -126,9 +132,9 @@ class _ClientBase:
         environment: str | Environment = Environment.PRODUCTION,
         *,
         algorithm: HashAlgorithm = "sha256",
-        request_validation: bool = True,
+        request_validation: bool | None = None,
         timeout: float | httpx.Timeout | None = None,
-        auto_inject_ip: bool = False,
+        auto_inject_ip: bool | None = None,
         source_application: str | None = None,
         web_master_id: str | None = None,
         raise_on_decline: bool = False,
@@ -137,16 +143,22 @@ class _ClientBase:
     ) -> None:
         if isinstance(max_retries, bool) or not isinstance(max_retries, int) or max_retries < 0:
             raise ConfigurationError("max_retries must be 0 or a positive whole number")
+        if request_validation is not None:
+            _warn_deprecated("request_validation has never done anything")
+        if auto_inject_ip is not None:
+            _warn_deprecated("auto_inject_ip has never done anything")
         self.merchant_id = str(merchant_id)
         self.merchant_site_id = str(merchant_site_id)
         self.merchant_secret_key = merchant_secret_key
         self.server_config = ServerConfig(environment, base_url=base_url)
+        if self.server_config.environment in (Environment.INTEGRATION, Environment.QA):
+            _warn_deprecated(f"The {self.server_config.environment.value!r} environment is not a Nuvei environment")
         self.algorithm: HashAlgorithm = algorithm
-        self.request_validation = request_validation
+        self.request_validation = request_validation is not False
         self.timeout = _DEFAULT_TIMEOUT if timeout is None else timeout
         self._timeout_was_given = timeout is not None
         self.max_retries = max_retries
-        self.auto_inject_ip = auto_inject_ip
+        self.auto_inject_ip = bool(auto_inject_ip)
         self.source_application = source_application or _SOURCE_APPLICATION
         self.web_master_id = web_master_id or ""
         self.raise_on_decline = raise_on_decline
@@ -154,7 +166,12 @@ class _ClientBase:
 
     @property
     def session_token(self) -> str | None:
-        """Return the cached session token, if any."""
+        """Return the token from the last ``client.get_session_token()``. Deprecated: no request uses it."""
+        warnings.warn(
+            "session_token is not used by any request and will be removed in 2.0.0; keep the token yourself",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         return self._session_token
 
     # -- helpers exposed to service modules --

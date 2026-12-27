@@ -56,7 +56,7 @@ client = Nuvei(
     merchant_id="your_merchant_id",
     merchant_site_id="your_site_id",
     merchant_secret_key="your_secret_key",
-    environment="test",  # "prod", "test", "int", "qa"
+    environment="test",  # or "prod"
 )
 
 # 1. Get a session token
@@ -517,8 +517,8 @@ client = Nuvei(..., algorithm="md5")
 |-------------|----------|
 | `prod` | `https://secure.safecharge.com` |
 | `test` | `https://ppp-test.nuvei.com` |
-| `int` | `https://ppp-test.nuvei.com` |
-| `qa` | `https://apmtest.gate2shop.com` |
+
+The `int` and `qa` environments are deprecated.
 
 ### Timeouts, Proxies and Retries
 

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-COUNTRY_CODES: frozenset[str] = frozenset({
+import warnings
+from typing import TYPE_CHECKING
+
+_COUNTRY_CODES: frozenset[str] = frozenset({
     "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AN", "AO", "AQ", "AR", "AS", "AT", "AU", "AW", "AX", "AZ",
     "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT",
     "BV", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR",
@@ -20,7 +23,7 @@ COUNTRY_CODES: frozenset[str] = frozenset({
     "VE", "VG", "VI", "VN", "VU", "WF", "WS", "XK", "YE", "YT", "ZA", "ZM", "ZW",
 })
 
-CURRENCIES: frozenset[str] = frozenset({
+_CURRENCIES: frozenset[str] = frozenset({
     "AED", "AFN", "ALL", "AMD", "ANG", "AOA", "ARS", "AUD", "AWG", "AZN", "BAM", "BBD", "BDT", "BGN", "BHD",
     "BIF", "BMD", "BND", "BOB", "BRL", "BSD", "BTN", "BWP", "BYN", "BYR", "BZD", "CAD", "CDF", "CHF", "CLP",
     "CNY", "COP", "CRC", "CUP", "CVE", "CYP", "CZK", "DJF", "DKK", "DOP", "DZD", "EEK", "EGP", "ERN", "ETB",
@@ -35,7 +38,7 @@ CURRENCIES: frozenset[str] = frozenset({
     "XDR", "XOF", "XPD", "XPF", "XPT", "YEN", "YER", "ZAR", "ZMK", "ZWD",
 })
 
-LOCALES: frozenset[str] = frozenset({
+_LOCALES: frozenset[str] = frozenset({
     "ar_AA", "bg_BG", "cs_CZ", "cz_CZ", "da_DK", "de_DE", "de_de", "el_GR",
     "en_AU", "en_CA", "en_EN", "en_UK", "en_US", "es_ES", "fi_FI", "fr_FR",
     "hr_HR", "hu_HU", "in_ID", "it_IT", "iw_IL", "ja_JP", "ko_KR", "lt_LT",
@@ -43,3 +46,24 @@ LOCALES: frozenset[str] = frozenset({
     "sl_SI", "sl_SL", "sq_AL", "sr_RS", "sv_SE", "tr_TR", "vi_VN", "zh_CN",
     "zh_TW",
 })
+
+_DEPRECATED = {"COUNTRY_CODES": _COUNTRY_CODES, "CURRENCIES": _CURRENCIES, "LOCALES": _LOCALES}
+
+
+def deprecated_constant(name: str, module: str, *, stacklevel: int) -> frozenset[str]:
+    if name not in _DEPRECATED:
+        raise AttributeError(f"module {module!r} has no attribute {name!r}")
+    warnings.warn(
+        f"{name} is not used by the SDK and will be removed in 2.0.0", DeprecationWarning, stacklevel=stacklevel + 1
+    )
+    return _DEPRECATED[name]
+
+
+if TYPE_CHECKING:
+    COUNTRY_CODES: frozenset[str]
+    CURRENCIES: frozenset[str]
+    LOCALES: frozenset[str]
+else:
+
+    def __getattr__(name: str) -> frozenset[str]:
+        return deprecated_constant(name, __name__, stacklevel=2)
