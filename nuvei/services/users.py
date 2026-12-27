@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-if TYPE_CHECKING:
-    from ..client import AsyncNuvei, Nuvei
+from .._endpoint import Endpoint, ResultT, Service
 
 USER_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "userTokenId", "clientRequestId",
@@ -19,14 +18,15 @@ GET_USER_CHECKSUM_FIELDS = [
     "timeStamp", "secretKey",
 ]
 
+CREATE_USER = Endpoint("createUser", USER_CHECKSUM_FIELDS)
+UPDATE_USER = Endpoint("updateUser", USER_CHECKSUM_FIELDS)
+GET_USER_DETAILS = Endpoint("getUserDetails", GET_USER_CHECKSUM_FIELDS)
 
-class UserService:
-    """Synchronous user management operations."""
 
-    def __init__(self, client: Nuvei) -> None:
-        self._client = client
+class UserService(Service[ResultT]):
+    """User management operations."""
 
-    def create_user(self, **kwargs: Any) -> dict[str, Any]:
+    def create_user(self, **kwargs: Any) -> ResultT:
         """Register a new user in the Nuvei system (``/createUser``).
 
         Required kwargs:
@@ -35,11 +35,9 @@ class UserService:
             firstName, lastName, address, state, city, zip, phone,
             locale, email, dateOfBirth, county
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, USER_CHECKSUM_FIELDS)
-        return self._client.request("createUser", data)
+        return self._send(CREATE_USER, kwargs)
 
-    def update_user(self, **kwargs: Any) -> dict[str, Any]:
+    def update_user(self, **kwargs: Any) -> ResultT:
         """Update an existing user's details (``/updateUser``).
 
         Required kwargs:
@@ -47,38 +45,15 @@ class UserService:
         Optional:
             Any fields from ``create_user`` that need updating.
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, USER_CHECKSUM_FIELDS)
-        return self._client.request("updateUser", data)
+        return self._send(UPDATE_USER, kwargs)
 
-    def get_user_details(self, **kwargs: Any) -> dict[str, Any]:
+    def get_user_details(self, **kwargs: Any) -> ResultT:
         """Retrieve a user's stored details (``/getUserDetails``).
 
         Required kwargs:
             userTokenId
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, GET_USER_CHECKSUM_FIELDS)
-        return self._client.request("getUserDetails", data)
+        return self._send(GET_USER_DETAILS, kwargs)
 
 
-class AsyncUserService:
-    """Asynchronous user management operations."""
-
-    def __init__(self, client: AsyncNuvei) -> None:
-        self._client = client
-
-    async def create_user(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, USER_CHECKSUM_FIELDS)
-        return await self._client.request("createUser", data)
-
-    async def update_user(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, USER_CHECKSUM_FIELDS)
-        return await self._client.request("updateUser", data)
-
-    async def get_user_details(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, GET_USER_CHECKSUM_FIELDS)
-        return await self._client.request("getUserDetails", data)
+AsyncUserService = UserService

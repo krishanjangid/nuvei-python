@@ -4,24 +4,29 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-if TYPE_CHECKING:
-    from ..client import AsyncNuvei, Nuvei
+from .._endpoint import Endpoint, ResultT, Service
 
 PAYMENT_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "clientRequestId",
     "amount", "currency", "timeStamp", "secretKey",
 ]
 
+PAYMENT = Endpoint("payment", PAYMENT_CHECKSUM_FIELDS)
+PAYMENT_CC = Endpoint("paymentCC", PAYMENT_CHECKSUM_FIELDS)
+PAYMENT_APM = Endpoint("paymentAPM", PAYMENT_CHECKSUM_FIELDS)
+INIT_PAYMENT = Endpoint("initPayment", PAYMENT_CHECKSUM_FIELDS)
+GET_PAYMENT_STATUS = Endpoint("getPaymentStatus")
+ACCOUNT_CAPTURE = Endpoint("accountCapture")
+GET_MCP_RATES = Endpoint("getMcpRates")
+GET_DCC_DETAILS = Endpoint("getDccDetails")
 
-class PaymentService:
-    """Synchronous payment operations."""
 
-    def __init__(self, client: Nuvei) -> None:
-        self._client = client
+class PaymentService(Service[ResultT]):
+    """Payment operations."""
 
-    def payment(self, **kwargs: Any) -> dict[str, Any]:
+    def payment(self, **kwargs: Any) -> ResultT:
         """Process a payment request (``/payment``).
 
         Supports ``transactionType`` values: ``"Sale"``, ``"Auth"``, ``"PreAuth"``.
@@ -33,27 +38,21 @@ class PaymentService:
             billingAddress, shippingAddress, userDetails, merchantDetails,
             urlDetails, dynamicDescriptor, addendums, etc.
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, PAYMENT_CHECKSUM_FIELDS)
-        return self._client.request("payment", data)
+        return self._send(PAYMENT, kwargs)
 
-    def payment_cc(self, **kwargs: Any) -> dict[str, Any]:
+    def payment_cc(self, **kwargs: Any) -> ResultT:
         """Process a credit-card payment (``/paymentCC``, legacy endpoint)."""
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, PAYMENT_CHECKSUM_FIELDS)
-        return self._client.request("paymentCC", data)
+        return self._send(PAYMENT_CC, kwargs)
 
-    def payment_apm(self, **kwargs: Any) -> dict[str, Any]:
+    def payment_apm(self, **kwargs: Any) -> ResultT:
         """Process an Alternative Payment Method payment (``/paymentAPM``).
 
         Additional required kwargs:
             paymentMethod
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, PAYMENT_CHECKSUM_FIELDS)
-        return self._client.request("paymentAPM", data)
+        return self._send(PAYMENT_APM, kwargs)
 
-    def init_payment(self, **kwargs: Any) -> dict[str, Any]:
+    def init_payment(self, **kwargs: Any) -> ResultT:
         """Initialize a payment — determines 3DS support (``/initPayment``).
 
         This call must precede ``/payment`` when 3D Secure is required.
@@ -61,32 +60,26 @@ class PaymentService:
         Required kwargs:
             sessionToken, amount, currency, paymentOption
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, PAYMENT_CHECKSUM_FIELDS)
-        return self._client.request("initPayment", data)
+        return self._send(INIT_PAYMENT, kwargs)
 
-    def get_payment_status(self, session_token: str) -> dict[str, Any]:
+    def get_payment_status(self, session_token: str) -> ResultT:
         """Retrieve the status of the most recent payment for a session (``/getPaymentStatus``).
 
         Args:
             session_token: The session token from ``openOrder`` or ``getSessionToken``.
         """
-        data: dict[str, Any] = {"sessionToken": session_token}
-        data = self._client._inject_credentials(data)
-        return self._client.request("getPaymentStatus", data)
+        return self._send(GET_PAYMENT_STATUS, {"sessionToken": session_token})
 
-    def account_capture(self, **kwargs: Any) -> dict[str, Any]:
+    def account_capture(self, **kwargs: Any) -> ResultT:
         """Capture APM account details for future use (``/accountCapture``).
 
         Required kwargs:
             sessionToken, userTokenId, paymentMethod, currencyCode,
             countryCode, amount
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return self._client.request("accountCapture", data)
+        return self._send(ACCOUNT_CAPTURE, kwargs)
 
-    def get_mcp_rates(self, **kwargs: Any) -> dict[str, Any]:
+    def get_mcp_rates(self, **kwargs: Any) -> ResultT:
         """Retrieve Multi-Currency Pricing (MCP) exchange rates (``/getMcpRates``).
 
         Required kwargs:
@@ -94,11 +87,9 @@ class PaymentService:
         Optional:
             toCurrency, paymentOption
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return self._client.request("getMcpRates", data)
+        return self._send(GET_MCP_RATES, kwargs)
 
-    def get_dcc_details(self, **kwargs: Any) -> dict[str, Any]:
+    def get_dcc_details(self, **kwargs: Any) -> ResultT:
         """Retrieve Dynamic Currency Conversion details (``/getDccDetails``).
 
         Required kwargs:
@@ -106,53 +97,7 @@ class PaymentService:
         Optional:
             paymentOption, cardNumber
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return self._client.request("getDccDetails", data)
+        return self._send(GET_DCC_DETAILS, kwargs)
 
 
-class AsyncPaymentService:
-    """Asynchronous payment operations."""
-
-    def __init__(self, client: AsyncNuvei) -> None:
-        self._client = client
-
-    async def payment(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, PAYMENT_CHECKSUM_FIELDS)
-        return await self._client.request("payment", data)
-
-    async def payment_cc(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, PAYMENT_CHECKSUM_FIELDS)
-        return await self._client.request("paymentCC", data)
-
-    async def payment_apm(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, PAYMENT_CHECKSUM_FIELDS)
-        return await self._client.request("paymentAPM", data)
-
-    async def init_payment(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, PAYMENT_CHECKSUM_FIELDS)
-        return await self._client.request("initPayment", data)
-
-    async def get_payment_status(self, session_token: str) -> dict[str, Any]:
-        data: dict[str, Any] = {"sessionToken": session_token}
-        data = self._client._inject_credentials(data)
-        return await self._client.request("getPaymentStatus", data)
-
-    async def account_capture(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return await self._client.request("accountCapture", data)
-
-    async def get_mcp_rates(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return await self._client.request("getMcpRates", data)
-
-    async def get_dcc_details(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return await self._client.request("getDccDetails", data)
+AsyncPaymentService = PaymentService

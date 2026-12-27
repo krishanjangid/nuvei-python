@@ -9,19 +9,21 @@ enrollment, and funding.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-if TYPE_CHECKING:
-    from ..client import AsyncNuvei, Nuvei
+from .._endpoint import Endpoint, ResultT, Service
+
+ADD_BANK_ACCOUNT = Endpoint("addBankAccount")
+ENROLL_ACCOUNT = Endpoint("enrollAccount")
+FUND_ACCOUNT = Endpoint("fundAccount")
+GET_ACCOUNT_DETAILS = Endpoint("getAccountDetails")
+GET_DOCUMENT_URL = Endpoint("getDocumentUrl")
 
 
-class AdvancedAPMService:
-    """Synchronous advanced APM integration operations."""
+class AdvancedAPMService(Service[ResultT]):
+    """Advanced APM integration operations."""
 
-    def __init__(self, client: Nuvei) -> None:
-        self._client = client
-
-    def add_bank_account(self, **kwargs: Any) -> dict[str, Any]:
+    def add_bank_account(self, **kwargs: Any) -> ResultT:
         """Add a bank account for an APM (``/addBankAccount``).
 
         Required kwargs:
@@ -29,11 +31,9 @@ class AdvancedAPMService:
             userId, bankAccount.accountNumber, bankAccount.routingNumber,
             userTokenId
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return self._client.request("addBankAccount", data)
+        return self._send(ADD_BANK_ACCOUNT, kwargs)
 
-    def enroll_account(self, **kwargs: Any) -> dict[str, Any]:
+    def enroll_account(self, **kwargs: Any) -> ResultT:
         """Enroll a user account for an APM (``/enrollAccount``).
 
         Required kwargs:
@@ -41,11 +41,9 @@ class AdvancedAPMService:
             paymentOption.alternativePaymentMethod.paymentMethod,
             userId, userTokenId
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return self._client.request("enrollAccount", data)
+        return self._send(ENROLL_ACCOUNT, kwargs)
 
-    def fund_account(self, **kwargs: Any) -> dict[str, Any]:
+    def fund_account(self, **kwargs: Any) -> ResultT:
         """Fund a user account via APM (``/fundAccount``).
 
         Required kwargs:
@@ -53,11 +51,9 @@ class AdvancedAPMService:
             paymentOption.alternativePaymentMethod.paymentMethod,
             userId
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return self._client.request("fundAccount", data)
+        return self._send(FUND_ACCOUNT, kwargs)
 
-    def get_account_details(self, **kwargs: Any) -> dict[str, Any]:
+    def get_account_details(self, **kwargs: Any) -> ResultT:
         """Retrieve APM account details (``/getAccountDetails``).
 
         Required kwargs:
@@ -65,11 +61,9 @@ class AdvancedAPMService:
             paymentOption.alternativePaymentMethod.paymentMethod,
             userId
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return self._client.request("getAccountDetails", data)
+        return self._send(GET_ACCOUNT_DETAILS, kwargs)
 
-    def get_document_url(self, **kwargs: Any) -> dict[str, Any]:
+    def get_document_url(self, **kwargs: Any) -> ResultT:
         """Retrieve the URL for a specific APM document (``/getDocumentUrl``).
 
         Required kwargs:
@@ -77,38 +71,7 @@ class AdvancedAPMService:
             paymentOption.alternativePaymentMethod.paymentMethod,
             documentType
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return self._client.request("getDocumentUrl", data)
+        return self._send(GET_DOCUMENT_URL, kwargs)
 
 
-class AsyncAdvancedAPMService:
-    """Asynchronous advanced APM integration operations."""
-
-    def __init__(self, client: AsyncNuvei) -> None:
-        self._client = client
-
-    async def add_bank_account(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return await self._client.request("addBankAccount", data)
-
-    async def enroll_account(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return await self._client.request("enrollAccount", data)
-
-    async def fund_account(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return await self._client.request("fundAccount", data)
-
-    async def get_account_details(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return await self._client.request("getAccountDetails", data)
-
-    async def get_document_url(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return await self._client.request("getDocumentUrl", data)
+AsyncAdvancedAPMService = AdvancedAPMService

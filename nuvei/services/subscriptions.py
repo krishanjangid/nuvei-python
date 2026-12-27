@@ -12,10 +12,9 @@ Nuvei subscriptions support two modes:
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-if TYPE_CHECKING:
-    from ..client import AsyncNuvei, Nuvei
+from .._endpoint import Endpoint, ResultT, Service
 
 CREATE_PLAN_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "name", "initialAmount",
@@ -59,16 +58,22 @@ GET_SUBSCRIPTION_PLANS_CHECKSUM_FIELDS = [
     "timeStamp", "secretKey",
 ]
 
+CREATE_PLAN = Endpoint("createPlan", CREATE_PLAN_CHECKSUM_FIELDS)
+EDIT_PLAN = Endpoint("editPlan", EDIT_PLAN_CHECKSUM_FIELDS)
+GET_PLANS_LIST = Endpoint("getPlansList", GET_PLANS_LIST_CHECKSUM_FIELDS)
+CREATE_SUBSCRIPTION = Endpoint("createSubscription", CREATE_SUBSCRIPTION_CHECKSUM_FIELDS)
+EDIT_SUBSCRIPTION = Endpoint("editSubscription", EDIT_SUBSCRIPTION_CHECKSUM_FIELDS)
+CANCEL_SUBSCRIPTION = Endpoint("cancelSubscription", CANCEL_SUBSCRIPTION_CHECKSUM_FIELDS)
+GET_SUBSCRIPTIONS_LIST = Endpoint("getSubscriptionsList", GET_SUBSCRIPTIONS_LIST_CHECKSUM_FIELDS)
+GET_SUBSCRIPTION_PLANS = Endpoint("getSubscriptionPlans", GET_SUBSCRIPTION_PLANS_CHECKSUM_FIELDS)
 
-class SubscriptionService:
-    """Synchronous subscription/rebilling operations."""
 
-    def __init__(self, client: Nuvei) -> None:
-        self._client = client
+class SubscriptionService(Service[ResultT]):
+    """Subscription/rebilling operations."""
 
     # ---- Plan management ----
 
-    def create_plan(self, **kwargs: Any) -> dict[str, Any]:
+    def create_plan(self, **kwargs: Any) -> ResultT:
         """Create a new rebilling plan (``/createPlan``).
 
         Required kwargs:
@@ -77,11 +82,9 @@ class SubscriptionService:
         Optional:
             initialAmount, startAfter, planStatus
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, CREATE_PLAN_CHECKSUM_FIELDS)
-        return self._client.request("createPlan", data)
+        return self._send(CREATE_PLAN, kwargs)
 
-    def edit_plan(self, **kwargs: Any) -> dict[str, Any]:
+    def edit_plan(self, **kwargs: Any) -> ResultT:
         """Edit an existing rebilling plan (``/editPlan``).
 
         Required kwargs:
@@ -90,23 +93,19 @@ class SubscriptionService:
             name, initialAmount, recurringAmount, currency,
             endAfter, startAfter, planStatus
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, EDIT_PLAN_CHECKSUM_FIELDS)
-        return self._client.request("editPlan", data)
+        return self._send(EDIT_PLAN, kwargs)
 
-    def get_plans_list(self, **kwargs: Any) -> dict[str, Any]:
+    def get_plans_list(self, **kwargs: Any) -> ResultT:
         """Retrieve a list of rebilling plans (``/getPlansList``).
 
         Optional kwargs:
             planIds, currency, planStatus
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, GET_PLANS_LIST_CHECKSUM_FIELDS)
-        return self._client.request("getPlansList", data)
+        return self._send(GET_PLANS_LIST, kwargs)
 
     # ---- Subscription management ----
 
-    def create_subscription(self, **kwargs: Any) -> dict[str, Any]:
+    def create_subscription(self, **kwargs: Any) -> ResultT:
         """Create a new recurring subscription (``/createSubscription``).
 
         Required kwargs:
@@ -116,11 +115,9 @@ class SubscriptionService:
             startAfter, dynamicDescriptor, deviceDetails,
             userDetails, billingAddress, urlDetails
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, CREATE_SUBSCRIPTION_CHECKSUM_FIELDS)
-        return self._client.request("createSubscription", data)
+        return self._send(CREATE_SUBSCRIPTION, kwargs)
 
-    def edit_subscription(self, **kwargs: Any) -> dict[str, Any]:
+    def edit_subscription(self, **kwargs: Any) -> ResultT:
         """Edit an existing subscription (``/editSubscription``).
 
         Required kwargs:
@@ -129,94 +126,30 @@ class SubscriptionService:
             userPaymentOptionId, recurringAmount, currency,
             endAfter, startAfter
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, EDIT_SUBSCRIPTION_CHECKSUM_FIELDS)
-        return self._client.request("editSubscription", data)
+        return self._send(EDIT_SUBSCRIPTION, kwargs)
 
-    def cancel_subscription(self, **kwargs: Any) -> dict[str, Any]:
+    def cancel_subscription(self, **kwargs: Any) -> ResultT:
         """Cancel an existing subscription (``/cancelSubscription``).
 
         Required kwargs:
             subscriptionId
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, CANCEL_SUBSCRIPTION_CHECKSUM_FIELDS)
-        return self._client.request("cancelSubscription", data)
+        return self._send(CANCEL_SUBSCRIPTION, kwargs)
 
-    def get_subscriptions_list(self, **kwargs: Any) -> dict[str, Any]:
+    def get_subscriptions_list(self, **kwargs: Any) -> ResultT:
         """Retrieve a list of subscriptions (``/getSubscriptionsList``).
 
         Optional kwargs:
             userTokenId, planIds, subscriptionIds, subscriptionStatus
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, GET_SUBSCRIPTIONS_LIST_CHECKSUM_FIELDS)
-        return self._client.request("getSubscriptionsList", data)
+        return self._send(GET_SUBSCRIPTIONS_LIST, kwargs)
 
-    def get_subscription_plans(self, **kwargs: Any) -> dict[str, Any]:
+    def get_subscription_plans(self, **kwargs: Any) -> ResultT:
         """Retrieve subscription plans — legacy endpoint (``/getSubscriptionPlans``).
 
         Prefer :meth:`get_plans_list` for new integrations.
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, GET_SUBSCRIPTION_PLANS_CHECKSUM_FIELDS)
-        return self._client.request("getSubscriptionPlans", data)
+        return self._send(GET_SUBSCRIPTION_PLANS, kwargs)
 
 
-class AsyncSubscriptionService:
-    """Asynchronous subscription/rebilling operations."""
-
-    def __init__(self, client: AsyncNuvei) -> None:
-        self._client = client
-
-    # ---- Plan management ----
-
-    async def create_plan(self, **kwargs: Any) -> dict[str, Any]:
-        """Create a new rebilling plan (``/createPlan``)."""
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, CREATE_PLAN_CHECKSUM_FIELDS)
-        return await self._client.request("createPlan", data)
-
-    async def edit_plan(self, **kwargs: Any) -> dict[str, Any]:
-        """Edit an existing rebilling plan (``/editPlan``)."""
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, EDIT_PLAN_CHECKSUM_FIELDS)
-        return await self._client.request("editPlan", data)
-
-    async def get_plans_list(self, **kwargs: Any) -> dict[str, Any]:
-        """Retrieve a list of rebilling plans (``/getPlansList``)."""
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, GET_PLANS_LIST_CHECKSUM_FIELDS)
-        return await self._client.request("getPlansList", data)
-
-    # ---- Subscription management ----
-
-    async def create_subscription(self, **kwargs: Any) -> dict[str, Any]:
-        """Create a new recurring subscription (``/createSubscription``)."""
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, CREATE_SUBSCRIPTION_CHECKSUM_FIELDS)
-        return await self._client.request("createSubscription", data)
-
-    async def edit_subscription(self, **kwargs: Any) -> dict[str, Any]:
-        """Edit an existing subscription (``/editSubscription``)."""
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, EDIT_SUBSCRIPTION_CHECKSUM_FIELDS)
-        return await self._client.request("editSubscription", data)
-
-    async def cancel_subscription(self, **kwargs: Any) -> dict[str, Any]:
-        """Cancel an existing subscription (``/cancelSubscription``)."""
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, CANCEL_SUBSCRIPTION_CHECKSUM_FIELDS)
-        return await self._client.request("cancelSubscription", data)
-
-    async def get_subscriptions_list(self, **kwargs: Any) -> dict[str, Any]:
-        """Retrieve a list of subscriptions (``/getSubscriptionsList``)."""
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, GET_SUBSCRIPTIONS_LIST_CHECKSUM_FIELDS)
-        return await self._client.request("getSubscriptionsList", data)
-
-    async def get_subscription_plans(self, **kwargs: Any) -> dict[str, Any]:
-        """Retrieve subscription plans — legacy endpoint (``/getSubscriptionPlans``)."""
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, GET_SUBSCRIPTION_PLANS_CHECKSUM_FIELDS)
-        return await self._client.request("getSubscriptionPlans", data)
+AsyncSubscriptionService = SubscriptionService

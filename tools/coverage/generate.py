@@ -119,7 +119,7 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
 
 def implemented_endpoints() -> set[str]:
     source = "".join(path.read_text(encoding="utf-8") for path in (ROOT / "nuvei" / "services").glob("*.py"))
-    return set(re.findall(r'\.request\("(\w+)"', source))
+    return set(re.findall(r'Endpoint\("(\w+)"', source))
 
 
 def method_status(name: str, implemented: set[str]) -> tuple[str, str]:

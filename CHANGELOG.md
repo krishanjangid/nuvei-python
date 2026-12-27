@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 - Package metadata uses an SPDX licence expression, and the version is read from `nuvei/__init__.py` only
 - Python 3.14 is tested and listed as supported
+- Each endpoint is defined once and used by both clients. The `Async*Service` names remain as aliases of the shared classes
 - README and docstrings describe the two 3D Secure flows Nuvei documents, and list the endpoints the SDK does not cover
 
 ## [1.0.2] - 2026-03-12

@@ -4,10 +4,9 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-if TYPE_CHECKING:
-    from ..client import AsyncNuvei, Nuvei
+from .._endpoint import Endpoint, ResultT, Service
 
 SETTLE_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "clientRequestId", "clientUniqueId",
@@ -38,14 +37,17 @@ PAYOUT_STATUS_CHECKSUM_FIELDS = [
     "timeStamp", "secretKey",
 ]
 
+SETTLE_TRANSACTION = Endpoint("settleTransaction", SETTLE_CHECKSUM_FIELDS)
+REFUND_TRANSACTION = Endpoint("refundTransaction", REFUND_CHECKSUM_FIELDS)
+VOID_TRANSACTION = Endpoint("voidTransaction", VOID_CHECKSUM_FIELDS)
+PAYOUT = Endpoint("payout", PAYOUT_CHECKSUM_FIELDS)
+GET_PAYOUT_STATUS = Endpoint("getPayoutStatus", PAYOUT_STATUS_CHECKSUM_FIELDS)
 
-class FinancialService:
-    """Synchronous financial operations."""
 
-    def __init__(self, client: Nuvei) -> None:
-        self._client = client
+class FinancialService(Service[ResultT]):
+    """Financial operations."""
 
-    def settle_transaction(self, **kwargs: Any) -> dict[str, Any]:
+    def settle_transaction(self, **kwargs: Any) -> ResultT:
         """Settle a previously authorized transaction (``/settleTransaction``).
 
         Supports full and partial settlements. For partial settlements, call
@@ -57,11 +59,9 @@ class FinancialService:
             clientUniqueId, descriptorMerchantName, descriptorMerchantPhone,
             comment, urlDetails
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, SETTLE_CHECKSUM_FIELDS)
-        return self._client.request("settleTransaction", data)
+        return self._send(SETTLE_TRANSACTION, kwargs)
 
-    def refund_transaction(self, **kwargs: Any) -> dict[str, Any]:
+    def refund_transaction(self, **kwargs: Any) -> ResultT:
         """Refund a previously settled transaction (``/refundTransaction``).
 
         The sum of all partial refunds must not exceed the original sale amount.
@@ -71,11 +71,9 @@ class FinancialService:
         Optional:
             authCode, comment, urlDetails
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, REFUND_CHECKSUM_FIELDS)
-        return self._client.request("refundTransaction", data)
+        return self._send(REFUND_TRANSACTION, kwargs)
 
-    def void_transaction(self, **kwargs: Any) -> dict[str, Any]:
+    def void_transaction(self, **kwargs: Any) -> ResultT:
         """Void a transaction before it is settled (``/voidTransaction``).
 
         Must be called during the window between submission and transmission
@@ -86,11 +84,9 @@ class FinancialService:
         Optional:
             authCode, comment, urlDetails, clientUniqueId
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, VOID_CHECKSUM_FIELDS)
-        return self._client.request("voidTransaction", data)
+        return self._send(VOID_TRANSACTION, kwargs)
 
-    def payout(self, **kwargs: Any) -> dict[str, Any]:
+    def payout(self, **kwargs: Any) -> ResultT:
         """Initiate a payout / credit to a payment method (``/payout``).
 
         Required kwargs:
@@ -99,48 +95,15 @@ class FinancialService:
             clientUniqueId, comment, urlDetails, deviceDetails, userDetails,
             dynamicDescriptor
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, PAYOUT_CHECKSUM_FIELDS)
-        return self._client.request("payout", data)
+        return self._send(PAYOUT, kwargs)
 
-    def get_payout_status(self, **kwargs: Any) -> dict[str, Any]:
+    def get_payout_status(self, **kwargs: Any) -> ResultT:
         """Retrieve the status of a payout (``/getPayoutStatus``).
 
         Required kwargs:
             clientRequestId (the original payout's clientRequestId)
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, PAYOUT_STATUS_CHECKSUM_FIELDS)
-        return self._client.request("getPayoutStatus", data)
+        return self._send(GET_PAYOUT_STATUS, kwargs)
 
 
-class AsyncFinancialService:
-    """Asynchronous financial operations."""
-
-    def __init__(self, client: AsyncNuvei) -> None:
-        self._client = client
-
-    async def settle_transaction(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, SETTLE_CHECKSUM_FIELDS)
-        return await self._client.request("settleTransaction", data)
-
-    async def refund_transaction(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, REFUND_CHECKSUM_FIELDS)
-        return await self._client.request("refundTransaction", data)
-
-    async def void_transaction(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, VOID_CHECKSUM_FIELDS)
-        return await self._client.request("voidTransaction", data)
-
-    async def payout(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, PAYOUT_CHECKSUM_FIELDS)
-        return await self._client.request("payout", data)
-
-    async def get_payout_status(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, PAYOUT_STATUS_CHECKSUM_FIELDS)
-        return await self._client.request("getPayoutStatus", data)
+AsyncFinancialService = FinancialService

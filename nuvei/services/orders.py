@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-if TYPE_CHECKING:
-    from ..client import AsyncNuvei, Nuvei
+from .._endpoint import Endpoint, ResultT, Service
 
 ORDER_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "clientRequestId",
@@ -17,14 +16,15 @@ ORDER_DETAILS_CHECKSUM_FIELDS = [
     "timeStamp", "secretKey",
 ]
 
+OPEN_ORDER = Endpoint("openOrder", ORDER_CHECKSUM_FIELDS)
+UPDATE_ORDER = Endpoint("updateOrder", ORDER_CHECKSUM_FIELDS)
+GET_ORDER_DETAILS = Endpoint("getOrderDetails", ORDER_DETAILS_CHECKSUM_FIELDS)
 
-class OrderService:
-    """Synchronous order operations."""
 
-    def __init__(self, client: Nuvei) -> None:
-        self._client = client
+class OrderService(Service[ResultT]):
+    """Order operations."""
 
-    def open_order(self, **kwargs: Any) -> dict[str, Any]:
+    def open_order(self, **kwargs: Any) -> ResultT:
         """Open a new order session (``/openOrder``).
 
         Creates an authenticated order context and returns a ``sessionToken``
@@ -37,48 +37,23 @@ class OrderService:
             amountDetails, items, deviceDetails, userDetails,
             shippingAddress, billingAddress, addendums, urlDetails
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, ORDER_CHECKSUM_FIELDS)
-        return self._client.request("openOrder", data)
+        return self._send(OPEN_ORDER, kwargs)
 
-    def update_order(self, **kwargs: Any) -> dict[str, Any]:
+    def update_order(self, **kwargs: Any) -> ResultT:
         """Update an existing open order (``/updateOrder``).
 
         Required kwargs:
             sessionToken, amount, currency
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, ORDER_CHECKSUM_FIELDS)
-        return self._client.request("updateOrder", data)
+        return self._send(UPDATE_ORDER, kwargs)
 
-    def get_order_details(self, **kwargs: Any) -> dict[str, Any]:
+    def get_order_details(self, **kwargs: Any) -> ResultT:
         """Retrieve details for an order (``/getOrderDetails``).
 
         Required kwargs:
             sessionToken or orderId
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, ORDER_DETAILS_CHECKSUM_FIELDS)
-        return self._client.request("getOrderDetails", data)
+        return self._send(GET_ORDER_DETAILS, kwargs)
 
 
-class AsyncOrderService:
-    """Asynchronous order operations."""
-
-    def __init__(self, client: AsyncNuvei) -> None:
-        self._client = client
-
-    async def open_order(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, ORDER_CHECKSUM_FIELDS)
-        return await self._client.request("openOrder", data)
-
-    async def update_order(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, ORDER_CHECKSUM_FIELDS)
-        return await self._client.request("updateOrder", data)
-
-    async def get_order_details(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, ORDER_DETAILS_CHECKSUM_FIELDS)
-        return await self._client.request("getOrderDetails", data)
+AsyncOrderService = OrderService
