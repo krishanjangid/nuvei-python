@@ -105,6 +105,7 @@ ENDPOINTS: list[tuple[str, str, dict[str, Any], str]] = [
      {"domainNames": ["a.example.com"], "agreedToGooglePayTermsAndConditions": "true"}, "registerGooglePayDomains"),
     ("google_pay", "unregister_domains", {"domainNames": ["a.example.com"]}, "unregisterGooglePayDomains"),
     ("google_pay", "get_registered_domains", {}, "getRegisteredGooglePayDomains"),
+    ("paze", "get_client_info", {"session_token": "tok"}, "getClientInfo"),
     ("disputes", "pre_dispute_decision",
      {"alertDetails": {"correlationId": "c1"}, "decisionDetails": {"decisionDescription": "previously_refunded"}},
      "preDisputeDecision"),

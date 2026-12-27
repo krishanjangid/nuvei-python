@@ -43,7 +43,11 @@ class PaymentService(Service[ResultT]):
         Optional:
             userTokenId, clientUniqueId, isRebilling, deviceDetails,
             billingAddress, shippingAddress, userDetails, merchantDetails,
-            urlDetails, dynamicDescriptor, addendums, etc.
+            urlDetails, dynamicDescriptor, addendums, currencyConversion,
+            isPartialApproval, recipientDetails, items, subMerchant, mcc, etc.
+
+        With ``isPartialApproval="1"`` an approved payment can be for less than you asked:
+        compare ``processedAmount`` in ``partialApproval`` before you ship.
         """
         return self._send(PAYMENT, kwargs)
 
@@ -114,7 +118,7 @@ class PaymentService(Service[ResultT]):
         Required kwargs:
             sessionToken, fromCurrency
         Optional:
-            toCurrency, paymentOption
+            toCurrency (list), paymentMethods (list), rateType (``"payout"`` for payout rates)
         """
         return self._send(GET_MCP_RATES, kwargs)
 
@@ -122,9 +126,9 @@ class PaymentService(Service[ResultT]):
         """Retrieve Dynamic Currency Conversion details (``/getDccDetails``).
 
         Required kwargs:
-            sessionToken, clientUniqueId, originalAmount, originalCurrency
+            sessionToken, clientUniqueId, originalAmount, originalCurrency, currency
         Optional:
-            paymentOption, cardNumber
+            cardNumber
         """
         return self._send(GET_DCC_DETAILS, kwargs)
 

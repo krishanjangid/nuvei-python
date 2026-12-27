@@ -162,16 +162,50 @@ def verify_withdrawal_webhook(body: bytes | str, merchant_secret_key: str) -> bo
         ConfigurationError: If the secret key is empty.
     """
     _require_secret(merchant_secret_key)
+    received, pairs = _signed_form(body, "checksum")
+    signed: list[str | None] = [f"{name}={value}" for name, value in pairs]
+    return _digest_matches(received, [*signed, merchant_secret_key], "sha256")
+
+
+def verify_subscription_webhook(
+    body: bytes | str,
+    merchant_secret_key: str,
+    *,
+    algorithm: HashAlgorithm = "sha256",
+) -> bool:
+    """Verify the ``responsechecksum`` in a DMN whose ``dmnType`` is ``subscription`` or ``subscriptionPayment``.
+
+    Pass the form body, or the query string, exactly as it arrived: Nuvei signs every
+    value in the order it sent them, followed by the secret key.
+
+    Args:
+        body: The raw form body or query string.
+        merchant_secret_key: Your merchant secret key.
+        algorithm: Hash algorithm (``"sha256"`` or ``"md5"``).
+
+    Returns:
+        *True* if the checksum is valid, and *False* for anything else Nuvei did not sign.
+
+    Raises:
+        ConfigurationError: If *algorithm* is not supported or the secret key is empty.
+    """
+    _require_secret(merchant_secret_key)
+    received, pairs = _signed_form(body, "responsechecksum")
+    signed: list[str | None] = [value for _, value in pairs]
+    return _digest_matches(received, [*signed, merchant_secret_key], algorithm)
+
+
+def _signed_form(body: bytes | str, checksum_param: str) -> tuple[str, list[tuple[str, str]]]:
+    """Return the checksum in *body* and the other parameters in order, or ``""`` if it is malformed."""
     try:
         text = body if isinstance(body, str) else body.decode("ascii")
         pairs = parse_qsl(text, keep_blank_values=True, errors="strict")
     except (AttributeError, TypeError, ValueError):
-        return False
-    received = [value for name, value in pairs if name == "checksum"]
+        return "", []
+    received = [value for name, value in pairs if name == checksum_param]
     if len(received) != 1:
-        return False
-    signed: list[str | None] = [f"{name}={value}" for name, value in pairs if name != "checksum"]
-    return _digest_matches(received[0].strip().lower(), [*signed, merchant_secret_key], "sha256")
+        return "", []
+    return received[0].strip().lower(), [pair for pair in pairs if pair[0] != checksum_param]
 
 
 def _require_secret(merchant_secret_key: str) -> None:

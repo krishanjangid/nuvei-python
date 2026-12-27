@@ -24,6 +24,7 @@ LOOKUPS = {
     "getPaymentStatus", "getMcpRates", "getDccDetails", "getPayoutStatus", "getOrderDetails", "getCardDetails",
     "getUserDetails", "getUserUPOs", "getMerchantPaymentMethods", "getPlansList", "getSubscriptionsList",
     "getSubscriptionPlans", "getAccountDetails", "getTransactionDetails", "getRegisteredGooglePayDomains",
+    "getClientInfo",
 }
 
 

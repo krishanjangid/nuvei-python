@@ -122,6 +122,7 @@ Access API endpoints through organized service namespaces:
 | **Subscriptions** | `client.subscriptions` | `create_plan`, `edit_plan`, `get_plans_list`, `create_subscription`, `edit_subscription`, `cancel_subscription`, `get_subscriptions_list`, `get_subscription_plans` |
 | **Advanced APM** | `client.advanced_apm` | `add_bank_account`, `enroll_account`, `fund_account`, `get_account_details`, `get_document_url` |
 | **Google Pay** | `client.google_pay` | `register_domains`, `unregister_domains`, `get_registered_domains`, `get_merchant_info` |
+| **Paze** | `client.paze` | `get_client_info` |
 | **Disputes** | `client.disputes` | `pre_dispute_decision` |
 | **Withdrawals** | `client.withdrawals` | `submit_request`, `approve_request`, `cancel_request`, `decline_request`, `seal_request`, `get_requests`, `get_candidates_for_refund`, `place_order`, `settle_order`, `settle_orders`, `delete_order`, `update_orders`, `get_orders`, `get_order_ids`, `get_net_deposits`, `get_payment_method_net_deposits`, `update_net_deposit` |
 
@@ -571,6 +572,28 @@ page = client.withdrawal_page(
 - **Result**: confirm payments with the webhook, not with the page the customer returns to. You can check the parameters of the return URL with `verify_webhook`.
 - Nuvei asks for a form POST instead of a link for the Cashier in production.
 
+### Partial Approval and Currency Conversion
+
+With `isPartialApproval="1"` the bank can approve less than you asked for. The payment still counts as approved, so compare the amounts before you ship:
+
+```python
+from decimal import Decimal
+
+partial = payment.get("partialApproval")
+if partial and Decimal(partial["processedAmount"]) < Decimal(partial["requestedAmount"]):
+    print("Only", partial["processedAmount"], partial["processedCurrency"], "was paid")
+```
+
+To cancel it, call `client.financial.void_transaction`.
+
+To charge in the customer's currency, get a rate from `client.payments.get_mcp_rates` or `get_dcc_details`, then add `currencyConversion` to the payment:
+
+```python
+currencyConversion={"type": "DCC", "originalAmount": "15", "originalCurrency": "GBP"}  # or "MCP"
+```
+
+Both have to be turned on for your account by Nuvei.
+
 ### Additional Fields
 
 Methods send every keyword argument you pass, so you can use any field in Nuvei's reference, including ones this README doesn't mention:
@@ -739,6 +762,16 @@ is_valid = verify_withdrawal_webhook(raw_body, merchant_secret_key="your_secret_
 Nuvei can wait for your answer to a new request: `action=APPROVE`, `action=DECLINE` or `action=POSTPONE`. `APPROVE` pays the customer, so verify first. See Nuvei's [guide](https://docs.nuvei.com/documentation/integration/webhooks/withdrawal-dmns/).
 
 Nuvei sets the address for these DMNs on your account, so ask its integration team to change it. A `notificationUrl` in the request is ignored, and so is the client's `url_details`.
+
+Subscription DMNs, with a `dmnType` of `subscription` or `subscriptionPayment`, sign every value in order. Pass the raw form body:
+
+```python
+from nuvei import verify_subscription_webhook
+
+is_valid = verify_subscription_webhook(raw_body, merchant_secret_key="your_secret_key")
+```
+
+This one follows Nuvei's [guide](https://docs.nuvei.com/documentation/features/subscription-rebilling/) and has not seen a real delivery yet.
 
 For custom DMN types with different field orderings:
 
