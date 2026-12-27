@@ -25,7 +25,7 @@ from ..types.payments import (
     VoidResponse,
 )
 
-CREATE = Endpoint("postPayments", "POST", "/payment-api/payments", idempotent=True)
+CREATE = Endpoint("postPayments", "POST", "/payment-api/payments", idempotent=True, url_details=True)
 SUBMIT_FINGERPRINT = Endpoint(
     "postPaymentsFingerprint",
     "POST",
@@ -38,59 +38,85 @@ SUBMIT_CHALLENGE = Endpoint(
     "/payment-api/payments/{payment-id}/challenge",
     idempotent=True,
 )
-VOID = Endpoint("postPaymentPaymentIdVoid", "POST", "/payment-api/payments/{payment-id}/voids", idempotent=True)
+VOID = Endpoint(
+    "postPaymentPaymentIdVoid",
+    "POST",
+    "/payment-api/payments/{payment-id}/voids",
+    idempotent=True,
+    url_details=True,
+)
 VOID_VOID = Endpoint(
     "postPaymentPaymentIdVoidVoidIdVoid",
     "POST",
     "/payment-api/payments/{payment-id}/voids/{void-id}/voids",
     idempotent=True,
+    url_details=True,
 )
-REFUND = Endpoint("postPaymentPaymentIdRefund", "POST", "/payment-api/payments/{payment-id}/refunds", idempotent=True)
+REFUND = Endpoint(
+    "postPaymentPaymentIdRefund",
+    "POST",
+    "/payment-api/payments/{payment-id}/refunds",
+    idempotent=True,
+    url_details=True,
+)
 VOID_REFUND = Endpoint(
     "postPaymentPaymentIdRefundRefundIdVoid",
     "POST",
     "/payment-api/payments/{payment-id}/refunds/{refund-id}/voids",
     idempotent=True,
+    url_details=True,
 )
 VOID_REFUND_VOID = Endpoint(
     "postPaymentPaymentIdRefundRefundIdVoidVoidIdVoid",
     "POST",
     "/payment-api/payments/{payment-id}/refunds/{refund-id}/voids/{void-id}/voids",
     idempotent=True,
+    url_details=True,
 )
-SETTLE = Endpoint("postPaymentPaymentIdSettle", "POST", "/payment-api/payments/{payment-id}/settles", idempotent=True)
+SETTLE = Endpoint(
+    "postPaymentPaymentIdSettle",
+    "POST",
+    "/payment-api/payments/{payment-id}/settles",
+    idempotent=True,
+    url_details=True,
+)
 VOID_SETTLE = Endpoint(
     "postPaymentPaymentIdSettleSettleIdVoid",
     "POST",
     "/payment-api/payments/{payment-id}/settles/{settle-id}/voids",
     idempotent=True,
+    url_details=True,
 )
 VOID_SETTLE_VOID = Endpoint(
     "postPaymentPaymentIdSettleSettleIdVoidVoidIdVoid",
     "POST",
     "/payment-api/payments/{payment-id}/settles/{settle-id}/voids/{void-id}/voids",
     idempotent=True,
+    url_details=True,
 )
 REFUND_SETTLE = Endpoint(
     "postPaymentPaymentIdSettleSettleIdRefund",
     "POST",
     "/payment-api/payments/{payment-id}/settles/{settle-id}/refunds",
     idempotent=True,
+    url_details=True,
 )
 VOID_SETTLE_REFUND = Endpoint(
     "postPaymentPaymentIdSettleSettleIdRefundRefundIdVoid",
     "POST",
     "/payment-api/payments/{payment-id}/settles/{settle-id}/refunds/{refund-id}/voids",
     idempotent=True,
+    url_details=True,
 )
 VOID_SETTLE_REFUND_VOID = Endpoint(
     "postPaymentPaymentIdSettleSettleIdRefundRefundIdVoidVoidIdVoid",
     "POST",
     "/payment-api/payments/{payment-id}/settles/{settle-id}/refunds/{refund-id}/voids/{void-id}/voids",
     idempotent=True,
+    url_details=True,
 )
-REFUND_UNREFERENCED = Endpoint("postRefund", "POST", "/payment-api/refunds", idempotent=True)
-PAYOUT = Endpoint("postPayout", "POST", "/payment-api/payouts", idempotent=True)
+REFUND_UNREFERENCED = Endpoint("postRefund", "POST", "/payment-api/refunds", idempotent=True, url_details=True)
+PAYOUT = Endpoint("postPayout", "POST", "/payment-api/payouts", idempotent=True, url_details=True)
 
 
 class PaymentsService(Service):

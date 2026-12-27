@@ -27,6 +27,7 @@ from nuvei import (
     ValidationError,
 )
 from nuvei.v2 import AsyncNuveiV2, NuveiV2, is_approved
+from nuvei.v2.types import accounts, orders, payments
 
 CARD = "4111111111111111"
 APPROVED = {"result": {"status": "approved"}, "paymentId": "pay-1"}
@@ -365,3 +366,34 @@ class TestExtraBody:
         with pytest.raises(ValidationError, match=message) as caught:
             await call(Server(), "payments.create", self.BODY, keywords={"extra_body": extra})
         assert CARD not in str(caught.value)
+
+
+async def test_default_urls(call):
+    server = Server(reply(), reply(), reply(), reply())
+    defaults = {"webhookUrl": "https://a.example/dmn", "successUrl": "https://a.example/ok", "failureUrl": None}
+    own = {"webhookUrl": "https://b.example/dmn"}
+    await call(server, "payments.create", {}, url_details=defaults)
+    await call(server, "payments.create", {"urlDetails": own}, url_details=defaults)
+    await call(server, "payments.create", {}, url_details=defaults, keywords={"extra_body": {"urlDetails": own}})
+    await call(server, "payments.create", {}, url_details={"webhookUrl": None})
+    success = {"successUrl": "https://a.example/ok"}
+    assert [json.loads(request.content) for request in server.requests] == [
+        {"urlDetails": {"webhookUrl": "https://a.example/dmn", **success}}, {"urlDetails": {**own, **success}},
+        {"urlDetails": {**own, **success}}, {},
+    ]
+    assert own == {"webhookUrl": "https://b.example/dmn"}
+
+
+@pytest.mark.parametrize(("urls", "message"), [
+    ({"notificationUrl": "https://a.example"}, "Unknown url_details field 'notificationUrl'; use one of webhookUrl"),
+    ({"webhookUrl": " "}, "webhookUrl must be a URL or None"),
+    ("https://a.example", "must be a dict"),
+])
+def test_url_mistakes_are_refused(urls, message):
+    with pytest.raises(ConfigurationError, match=message):
+        NuveiV2(api_key="key", url_details=urls)
+
+
+def test_url_fields_are_the_same_in_every_api():
+    assert list(payments.UrlDetails.__annotations__) == list(accounts.UrlDetails.__annotations__)
+    assert list(payments.UrlDetails.__annotations__) == list(orders.UrlDetails.__annotations__)

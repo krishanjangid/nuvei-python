@@ -7,7 +7,7 @@ from typing import Any
 from .._endpoint import AsyncService, Endpoint, Service
 from ..types.orders import OrderRequest, OrderResponse, OrderStatusResponse, PatchOrderRequest, PatchOrderResponse
 
-CREATE = Endpoint("postOrder", "POST", "/sdk-api/orders", idempotent=True)
+CREATE = Endpoint("postOrder", "POST", "/sdk-api/orders", idempotent=True, url_details=True)
 UPDATE = Endpoint("patchOrder", "PATCH", "/sdk-api/orders")
 GET_STATUS = Endpoint("getOrdersStatus", "GET", "/sdk-api/orders/status", read_only=True, reports_transaction=True)
 

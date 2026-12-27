@@ -22,6 +22,7 @@ from .._transport import (
     retry_delay,
     transport_error,
 )
+from .._urls import UrlDefaults, check_url_details, with_default_urls
 from ..config import Environment, check_base_url
 from ..exceptions import (
     APIError,
@@ -49,6 +50,7 @@ from .services.orders import AsyncOrdersService, OrdersService
 from .services.payments import AsyncPaymentsService, PaymentsService
 from .services.paypal import AsyncPayPalService, PayPalService
 from .services.paze import AsyncPazeService, PazeService
+from .types.payments import UrlDetails
 
 _BASE_URLS = {
     Environment.PRODUCTION: "https://api.nuvei.com",
@@ -139,6 +141,7 @@ class _ClientBase:
         timeout: float | httpx.Timeout | None,
         max_retries: int,
         raise_on_decline: bool,
+        url_details: UrlDefaults | None,
     ) -> None:
         self._credentials = _credentials(api_key, access_token)
         self.base_url = _base_url(environment, base_url)
@@ -146,6 +149,7 @@ class _ClientBase:
         self._timeout_was_given = timeout is not None
         self.max_retries = check_max_retries(max_retries)
         self.raise_on_decline = raise_on_decline
+        self._url_details = check_url_details(url_details, tuple(UrlDetails.__annotations__))
 
     def __repr__(self) -> str:
         return f"{type(self).__name__}(base_url={self.base_url!r})"
@@ -173,7 +177,10 @@ class _ClientBase:
         if not endpoint.read_only:
             headers["content-type"] = "application/json"
             try:
-                options["content"] = dumps(body if extra_body is None else with_extra(body, extra_body))
+                data = body if extra_body is None else with_extra(body, extra_body)
+                if endpoint.url_details and isinstance(data, dict):
+                    data = with_default_urls(data, self._url_details)
+                options["content"] = dumps(data)
             except NuveiError:
                 raise
             except RecursionError:
@@ -266,9 +273,12 @@ class NuveiV2(_ClientBase):
         timeout: float | httpx.Timeout | None = None,
         max_retries: int = 0,
         raise_on_decline: bool = False,
+        url_details: UrlDefaults | None = None,
         http_client: httpx.Client | None = None,
     ) -> None:
-        super().__init__(api_key, access_token, environment, base_url, timeout, max_retries, raise_on_decline)
+        super().__init__(
+            api_key, access_token, environment, base_url, timeout, max_retries, raise_on_decline, url_details
+        )
         self._owns_http = http_client is None
         self._http = httpx.Client(timeout=self.timeout) if http_client is None else http_client
         self.payments = PaymentsService(self)
@@ -329,9 +339,12 @@ class AsyncNuveiV2(_ClientBase):
         timeout: float | httpx.Timeout | None = None,
         max_retries: int = 0,
         raise_on_decline: bool = False,
+        url_details: UrlDefaults | None = None,
         http_client: httpx.AsyncClient | None = None,
     ) -> None:
-        super().__init__(api_key, access_token, environment, base_url, timeout, max_retries, raise_on_decline)
+        super().__init__(
+            api_key, access_token, environment, base_url, timeout, max_retries, raise_on_decline, url_details
+        )
         self._owns_http = http_client is None
         self._http = httpx.AsyncClient(timeout=self.timeout) if http_client is None else http_client
         self.payments = AsyncPaymentsService(self)

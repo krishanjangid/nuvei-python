@@ -574,13 +574,14 @@ if is_approved(payment):
 - **Saved cards** — if you leave out `paymentOption.store`, Nuvei saves the card for the buyer and requires `buyerDetails.buyerId`. The example uses `"none"`, so nothing is saved.
 - **Wallets** — send `{"store": "none", "networkToken": {"provider": "GooglePay", "token": token}}` as the `paymentOption`, or `"ApplePay"`. The token is a string.
 - **Additional fields** — `extra_body={"paymentOption": {"card": {"newField": "x"}}}` adds fields the types don't have yet, at any depth. It can't replace a value you already set.
+- **Callback URLs** — `NuveiV2(..., url_details={"webhookUrl": os.environ.get("NUVEI_WEBHOOK_URL")})` sends the URL with every request that takes `urlDetails`. The other fields are `successUrl`, `failureUrl`, `pendingUrl` and `returnToAppUrl`. `None` is skipped, and `urlDetails` in a request wins.
 - **Approvals** — `is_approved` is also true for an approved `Auth`, which Nuvei reports as `authorizedOnly`. It still has to be settled.
 - **Declines** — returned like any other response, even when Nuvei sends them with HTTP 500. Pass `raise_on_decline=True` to get `DeclinedError` instead.
 - **Errors** — the same classes as REST 1.0. `error.code` holds Nuvei's code, such as `"5000.1001"`. `StillProcessingError`, a kind of `UnknownOutcomeError`, means Nuvei has not finished the request, so don't send it as a new payment.
 
 ### REST 2.0 Webhooks
 
-These are signed differently from REST 1.0 ones, so use the function in `nuvei.v2`. Set `urlDetails.webhookUrl` in the payment to receive them.
+These are signed differently from REST 1.0 ones, so use the function in `nuvei.v2`. Set `webhookUrl` on the client or in the payment to receive them.
 
 ```python
 import json
@@ -598,6 +599,23 @@ def handle_webhook(raw_body, headers):
 - Pass the raw body. The secret is the DMN key from [REST 2.0 API Credentials](https://docs.nuvei.com/documentation/control-panel-docs/settings/rest-2-0-api-credentials/), not the API key.
 - A webhook more than 300 seconds old is refused. Change that with `tolerance`.
 - For some payment methods a `pending` webhook is followed by a second one with the final status. The status can also be `updated`.
+- To receive webhooks on your machine, open a tunnel and use its address as `webhookUrl`. Nuvei can't reach `localhost`. To test your handler without Nuvei, sign a webhook yourself with a made-up secret:
+
+```python
+import base64
+import hashlib
+import hmac
+import time
+
+body = b'{"merchantTransactionId": "order-1001", "result": {"status": "approved"}}'
+timestamp = str(int(time.time()))
+signed = hashlib.sha256(body).digest() + timestamp.encode()
+digest = hmac.new(b"test_secret", signed, hashlib.sha256).digest()
+headers = {
+    "x-authentication-timestamp": timestamp,
+    "x-authentication-digest": base64.b64encode(digest).decode(),
+}
+```
 
 > **Not tested with a real webhook yet.** Nuvei's [guide](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/webhooks/) doesn't say whether the body hash is signed as bytes or as hex, so the function accepts both. Check one in the sandbox before you rely on it.
 

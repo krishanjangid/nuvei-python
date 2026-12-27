@@ -9,7 +9,8 @@
       "processing_entity_id"
     ],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Accounts-API.yaml",
@@ -18,7 +19,8 @@
     "url": "https://api-sandbox.nuvei.com/account-api/buyers/{buyer-id}/payment-tokens/{payment-token-id}",
     "query": [],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Accounts-API.yaml",
@@ -27,7 +29,8 @@
     "url": "https://api-sandbox.nuvei.com/account-api/buyers/{buyer-id}",
     "query": [],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Accounts-API.yaml",
@@ -36,7 +39,8 @@
     "url": "https://api-sandbox.nuvei.com/account-api/buyers/{buyer-id}",
     "query": [],
     "headers": [],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "Accounts-API.yaml",
@@ -45,7 +49,8 @@
     "url": "https://api-sandbox.nuvei.com/account-api/payment-tokens",
     "query": [],
     "headers": [],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "Accounts-API.yaml",
@@ -56,7 +61,8 @@
       "processing_entity_id"
     ],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Accounts-API.yaml",
@@ -65,7 +71,8 @@
     "url": "https://api-sandbox.nuvei.com/account-api/payment-tokens/{payment-token-id}",
     "query": [],
     "headers": [],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "Accounts-API.yaml",
@@ -74,7 +81,8 @@
     "url": "https://api-sandbox.nuvei.com/account-api/temporary-payment-tokens",
     "query": [],
     "headers": [],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "Accounts-API.yaml",
@@ -85,7 +93,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Accounts-API.yaml",
@@ -100,7 +109,8 @@
       "processing_entity_id"
     ],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Accounts-API.yaml",
@@ -109,7 +119,8 @@
     "url": "https://api-sandbox.nuvei.com/account-api/card-details",
     "query": [],
     "headers": [],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "ApplePay-API.yaml",
@@ -121,7 +132,8 @@
       "validation_url"
     ],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "ApplePay-API.yaml",
@@ -130,7 +142,8 @@
     "url": "https://api-sandbox.nuvei.com/apple-pay-api/entities/{entity-id}/domains/register",
     "query": [],
     "headers": [],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "ApplePay-API.yaml",
@@ -139,7 +152,8 @@
     "url": "https://api-sandbox.nuvei.com/apple-pay-api/entities/{entity-id}/domains/unregister",
     "query": [],
     "headers": [],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "ApplePay-API.yaml",
@@ -148,7 +162,8 @@
     "url": "https://api-sandbox.nuvei.com/apple-pay-api/entities/{entity-id}/domains",
     "query": [],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Balances-API.yaml",
@@ -157,7 +172,8 @@
     "url": "https://api-sandbox.nuvei.com/balance-api/pix/entities/{entity-id}/balances",
     "query": [],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Balances-API.yaml",
@@ -166,7 +182,8 @@
     "url": "https://api-sandbox.nuvei.com/balance-api/pix/entities/{entity-id}/closing-balances/{report-date}",
     "query": [],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Currency-API.yaml",
@@ -180,7 +197,8 @@
       "to_currencies"
     ],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Data-API.yaml",
@@ -191,7 +209,8 @@
       "source"
     ],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Data-API.yaml",
@@ -208,7 +227,8 @@
       "transaction_type"
     ],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Disputes-API.yaml",
@@ -224,7 +244,8 @@
       "to_date"
     ],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Disputes-API.yaml",
@@ -235,7 +256,8 @@
       "retrieve_files"
     ],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Disputes-API.yaml",
@@ -244,7 +266,8 @@
     "url": "https://api-sandbox.nuvei.com/disputes-api/entities/{entity-id}/files",
     "query": [],
     "headers": [],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "Disputes-API.yaml",
@@ -253,7 +276,8 @@
     "url": "https://api-sandbox.nuvei.com/disputes-api/entities/{entity-id}/disputes/{dispute-id}/{action}",
     "query": [],
     "headers": [],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "GooglePay-API.yaml",
@@ -262,7 +286,8 @@
     "url": "https://api-sandbox.nuvei.com/google-pay-api/entities/{entity-id}/domains",
     "query": [],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "GooglePay-API.yaml",
@@ -271,7 +296,8 @@
     "url": "https://api-sandbox.nuvei.com/google-pay-api/entities/{entity-id}/domains/register",
     "query": [],
     "headers": [],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "GooglePay-API.yaml",
@@ -280,7 +306,8 @@
     "url": "https://api-sandbox.nuvei.com/google-pay-api/entities/{entity-id}/domains/unregister",
     "query": [],
     "headers": [],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "GooglePay-API.yaml",
@@ -292,7 +319,8 @@
       "merchant_origin"
     ],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "PayPal-API.yaml",
@@ -301,7 +329,8 @@
     "url": "https://api-sandbox.nuvei.com/paypal-sdk/entities/{entity-id}/venmo/merchant-info",
     "query": [],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "Payments-API.yaml",
@@ -312,7 +341,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Payments-API.yaml",
@@ -323,7 +353,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "Payments-API.yaml",
@@ -334,7 +365,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "Payments-API.yaml",
@@ -345,7 +377,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Payments-API.yaml",
@@ -356,7 +389,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Payments-API.yaml",
@@ -367,7 +401,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Payments-API.yaml",
@@ -378,7 +413,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Payments-API.yaml",
@@ -389,7 +425,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Payments-API.yaml",
@@ -400,7 +437,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Payments-API.yaml",
@@ -411,7 +449,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Payments-API.yaml",
@@ -422,7 +461,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Payments-API.yaml",
@@ -433,7 +473,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Payments-API.yaml",
@@ -444,7 +485,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Payments-API.yaml",
@@ -455,7 +497,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Payments-API.yaml",
@@ -466,7 +509,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Payments-API.yaml",
@@ -477,7 +521,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "Paze-API.yaml",
@@ -486,7 +531,8 @@
     "url": "https://api-sandbox.nuvei.com/paze-api/entities/{entity-id}/client-info",
     "query": [],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   },
   {
     "api": "SDKBackend-API.yaml",
@@ -497,7 +543,8 @@
     "headers": [
       "idempotency-key"
     ],
-    "body": true
+    "body": true,
+    "urlDetails": true
   },
   {
     "api": "SDKBackend-API.yaml",
@@ -506,7 +553,8 @@
     "url": "https://api-sandbox.nuvei.com/sdk-api/orders",
     "query": [],
     "headers": [],
-    "body": true
+    "body": true,
+    "urlDetails": false
   },
   {
     "api": "SDKBackend-API.yaml",
@@ -515,6 +563,7 @@
     "url": "https://api-sandbox.nuvei.com/sdk-api/orders/status",
     "query": [],
     "headers": [],
-    "body": false
+    "body": false,
+    "urlDetails": false
   }
 ]

@@ -226,6 +226,10 @@ def generate(source: Path, module: str, prefix: str, names: dict[str, str]) -> d
                     options.append("reports_transaction=True")
             if idempotent:
                 options.append("idempotent=True")
+            if "requestBody" in operation:
+                schema = operation["requestBody"]["content"]["application/json"]["schema"]
+                if "urlDetails" in types.merged(schema)[0]:
+                    options.append("url_details=True")
             endpoints.append(wrapped(f"{constant} = Endpoint(", options, ")", ""))
 
             arguments = ["self"]

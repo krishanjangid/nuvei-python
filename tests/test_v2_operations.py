@@ -15,6 +15,8 @@ from nuvei.v2 import AsyncNuveiV2, NuveiV2
 from nuvei.v2._endpoint import AsyncService, Service
 
 OPERATIONS = json.loads((Path(__file__).parent / "data" / "rest2_operations.json").read_text(encoding="utf-8"))
+URLS = {"webhookUrl": "https://a.example/dmn", "successUrl": "https://a.example/ok"}
+OPTIONS: dict[str, Any] = {"api_key": "key", "environment": "test", "url_details": URLS}
 METHODS = [
     (group, name)
     for group, service in vars(NuveiV2(api_key="key")).items() if isinstance(service, Service)
@@ -59,7 +61,10 @@ def check(request: httpx.Request, keywords: dict[str, Any], path: dict[str, str]
         assert "idempotency-key" not in request.headers
         assert "idempotency_key" not in keywords
     assert request.headers["x-api-key"] == "key"
-    assert request.content == (b'{"sent":"body","extra":"field"}' if operation["body"] else b"")
+    expected = {"sent": "body", "extra": "field"} if operation["body"] else None
+    if operation["urlDetails"]:
+        expected = {**(expected or {}), "urlDetails": URLS}
+    assert (json.loads(request.content) if request.content else None) == expected
     return operation["api"], operation["operationId"]
 
 
@@ -71,7 +76,7 @@ def send(group: str, name: str) -> tuple[str, str]:
         return httpx.Response(200, json={"result": {"status": "success"}})
 
     with httpx.Client(transport=httpx.MockTransport(respond)) as http:
-        method = getattr(getattr(NuveiV2(api_key="key", environment="test", http_client=http), group), name)
+        method = getattr(getattr(NuveiV2(http_client=http, **OPTIONS), group), name)
         positional, keywords, path = arguments(method)
         assert method(*positional, **keywords) == {"result": {"status": "success"}}
     return check(requests[0], keywords, path)
@@ -91,7 +96,7 @@ async def test_async_request(group, name):
         return httpx.Response(200, json={"result": {"status": "success"}})
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:
-        method = getattr(getattr(AsyncNuveiV2(api_key="key", environment="test", http_client=http), group), name)
+        method = getattr(getattr(AsyncNuveiV2(http_client=http, **OPTIONS), group), name)
         positional, keywords, path = arguments(method)
         assert await method(*positional, **keywords) == {"result": {"status": "success"}}
     check(requests[0], keywords, path)

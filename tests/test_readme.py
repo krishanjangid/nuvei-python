@@ -11,10 +11,12 @@ import pytest
 import respx
 
 from nuvei import Nuvei
+from nuvei.v2 import verify_webhook
 
 README = (Path(__file__).parent.parent / "README.md").read_text(encoding="utf-8")
 FLOW = README.split("### Flow 3:")[1].split("### Flow 4:")[0]
-REST2_EXAMPLE, REST2_WEBHOOK = re.findall(r"```python\n(.*?)```", README.split("## REST 2.0 (Beta)")[1], re.DOTALL)[:2]
+REST2 = README.split("## REST 2.0 (Beta)")[1]
+REST2_EXAMPLE, REST2_WEBHOOK, REST2_SIGNING = re.findall(r"```python\n(.*?)```", REST2, re.DOTALL)[:3]
 WALLET_EXAMPLE = re.findall(r"```python\n(.*?)```", README.split("### Flow 9:")[1], re.DOTALL)[0]
 PAYMENT_FLOW, AUTHENTICATION_FLOW = re.findall(r"```python\n(.*?)```", FLOW, re.DOTALL)
 
@@ -95,6 +97,13 @@ def test_rest2_webhook_example(monkeypatch, capsys):
     monkeypatch.setitem(namespace, "verify_webhook", lambda raw_body, headers, secret: raw_body == body)
     assert namespace["handle_webhook"](body, {}) == 200
     assert capsys.readouterr().out == "order-1001 pending\n"
+
+
+def test_rest2_signing_example():
+    namespace: dict[str, Any] = {}
+    exec(REST2_SIGNING, namespace)
+    assert verify_webhook(namespace["body"], namespace["headers"], "test_secret")
+    assert not verify_webhook(namespace["body"], namespace["headers"], "other")
 
 
 @respx.mock

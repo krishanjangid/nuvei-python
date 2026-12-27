@@ -50,7 +50,13 @@ CREATE_TEMPORARY_PAYMENT_TOKEN = Endpoint(
     "POST",
     "/account-api/temporary-payment-tokens",
 )
-CREATE_ACCOUNT_CAPTURE = Endpoint("postAccountCaptures", "POST", "/account-api/account-captures", idempotent=True)
+CREATE_ACCOUNT_CAPTURE = Endpoint(
+    "postAccountCaptures",
+    "POST",
+    "/account-api/account-captures",
+    idempotent=True,
+    url_details=True,
+)
 GET_PAYMENT_OPTIONS = Endpoint("readEntityPaymentOptions", "GET", "/account-api/payment-options", read_only=True)
 GET_CARD_DETAILS = Endpoint("postCardDetails", "POST", "/account-api/card-details")
 

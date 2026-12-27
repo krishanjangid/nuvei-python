@@ -15,6 +15,7 @@ class Endpoint:
 
     ``reports_transaction`` marks a lookup whose ``result.status`` is the status of the
     transaction it found, so ``"error"`` there does not mean the lookup failed.
+    ``url_details`` marks a request that has an ``urlDetails`` field.
     """
 
     name: str
@@ -23,6 +24,7 @@ class Endpoint:
     read_only: bool = False
     reports_transaction: bool = False
     idempotent: bool = False
+    url_details: bool = False
 
 
 class Sender(Protocol):
