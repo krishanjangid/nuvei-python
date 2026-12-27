@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import inspect
 from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
+import respx
 
 from nuvei import Nuvei
 from nuvei.client import AsyncNuvei
@@ -61,3 +63,37 @@ def mock_request(client, monkeypatch):
 def make_ok_response():
     """Factory to build OK response dicts."""
     return _ok_response
+
+
+@pytest.fixture(params=[Nuvei, AsyncNuvei], ids=["sync", "async"])
+async def make_call(request: pytest.FixtureRequest):
+    """Build a client of either kind and return a function that calls its service methods."""
+    clients = []
+
+    def _make(**options: Any):
+        client = request.param("mid", "sid", "k-secret", "test", **options)
+        clients.append(client)
+
+        async def _call(service: str, method: str, **params: Any) -> dict[str, Any]:
+            result = getattr(getattr(client, service), method)(**params)
+            return await result if inspect.isawaitable(result) else result
+
+        return _call
+
+    yield _make
+    for client in clients:
+        closed = client.close()
+        if inspect.isawaitable(closed):
+            await closed
+
+
+@pytest.fixture
+def call(make_call):
+    """Call a service method on either client: ``await call("payments", "payment", amount=...)``."""
+    return make_call()
+
+
+@pytest.fixture
+def http():
+    with respx.mock(base_url="https://ppp-test.nuvei.com/ppp/api/v1/") as router:
+        yield router

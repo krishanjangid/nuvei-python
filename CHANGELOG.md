@@ -9,6 +9,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 ### Added
 
 - `InvalidResponseError`, a `TransportError` with `http_status` and `body_excerpt`
+- `ConnectError` (not sent) and `UnknownOutcomeError` (may have been processed), both kinds of `TransportError`
+- `ServerError` for an HTTP 5xx without a Nuvei error; it is both an `UnknownOutcomeError` and an `APIError`
+- `SessionExpiredError` and `InvalidRequestError`, both kinds of `APIError`, and `APIError.http_status`
+- `is_approved(response)`, and `raise_on_decline=True` on the client, which raises `DeclinedError`
 - `ConfigurationError`, which is also a `ValueError`
 - Amounts and other request values can be `Decimal`; they are sent and signed as plain strings
 
@@ -27,12 +31,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   - objects and lists such as `apmData` and `planIds`, which were signed as Python text; their values are now joined in the order sent
   - `str` enum members, which were signed by name instead of value
 
+- `status: "ERROR"` raises `APIError` even when `errCode` is 0; it was returned as a success
+- `errCode` sent as text is converted to `int`
+- Invalid checksum, merchant ID and merchant site ID errors raise `AuthenticationError` on every call, not only `getSessionToken`
+
 ### Deprecated
 
 - `float` in a signed field gives a `DeprecationWarning` and will be rejected in 2.0.0. Use `str` or `Decimal`
 
 ### Changed
 
+- `APIError.err_code` holds only Nuvei codes. For an HTTP error without one it is `-1`, not the HTTP status; read `http_status` instead
 - A `bool` in a signed field raises `ValidationError`, because it never matched what was sent. Pass `"true"` or `"false"`
 - Package metadata uses an SPDX licence expression, and the version is read from `nuvei/__init__.py` only
 - Python 3.14 is tested and listed as supported

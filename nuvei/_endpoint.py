@@ -15,11 +15,13 @@ class Endpoint:
     """One REST 1.0 endpoint.
 
     ``checksum`` lists the signed fields in order, or is *None* for an unsigned endpoint.
+    ``read_only`` means the call moves no money and creates nothing.
     """
 
     name: str
     checksum: Sequence[str] | None = None
     credentials: bool = True
+    read_only: bool = False
 
 
 class Sender(Protocol[ResultT_co]):

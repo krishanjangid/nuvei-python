@@ -18,7 +18,7 @@ ORDER_DETAILS_CHECKSUM_FIELDS = [
 
 OPEN_ORDER = Endpoint("openOrder", ORDER_CHECKSUM_FIELDS)
 UPDATE_ORDER = Endpoint("updateOrder", ORDER_CHECKSUM_FIELDS)
-GET_ORDER_DETAILS = Endpoint("getOrderDetails", ORDER_DETAILS_CHECKSUM_FIELDS)
+GET_ORDER_DETAILS = Endpoint("getOrderDetails", ORDER_DETAILS_CHECKSUM_FIELDS, read_only=True)
 
 
 class OrderService(Service[ResultT]):

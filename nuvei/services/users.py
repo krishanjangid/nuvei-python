@@ -20,7 +20,7 @@ GET_USER_CHECKSUM_FIELDS = [
 
 CREATE_USER = Endpoint("createUser", USER_CHECKSUM_FIELDS)
 UPDATE_USER = Endpoint("updateUser", USER_CHECKSUM_FIELDS)
-GET_USER_DETAILS = Endpoint("getUserDetails", GET_USER_CHECKSUM_FIELDS)
+GET_USER_DETAILS = Endpoint("getUserDetails", GET_USER_CHECKSUM_FIELDS, read_only=True)
 
 
 class UserService(Service[ResultT]):

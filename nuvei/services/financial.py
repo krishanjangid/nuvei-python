@@ -41,7 +41,7 @@ SETTLE_TRANSACTION = Endpoint("settleTransaction", SETTLE_CHECKSUM_FIELDS)
 REFUND_TRANSACTION = Endpoint("refundTransaction", REFUND_CHECKSUM_FIELDS)
 VOID_TRANSACTION = Endpoint("voidTransaction", VOID_CHECKSUM_FIELDS)
 PAYOUT = Endpoint("payout", PAYOUT_CHECKSUM_FIELDS)
-GET_PAYOUT_STATUS = Endpoint("getPayoutStatus", PAYOUT_STATUS_CHECKSUM_FIELDS)
+GET_PAYOUT_STATUS = Endpoint("getPayoutStatus", PAYOUT_STATUS_CHECKSUM_FIELDS, read_only=True)
 
 
 class FinancialService(Service[ResultT]):

@@ -16,7 +16,7 @@ from .._endpoint import Endpoint, ResultT, Service
 ADD_BANK_ACCOUNT = Endpoint("addBankAccount")
 ENROLL_ACCOUNT = Endpoint("enrollAccount")
 FUND_ACCOUNT = Endpoint("fundAccount")
-GET_ACCOUNT_DETAILS = Endpoint("getAccountDetails")
+GET_ACCOUNT_DETAILS = Endpoint("getAccountDetails", read_only=True)
 GET_DOCUMENT_URL = Endpoint("getDocumentUrl")
 
 
