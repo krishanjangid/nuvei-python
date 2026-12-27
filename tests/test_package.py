@@ -24,8 +24,9 @@ class TestPackageExports:
             "TransportError", "ValidationError", "ConnectError", "DeclinedError",
             "InvalidRequestError", "ServerError", "SessionExpiredError", "UnknownOutcomeError",
             "StillProcessingError",
-            "is_approved",
+            "is_approved", "HostedPage",
             "verify_event_webhook", "verify_webhook", "verify_webhook_generic",
+            "verify_withdrawal_webhook",
             "calculate_checksum",
             "COUNTRY_CODES", "CURRENCIES", "LOCALES",
         }

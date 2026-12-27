@@ -12,6 +12,7 @@ import hmac
 import re
 from collections.abc import Mapping
 from typing import Any
+from urllib.parse import parse_qsl
 
 from .checksum import HashAlgorithm
 from .exceptions import ChecksumError, ConfigurationError
@@ -142,6 +143,35 @@ def verify_event_webhook(body: bytes | str, checksum: str | None, merchant_secre
     except (TypeError, ValueError):
         return False
     return hmac.compare_digest(computed.encode("ascii"), received)
+
+
+def verify_withdrawal_webhook(body: bytes | str, merchant_secret_key: str) -> bool:
+    """Verify the ``checksum`` in a withdrawal DMN.
+
+    Pass the form body, or the query string, exactly as it arrived: Nuvei signs every
+    ``name=value`` in the order it sent them, followed by the secret key.
+
+    Args:
+        body: The raw form body or query string.
+        merchant_secret_key: Your merchant secret key.
+
+    Returns:
+        *True* if the checksum is valid, and *False* for anything else Nuvei did not sign.
+
+    Raises:
+        ConfigurationError: If the secret key is empty.
+    """
+    _require_secret(merchant_secret_key)
+    try:
+        text = body if isinstance(body, str) else body.decode("ascii")
+        pairs = parse_qsl(text, keep_blank_values=True, errors="strict")
+    except (AttributeError, TypeError, ValueError):
+        return False
+    received = [value for name, value in pairs if name == "checksum"]
+    if len(received) != 1:
+        return False
+    signed: list[str | None] = [f"{name}={value}" for name, value in pairs if name != "checksum"]
+    return _digest_matches(received[0].strip().lower(), [*signed, merchant_secret_key], "sha256")
 
 
 def _require_secret(merchant_secret_key: str) -> None:

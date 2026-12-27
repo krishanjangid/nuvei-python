@@ -26,7 +26,7 @@ A lightweight Python wrapper for the **Nuvei REST API v1.0** — authentication,
 
 ## Features
 
-- **Most of the REST API v1.0** — authentication, payments, financial operations, 3D Secure, card operations, subscriptions, user & UPO management, advanced APM. See [Service Modules](#service-modules) for the list and [Not Covered Yet](#not-covered-yet) for the gaps
+- **REST API v1.0** — authentication, payments, financial operations, 3D Secure, card operations, subscriptions, user & UPO management, advanced APM. See [Service Modules](#service-modules) for the list and [Not Covered Yet](#not-covered-yet) for the gaps
 - **REST API v2.0 (Beta)** — a separate client in `nuvei.v2` with all 49 published operations. See [REST 2.0](#rest-20-beta)
 - **Sync and async clients** — powered by `httpx`
 - **Automatic checksum calculation** — SHA-256 (default) or MD5
@@ -123,13 +123,12 @@ Access API endpoints through organized service namespaces:
 | **Advanced APM** | `client.advanced_apm` | `add_bank_account`, `enroll_account`, `fund_account`, `get_account_details`, `get_document_url` |
 | **Google Pay** | `client.google_pay` | `register_domains`, `unregister_domains`, `get_registered_domains`, `get_merchant_info` |
 | **Disputes** | `client.disputes` | `pre_dispute_decision` |
+| **Withdrawals** | `client.withdrawals` | `submit_request`, `approve_request`, `cancel_request`, `decline_request`, `seal_request`, `get_requests`, `get_candidates_for_refund`, `place_order`, `settle_order`, `settle_orders`, `delete_order`, `update_orders`, `get_orders`, `get_order_ids`, `get_net_deposits`, `get_payment_method_net_deposits`, `update_net_deposit` |
 
 ### Not Covered Yet
 
-The main gaps are below. [docs/coverage.md](https://github.com/krishanjangid/nuvei-python/blob/main/docs/coverage.md) lists every method and page in Nuvei's documentation with its status.
+The main gap is below. [docs/coverage.md](https://github.com/krishanjangid/nuvei-python/blob/main/docs/coverage.md) lists every method and page in Nuvei's documentation with its status.
 
-- The withdrawal API (`/ppp/api/withdrawal/`)
-- Verification of withdrawal webhooks
 - The REST 2.0 `/network-tokens` calls and `GET /buyers`, which are missing from Nuvei's published specification
 
 `payment_cc`, `payment_apm`, `dynamic3d` and `get_order_details` call endpoints that Nuvei's current reference no longer lists. The sandbox still serves them. It no longer serves `get_subscription_plans`, which is deprecated; use `get_plans_list`.
@@ -505,6 +504,73 @@ merchant_info = client.google_pay.get_merchant_info(
 
 Treat the token as card data: don't log or store it. Nuvei's guides: [Apple Pay](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-rest-api/), [Google Pay](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-integration-3ds/).
 
+### Flow 10: Withdrawals
+
+For customers who ask to withdraw money and wait for your approval. To send money without that step, use Flow 8.
+
+```python
+request = client.withdrawals.submit_request(
+    userTokenId="customer_12345",
+    userPMId=upo_id,  # a saved userPaymentOptionId
+    amount="25.00",
+    currency="USD",
+    merchantWDRequestId="withdrawal-1001",
+    merchantUniqueId="withdrawal-1001",
+)
+
+# This pays the customer. To refuse, call decline_request with the same fields.
+client.withdrawals.approve_request(
+    wdRequestId=request["wdRequestId"],
+    merchantWDRequestId="withdrawal-1001",
+)
+```
+
+- **Two-step accounts**: Nuvei can set your account to "double message" mode. Approving then doesn't move the money until you call `settle_order`.
+- **Splitting a payout**: call `place_order` for each payment method instead of `approve_request`, then `seal_request` if you paid out less than was asked.
+- **Several orders at once**: `settle_orders` and `update_orders` succeed even for an order that doesn't exist. Check the result with `get_orders`.
+- **Differences from Nuvei's reference**: its sandbox wants dates as `yyyyMMdd` or `yyyyMMddHHmm`, `currency` in lower case in the amount ranges, `from` and `to` in the other ranges, and `comment` in `settle_order`.
+
+### Flow 11: Payment Page and Cashier
+
+Nuvei hosts a page where the customer enters their card or picks another payment method. You only build a signed link to it. This makes no request, so don't `await` it on `AsyncNuvei`.
+
+```python
+page = client.payment_page(
+    total_amount="25.00",
+    currency="USD",
+    user_token_id="customer_12345",
+    item_name_1="Order 1001",
+    item_amount_1="25.00",
+    item_quantity_1="1",
+    merchant_unique_id="order-1001",
+    email="jane@example.com",
+    country="US",
+    success_url="https://example.com/success",
+    notify_url="https://example.com/nuvei/webhook",
+)
+
+# Redirect the customer to page.url, or POST page.fields to page.action from a form.
+```
+
+For withdrawals, `client.withdrawal_page` does the same for a customer who already exists:
+
+```python
+page = client.withdrawal_page(
+    user_token="auto",
+    user_token_id="customer_12345",
+    wd_amount="25.00",
+    wd_currency="USD",
+    wd_min_amount="10.00",
+    wd_max_amount="100.00",
+)
+```
+
+- **Field names** follow Nuvei's lists for the [payment page](https://docs.nuvei.com/documentation/accept-payment/payment-page/input-parameters/) and the [withdrawal page](https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier/withdrawal-guide/), which differ from the rest of the API. You can pass any field in them.
+- **Total**: `total_amount` must equal the items plus tax, shipping and handling, less discounts.
+- **Callback URLs** set with `url_details` are used here too.
+- **Result**: confirm payments with the webhook, not with the page the customer returns to. You can check the parameters of the return URL with `verify_webhook`.
+- Nuvei asks for a form POST instead of a link for the Cashier in production.
+
 ### Additional Fields
 
 Methods send every keyword argument you pass, so you can use any field in Nuvei's reference, including ones this README doesn't mention:
@@ -659,6 +725,18 @@ is_valid = verify_event_webhook(raw_body, headers.get("checksum"), merchant_secr
 ```
 
 `verify_webhook` was checked with real sandbox deliveries for a sale, an auth, a settle, a refund, a void and a decline. `verify_event_webhook` was checked with the example Nuvei publishes, not with a real event.
+
+Withdrawal DMNs sign every field in the order sent, so pass the raw form body here too:
+
+```python
+from nuvei import verify_withdrawal_webhook
+
+is_valid = verify_withdrawal_webhook(raw_body, merchant_secret_key="your_secret_key")
+```
+
+Nuvei can wait for your answer to a new request: `action=APPROVE`, `action=DECLINE` or `action=POSTPONE`. `APPROVE` pays the customer, so verify first. See Nuvei's [guide](https://docs.nuvei.com/documentation/integration/webhooks/withdrawal-dmns/).
+
+Nuvei sets the address for these DMNs on your account, so ask its integration team to change it. A `notificationUrl` in the request is ignored, and so is the client's `url_details`.
 
 For custom DMN types with different field orderings:
 

@@ -8,9 +8,12 @@ from __future__ import annotations
 import os
 import uuid
 
+import httpx
 import pytest
 
-from nuvei import Nuvei, is_approved
+from nuvei import APIError, AuthenticationError, Nuvei, is_approved
+
+from .test_services_withdrawals import METHODS
 
 pytestmark = pytest.mark.skipif(os.environ.get("NUVEI_SANDBOX_TESTS") != "1", reason="needs Nuvei sandbox keys")
 
@@ -119,3 +122,38 @@ def test_google_pay_register_domains(nuvei):
     result = nuvei.google_pay.register_domains(domainNames=domains, agreedToGooglePayTermsAndConditions="true")
     assert [entry["status"] for entry in result["domains"]] == ["SUCCESS"] * len(domains)
     assert sorted(nuvei.google_pay.get_registered_domains()["domains"]) == sorted(domains)
+
+
+@pytest.mark.parametrize("method", METHODS)
+def test_withdrawal_signature(nuvei, method):
+    """Names a customer, request or order that cannot exist, so nothing is created or changed."""
+    fields = dict(METHODS[method][2])
+    for name, value in (("userTokenId", unique()), ("merchantSiteIds", [nuvei.merchant_site_id])):
+        if name in fields:
+            fields[name] = value
+    try:
+        getattr(nuvei.withdrawals, method)(**fields)
+    except AuthenticationError:
+        raise
+    except APIError as exc:
+        assert "not found" in exc.reason or "Invalid userTokenId" in exc.reason
+
+
+@pytest.mark.parametrize("secret", ["right", "wrong"])
+def test_hosted_pages(nuvei, user, secret):
+    """Opens the pages without submitting anything. Nuvei shows an error or redirects if the signature is wrong."""
+    client = nuvei
+    if secret == "wrong":
+        client = Nuvei(nuvei.merchant_id, nuvei.merchant_site_id, "wrong", "test", url_details=URLS)
+    deposit = client.payment_page(
+        total_amount="10.00", currency="USD", user_token_id=user, item_name_1="Test product", item_amount_1="10.00",
+        item_quantity_1="1", first_name="José",
+    )
+    withdrawal = client.withdrawal_page(
+        user_token="auto", user_token_id=user, wd_amount="10.00", wd_currency="USD", wd_min_amount="1.00",
+        wd_max_amount="20.00", customField1="José",
+    )
+    accepted = secret == "right"
+    assert (httpx.get(deposit.url, timeout=60).status_code == 200) is accepted
+    assert (httpx.post(deposit.action, data=deposit.fields, timeout=60).status_code == 200) is accepted
+    assert ("Invalid checksum" not in httpx.get(withdrawal.url, timeout=60).text) is accepted

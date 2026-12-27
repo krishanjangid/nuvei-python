@@ -9,7 +9,12 @@ from urllib.parse import parse_qs
 import pytest
 
 from nuvei.exceptions import ChecksumError, ConfigurationError
-from nuvei.webhook import verify_event_webhook, verify_webhook, verify_webhook_generic
+from nuvei.webhook import (
+    verify_event_webhook,
+    verify_webhook,
+    verify_webhook_generic,
+    verify_withdrawal_webhook,
+)
 
 # Worked example published by Nuvei, including the digest:
 # https://docs.nuvei.com/documentation/integration/webhooks/payment-dmns
@@ -201,3 +206,39 @@ def test_empty_secret_is_refused(secret):
     for call in calls:
         with pytest.raises(ConfigurationError, match="empty"):
             call()
+
+
+class TestVerifyWithdrawalWebhook:
+    # From the example in Nuvei's guide, which has no digest: name=value in the order sent, then the secret.
+    SIGNED = (
+        "wdRequestId=67655508wdRequestStatus=ApprovedfirstName=JOHN MIKEnameOnCard=John Mike=DoecardNumber=5****1111"
+        "uniqueCC=XBpC+YLnKQ=message=amount=10.00"
+    )
+    BODY = (
+        "wdRequestId=67655508&wdRequestStatus=Approved&firstName=JOHN+MIKE&nameOnCard=John%20Mike%3DDoe"
+        "&cardNumber=5****1111&uniqueCC=XBpC%2BYLnKQ%3D&message=&amount=10.00"
+    )
+    CHECKSUM = hashlib.sha256((SIGNED + SECRET).encode()).hexdigest()
+
+    @pytest.mark.parametrize("body", [
+        f"{BODY}&checksum={CHECKSUM}", f"checksum={CHECKSUM.upper()}&{BODY}", f"{BODY}&checksum={CHECKSUM}".encode(),
+    ])
+    def test_valid(self, body):
+        assert verify_withdrawal_webhook(body, SECRET) is True
+        assert verify_withdrawal_webhook(body, "other") is False
+
+    @pytest.mark.parametrize("body", [
+        f"{BODY.replace('Approved', 'Declined')}&checksum={CHECKSUM}",
+        f"{BODY.replace('message=&', '')}&checksum={CHECKSUM}",
+        f"{BODY}&extra=1&checksum={CHECKSUM}",
+        f"amount=10.00&{BODY.replace('&amount=10.00', '')}&checksum={CHECKSUM}",
+        f"{BODY}&checksum={CHECKSUM}&checksum={CHECKSUM}",
+        BODY, "", b"\xff", "a=%FF&checksum=" + CHECKSUM, "a=\ud800&checksum=" + CHECKSUM,
+        None, 5, {"checksum": CHECKSUM},
+    ])
+    def test_refused(self, body):
+        assert verify_withdrawal_webhook(body, SECRET) is False
+
+    def test_empty_secret(self):
+        with pytest.raises(ConfigurationError):
+            verify_withdrawal_webhook(self.BODY, " ")

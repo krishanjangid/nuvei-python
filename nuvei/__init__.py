@@ -30,6 +30,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING as _TYPE_CHECKING
 
+from ._hosted_page import HostedPage
 from .checksum import HashAlgorithm, calculate_checksum
 from .client import AsyncNuvei, Nuvei, is_approved
 from .config import Environment, ServerConfig
@@ -51,7 +52,7 @@ from .exceptions import (
     UnknownOutcomeError,
     ValidationError,
 )
-from .webhook import verify_event_webhook, verify_webhook, verify_webhook_generic
+from .webhook import verify_event_webhook, verify_webhook, verify_webhook_generic, verify_withdrawal_webhook
 
 __all__ = [
     # Clients
@@ -77,10 +78,13 @@ __all__ = [
     "TransportError",
     "UnknownOutcomeError",
     "ValidationError",
+    # Hosted pages
+    "HostedPage",
     # Webhooks
     "verify_event_webhook",
     "verify_webhook",
     "verify_webhook_generic",
+    "verify_withdrawal_webhook",
     # Utilities
     "is_approved",
     "calculate_checksum",
@@ -90,7 +94,7 @@ __all__ = [
     "LOCALES",
 ]
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 if _TYPE_CHECKING:
     from .constants import COUNTRY_CODES, CURRENCIES, LOCALES

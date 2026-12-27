@@ -13,6 +13,7 @@ from typing import Any
 import httpx
 
 from ._endpoint import ALL_URLS, Endpoint
+from ._hosted_page import PAYMENT_PAGE_URLS, WITHDRAWAL_PAGE_URLS, HostedPage, sign_page
 from ._transport import (
     DEFAULT_TIMEOUT,
     check_max_retries,
@@ -49,6 +50,7 @@ from .services.subscriptions import SubscriptionService
 from .services.three_d_secure import ThreeDSecureService
 from .services.user_payment_options import UserPaymentOptionService
 from .services.users import UserService
+from .services.withdrawals import WithdrawalService
 
 _SOURCE_APPLICATION = "PYTHON_SDK"
 
@@ -57,6 +59,7 @@ _ERRORS_BY_CODE: dict[int, type[APIError]] = {
     1001: AuthenticationError,
     1013: AuthenticationError,
     1022: AuthenticationError,
+    9000: AuthenticationError,  # an invalid checksum, from the withdrawal API
     1069: SessionExpiredError,
     1019: InvalidRequestError,
     1040: InvalidRequestError,
@@ -159,6 +162,47 @@ class _ClientBase:
         )
         return self._session_token
 
+    def payment_page(self, **fields: Any) -> HostedPage:
+        """Return a signed link to Nuvei's Payment Page or Cashier. Makes no request.
+
+        Nuvei names these fields differently from the rest of its API: ``total_amount``, not ``totalAmount``.
+
+        Required kwargs:
+            total_amount, currency, user_token_id, item_name_1, item_amount_1, item_quantity_1
+        Optional kwargs:
+            Any field in Nuvei's list, such as email, country, payment_method, success_url or notify_url:
+            https://docs.nuvei.com/documentation/accept-payment/payment-page/input-parameters/
+        """
+        return self._hosted_page("purchase.do", PAYMENT_PAGE_URLS, fields, "time_stamp", "%Y-%m-%d.%H:%M:%S")
+
+    def withdrawal_page(self, **fields: Any) -> HostedPage:
+        """Return a signed link to the page where a customer asks for a withdrawal. Makes no request.
+
+        The customer must already exist: see ``client.users.create_user``.
+
+        Required kwargs:
+            user_token_id, user_token (``"auto"``), wd_amount, wd_currency, wd_min_amount, wd_max_amount
+        Optional kwargs:
+            Any field in Nuvei's list, such as wd_open_amount, layout, successUrl or failUrl:
+            https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier/withdrawal-guide/
+        """
+        return self._hosted_page(
+            "withdrawal/withdraw.do", WITHDRAWAL_PAGE_URLS, fields, "timeStamp", "%Y%m%d%H%M%S"
+        )
+
+    def _hosted_page(
+        self, path: str, url_names: dict[str, str], fields: dict[str, Any], time_field: str, time_format: str
+    ) -> HostedPage:
+        params = {
+            "merchant_id": self.merchant_id,
+            "merchant_site_id": self.merchant_site_id,
+            time_field: datetime.now(tz=timezone.utc).strftime(time_format),
+            **{url_names[name]: url for name, url in self._url_details.items() if name in url_names},
+            **fields,
+        }
+        action = f"{self.server_config.base_url}/ppp/{path}"
+        return sign_page(action, params, secret_key=self.merchant_secret_key, algorithm=self.algorithm)
+
     # -- helpers exposed to service modules --
 
     def _inject_credentials(self, data: dict[str, Any]) -> dict[str, Any]:
@@ -248,7 +292,7 @@ class _ClientBase:
     def _handle_response(
         cls, body: dict[str, Any], endpoint_name: str, *, http_status: int | None = None
     ) -> dict[str, Any]:
-        if body.get("status") == "ERROR":
+        if str(body.get("status")).upper() == "ERROR":
             raise cls._api_error(body, endpoint_name, http_status=http_status)
         return body
 
@@ -321,6 +365,7 @@ class Nuvei(_ClientBase):
         self.advanced_apm = AdvancedAPMService(self)
         self.google_pay = GooglePayService(self)
         self.disputes = DisputeService(self)
+        self.withdrawals = WithdrawalService(self)
 
     # -- convenience shortcuts --
 
@@ -418,6 +463,7 @@ class AsyncNuvei(_ClientBase):
         self.advanced_apm = AdvancedAPMService(self)
         self.google_pay = GooglePayService(self)
         self.disputes = DisputeService(self)
+        self.withdrawals = WithdrawalService(self)
 
     async def get_session_token(self, **kwargs: Any) -> dict[str, Any]:
         result = await self.authentication.get_session_token(**kwargs)

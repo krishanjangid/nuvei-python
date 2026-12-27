@@ -23,6 +23,7 @@ _BASE_URLS: dict[str, str] = {
 }
 
 API_PATH = "/ppp/api/v1"
+_WITHDRAWAL = "withdrawal/"
 _LOCAL_HOSTS = ("localhost", "127.0.0.1", "::1")
 
 
@@ -63,4 +64,6 @@ class ServerConfig:
 
     def endpoint(self, service: str) -> str:
         """Return the full URL for an API endpoint (e.g. 'payment' → '.../payment.do')."""
+        if service.startswith(_WITHDRAWAL):
+            return f"{self.base_url}/ppp/api/{service}.do"
         return f"{self.api_url}/{service}.do"
