@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from enum import Enum
 
+from .exceptions import ConfigurationError
+
 
 class Environment(str, Enum):
     PRODUCTION = "prod"
@@ -28,10 +30,12 @@ class ServerConfig:
     __slots__ = ("environment", "base_url")
 
     def __init__(self, environment: str | Environment = Environment.PRODUCTION) -> None:
-        if isinstance(environment, str):
-            environment = Environment(environment.lower())
-        self.environment = environment
-        self.base_url = _BASE_URLS[environment]
+        try:
+            self.environment = Environment(environment.lower())
+        except (AttributeError, ValueError):
+            supported = ", ".join(repr(e.value) for e in Environment)
+            raise ConfigurationError(f"Unknown environment {environment!r}; use one of {supported}") from None
+        self.base_url = _BASE_URLS[self.environment]
 
     @property
     def api_url(self) -> str:

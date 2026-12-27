@@ -1,0 +1,490 @@
+{
+  "openOrder": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "amount",
+      "currency",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#openOrder"
+  },
+  "updateOrder": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "amount",
+      "currency",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#updateOrder"
+  },
+  "getSessionToken": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#getSessionToken"
+  },
+  "payment": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "amount",
+      "currency",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#payment"
+  },
+  "settleTransaction": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "clientUniqueId",
+      "amount",
+      "currency",
+      "relatedTransactionId",
+      "authCode",
+      "comment",
+      "urlDetails",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#settleTransaction"
+  },
+  "refundTransaction": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "clientUniqueId",
+      "amount",
+      "currency",
+      "relatedTransactionId",
+      "authCode",
+      "comment",
+      "urlDetails",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#refundTransaction"
+  },
+  "voidTransaction": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "clientUniqueId",
+      "amount",
+      "currency",
+      "relatedTransactionId",
+      "authCode",
+      "comment",
+      "urlDetails",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#voidTransaction"
+  },
+  "payout": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "amount",
+      "currency",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#payout"
+  },
+  "p2pPayment": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "amount",
+      "currency",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#p2pPayment"
+  },
+  "getTransactionDetails": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "transactionId",
+      "clientUniqueId",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#getTransactionDetails"
+  },
+  "getPayoutStatus": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#getPayoutStatus"
+  },
+  "authorize3d": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "amount",
+      "currency",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#authorize3d"
+  },
+  "getMerchantPaymentMethods": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getMerchantPaymentMethods"
+  },
+  "createUser": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "clientRequestId",
+      "firstName",
+      "lastName",
+      "address",
+      "state",
+      "city",
+      "zip",
+      "countryCode",
+      "phone",
+      "locale",
+      "email",
+      "county",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#createUser"
+  },
+  "updateUser": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "clientRequestId",
+      "firstName",
+      "lastName",
+      "address",
+      "state",
+      "city",
+      "zip",
+      "countryCode",
+      "phone",
+      "locale",
+      "email",
+      "county",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#updateUser"
+  },
+  "getUserDetails": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "clientRequestId",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getUserDetails"
+  },
+  "addUPOCreditCard": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "clientRequestId",
+      "ccCardNumber",
+      "ccExpMonth",
+      "ccExpYear",
+      "ccNameOnCard",
+      "billingAddress",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCard"
+  },
+  "addUPOCreditCardByToken": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "clientRequestId",
+      "ccExpMonth",
+      "ccExpYear",
+      "ccNameOnCard",
+      "ccToken",
+      "brand",
+      "uniqueCC",
+      "bin",
+      "last4Digits",
+      "billingAddress",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCardByToken"
+  },
+  "addUPOCreditCardByTempToken": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCardByTempToken"
+  },
+  "addUPOAPM": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "clientRequestId",
+      "paymentMethodName",
+      "apmData",
+      "billingAddress",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOAPM"
+  },
+  "editUPOCC": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "clientRequestId",
+      "userPaymentOptionId",
+      "ccExpMonth",
+      "ccExpYear",
+      "ccNameOnCard",
+      "billingAddress",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editUPOCC"
+  },
+  "editUPOAPM": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "clientRequestId",
+      "userPaymentOptionId",
+      "apmData",
+      "billingAddress",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editUPOAPM"
+  },
+  "deleteUPO": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "clientRequestId",
+      "userPaymentOptionId",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#deleteUPO"
+  },
+  "getUserUPOs": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "clientRequestId",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getUserUPOs"
+  },
+  "suspendUPO": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "clientRequestId",
+      "userPaymentOptionId",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#suspendUPO"
+  },
+  "enableUPO": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "clientRequestId",
+      "userPaymentOptionId",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#enableUPO"
+  },
+  "registerGooglePayDomains": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "domainNames",
+      "agreedToGooglePayTermsAndConditions",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#registerGooglePayDomains"
+  },
+  "unregisterGooglePayDomains": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "domainNames",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#unregisterGooglePayDomains"
+  },
+  "getRegisteredGooglePayDomains": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "clientRequestId",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getRegisteredGooglePayDomains"
+  },
+  "createPlan": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "name",
+      "initialAmount",
+      "recurringAmount",
+      "currency",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#createPlan"
+  },
+  "editPlan": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "planId",
+      "initialAmount",
+      "recurringAmount",
+      "currency",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editPlan"
+  },
+  "getPlansList": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "planIds",
+      "currency",
+      "planStatus",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getPlansList"
+  },
+  "createSubscription": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "planId",
+      "userPaymentOptionId",
+      "initialAmount",
+      "recurringAmount",
+      "currency",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#createSubscription"
+  },
+  "editSubscription": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "subscriptionId",
+      "userPaymentOptionId",
+      "recurringAmount",
+      "currency",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editSubscription"
+  },
+  "getSubscriptionsList": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "userTokenId",
+      "planIds",
+      "subscriptionId",
+      "subscriptionStatus",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getSubscriptionsList"
+  },
+  "cancelSubscription": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "subscriptionId",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#cancelSubscription"
+  },
+  "preDisputeDecision": {
+    "fields": [
+      "merchantId",
+      "merchantSiteId",
+      "decisionDescription",
+      "timeStamp",
+      "merchantSecretKey"
+    ],
+    "source": "https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#preDisputeDecision"
+  }
+}

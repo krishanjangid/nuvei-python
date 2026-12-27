@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added
+
+- `InvalidResponseError`, a `TransportError` with `http_status` and `body_excerpt`
+- `ConfigurationError`, which is also a `ValueError`
+
+### Fixed
+
+- A response that is not a JSON object, such as a gateway's HTML error page, raises `InvalidResponseError` instead of `json.JSONDecodeError` or `AttributeError`
+- Request data that cannot be sent as JSON raises `ValidationError` instead of `TypeError` or `ValueError`
+- An unknown `environment` raises `ConfigurationError`; code that catches `ValueError` keeps working
+
 ### Changed
 
 - Package metadata uses an SPDX licence expression, and the version is read from `nuvei/__init__.py` only
