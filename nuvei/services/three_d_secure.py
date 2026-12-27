@@ -21,12 +21,15 @@ DYNAMIC3D_CHECKSUM_FIELDS = [
 class ThreeDSecureService:
     """Synchronous 3D Secure operations.
 
-    Typical 3DS 2.0 flow:
-        1. ``initPayment`` → check if card supports 3DS, get ``threeD`` data
+    These endpoints authenticate the cardholder without taking a payment:
+        1. ``initPayment`` → check if the card supports 3DS
         2. Perform 3DS fingerprinting (client-side iframe)
-        3. ``authorize3d`` → submit 3DS challenge result
-        4. ``verify3d`` → verify the 3DS authentication
-        5. ``payment`` → complete the payment with liability shift
+        3. ``authorize3d`` → authenticate; the issuer may ask for a challenge
+        4. Run the challenge if ``transactionStatus`` is ``REDIRECT``
+        5. ``verify3d`` → fetch the result after the challenge
+
+    To authenticate and pay with Nuvei, call ``payment`` with a ``threeD`` block
+    instead. It does not use ``authorize3d`` or ``verify3d``.
 
     For 3DS Method (fingerprinting), pass
     ``paymentOption.card.threeD.methodNotificationUrl`` in the ``initPayment`` call.
@@ -36,25 +39,25 @@ class ThreeDSecureService:
         self._client = client
 
     def authorize3d(self, **kwargs: Any) -> dict[str, Any]:
-        """Submit 3D Secure authorization (``/authorize3d``).
+        """Authenticate the cardholder without taking a payment (``/authorize3d``).
 
-        Called after the cardholder completes the 3DS challenge. Sends the
-        authentication data to Nuvei for verification.
+        Called before any challenge. If ``transactionStatus`` is ``REDIRECT``,
+        run the challenge and then call :meth:`verify3d`.
 
         Required kwargs:
-            sessionToken, amount, currency, paymentOption, relatedTransactionId
-        The ``paymentOption.card.threeD`` object should contain the 3DS result
-        fields from the challenge.
+            sessionToken, amount, currency, paymentOption (with ``card.threeD``),
+            relatedTransactionId (from ``initPayment``), billingAddress, deviceDetails
         """
         data: dict[str, Any] = {**kwargs}
         data = self._client._sign(data, AUTHORIZE3D_CHECKSUM_FIELDS)
         return self._client.request("authorize3d", data)
 
     def verify3d(self, **kwargs: Any) -> dict[str, Any]:
-        """Verify 3D Secure authentication result (``/verify3d``).
+        """Fetch the authentication result after a challenge (``/verify3d``).
 
         Required kwargs:
-            sessionToken, amount, currency, paymentOption
+            sessionToken, amount, currency, paymentOption,
+            relatedTransactionId (from ``authorize3d``), billingAddress, deviceDetails
         """
         data: dict[str, Any] = {**kwargs}
         data = self._client._inject_credentials(data)
