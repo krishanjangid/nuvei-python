@@ -11,9 +11,10 @@ import httpx
 
 from .checksum import HashAlgorithm, build_checksum_string, calculate_checksum
 from .config import Environment, ServerConfig
-from .exceptions import APIError, AuthenticationError, TransportError
+from .exceptions import APIError, AuthenticationError, InvalidResponseError, TransportError, ValidationError
 
 _SOURCE_APPLICATION = "PYTHON_SDK"
+_BODY_EXCERPT_LENGTH = 500
 
 logger = logging.getLogger("nuvei")
 
@@ -25,6 +26,23 @@ def _timestamp() -> str:
 
 def _uuid() -> str:
     return str(uuid.uuid4())
+
+
+def _json_object(response: httpx.Response) -> dict[str, Any] | None:
+    """Return the response body if it is a JSON object, otherwise *None*."""
+    try:
+        body = response.json()
+    except (ValueError, RecursionError):
+        return None
+    return body if isinstance(body, dict) else None
+
+
+def _invalid_response(response: httpx.Response, endpoint: str) -> InvalidResponseError:
+    return InvalidResponseError(
+        f"HTTP {response.status_code} from {endpoint} did not contain a JSON object",
+        http_status=response.status_code,
+        body_excerpt=response.text[:_BODY_EXCERPT_LENGTH],
+    )
 
 
 class _ClientBase:
@@ -102,6 +120,38 @@ class _ClientBase:
             self._session_token = token
 
     @staticmethod
+    def _build_request(http: httpx.Client | httpx.AsyncClient, url: str, data: dict[str, Any]) -> httpx.Request:
+        try:
+            return http.build_request("POST", url, json=data)
+        except (TypeError, ValueError) as exc:
+            raise ValidationError(f"Request data cannot be sent as JSON ({type(exc).__name__})") from exc
+
+    @staticmethod
+    def _http_status_error(response: httpx.Response, endpoint: str) -> APIError | InvalidResponseError:
+        logger.error("HTTP %s from %s", response.status_code, endpoint)
+        body = _json_object(response)
+        if body is None and response.content:
+            return _invalid_response(response, endpoint)
+        return APIError(
+            f"HTTP {response.status_code} from {endpoint}",
+            err_code=response.status_code,
+            response_body=body,
+        )
+
+    @staticmethod
+    def _transport_error(exc: httpx.HTTPError, endpoint: str) -> TransportError:
+        logger.error("Transport error calling %s: %s", endpoint, exc)
+        return TransportError(f"Transport error calling {endpoint}: {exc}")
+
+    def _read_body(self, response: httpx.Response, endpoint: str) -> dict[str, Any]:
+        body = _json_object(response)
+        if body is None:
+            logger.error("Response from %s is not a JSON object", endpoint)
+            raise _invalid_response(response, endpoint)
+        logger.debug("Response from %s: status=%s errCode=%s", endpoint, body.get("status"), body.get("errCode"))
+        return self._handle_response(body, endpoint)
+
+    @staticmethod
     def _handle_response(body: dict[str, Any], endpoint_name: str) -> dict[str, Any]:
         err_code = body.get("errCode", -1)
         status = body.get("status", "")
@@ -177,23 +227,15 @@ class Nuvei(_ClientBase):
         """POST *data* as JSON to the given *endpoint* and return the parsed response."""
         url = self.server_config.endpoint(endpoint)
         logger.debug("POST %s", url)
+        request = self._build_request(self._http, url, data)
         try:
-            resp = self._http.post(url, json=data)
+            resp = self._http.send(request)
             resp.raise_for_status()
         except httpx.HTTPStatusError as exc:
-            logger.error("HTTP %s from %s", exc.response.status_code, endpoint)
-            raise APIError(
-                f"HTTP {exc.response.status_code} from {endpoint}",
-                err_code=exc.response.status_code,
-                response_body=exc.response.json() if exc.response.content else None,
-            ) from exc
+            raise self._http_status_error(exc.response, endpoint) from exc
         except httpx.HTTPError as exc:
-            logger.error("Transport error calling %s: %s", endpoint, exc)
-            raise TransportError(f"Transport error calling {endpoint}: {exc}") from exc
-
-        body = resp.json()
-        logger.debug("Response from %s: status=%s errCode=%s", endpoint, body.get("status"), body.get("errCode"))
-        return self._handle_response(body, endpoint)
+            raise self._transport_error(exc, endpoint) from exc
+        return self._read_body(resp, endpoint)
 
     def close(self) -> None:
         self._http.close()
@@ -262,23 +304,15 @@ class AsyncNuvei(_ClientBase):
     async def request(self, endpoint: str, data: dict[str, Any]) -> dict[str, Any]:
         url = self.server_config.endpoint(endpoint)
         logger.debug("POST %s", url)
+        request = self._build_request(self._http, url, data)
         try:
-            resp = await self._http.post(url, json=data)
+            resp = await self._http.send(request)
             resp.raise_for_status()
         except httpx.HTTPStatusError as exc:
-            logger.error("HTTP %s from %s", exc.response.status_code, endpoint)
-            raise APIError(
-                f"HTTP {exc.response.status_code} from {endpoint}",
-                err_code=exc.response.status_code,
-                response_body=exc.response.json() if exc.response.content else None,
-            ) from exc
+            raise self._http_status_error(exc.response, endpoint) from exc
         except httpx.HTTPError as exc:
-            logger.error("Transport error calling %s: %s", endpoint, exc)
-            raise TransportError(f"Transport error calling {endpoint}: {exc}") from exc
-
-        body = resp.json()
-        logger.debug("Response from %s: status=%s errCode=%s", endpoint, body.get("status"), body.get("errCode"))
-        return self._handle_response(body, endpoint)
+            raise self._transport_error(exc, endpoint) from exc
+        return self._read_body(resp, endpoint)
 
     async def close(self) -> None:
         await self._http.aclose()

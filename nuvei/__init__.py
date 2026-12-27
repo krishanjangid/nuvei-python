@@ -36,6 +36,8 @@ from .exceptions import (
     APIError,
     AuthenticationError,
     ChecksumError,
+    ConfigurationError,
+    InvalidResponseError,
     NuveiError,
     TransportError,
     ValidationError,
@@ -55,6 +57,8 @@ __all__ = [
     "APIError",
     "AuthenticationError",
     "ChecksumError",
+    "ConfigurationError",
+    "InvalidResponseError",
     "TransportError",
     "ValidationError",
     # Webhooks
