@@ -51,7 +51,7 @@ class OrderService(Service[ResultT]):
         """Retrieve details for an order (``/getOrderDetails``).
 
         Required kwargs:
-            sessionToken or orderId
+            sessionToken, orderId (both from ``openOrder``)
         """
         return self._send(GET_ORDER_DETAILS, kwargs)
 

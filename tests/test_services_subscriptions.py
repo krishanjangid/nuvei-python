@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import pytest
+
+from nuvei import ValidationError
 from nuvei.services.subscriptions import (
     CANCEL_SUBSCRIPTION_CHECKSUM_FIELDS,
     CREATE_PLAN_CHECKSUM_FIELDS,
@@ -103,15 +106,22 @@ class TestGetSubscriptionsList:
 
     def test_passes_filters(self, client, mock_request):
         client.subscriptions.get_subscriptions_list(
-            userTokenId="u1", subscriptionStatus="ACTIVE",
+            userTokenId="u1", subscriptionStatuses=["ACTIVE", "INACTIVE"],
         )
         _, data = mock_request.call_args[0]
-        assert data["subscriptionStatus"] == "ACTIVE"
+        assert data["subscriptionStatuses"] == ["ACTIVE", "INACTIVE"]
+
+    def test_refuses_the_name_nuvei_ignores(self, client, mock_request):
+        with pytest.raises(ValidationError, match="subscriptionStatuses"):
+            client.subscriptions.get_subscriptions_list(subscriptionStatus="ACTIVE")
+        mock_request.assert_not_called()
 
 
 class TestGetSubscriptionPlans:
     def test_calls_correct_endpoint(self, client, mock_request):
-        client.subscriptions.get_subscription_plans()
+        with pytest.warns(DeprecationWarning, match="get_plans_list") as caught:
+            client.subscriptions.get_subscription_plans()
+        assert caught[0].filename == __file__
         endpoint, _ = mock_request.call_args[0]
         assert endpoint == "getSubscriptionPlans"
 
@@ -158,7 +168,7 @@ class TestSubscriptionChecksumFields:
     def test_get_subscriptions_list_checksum_fields(self):
         assert GET_SUBSCRIPTIONS_LIST_CHECKSUM_FIELDS == [
             "merchantId", "merchantSiteId", "userTokenId", "planIds",
-            "subscriptionIds", "subscriptionStatus", "timeStamp", "secretKey",
+            "subscriptionIds", "subscriptionStatuses", "timeStamp", "secretKey",
         ]
 
     def test_get_subscription_plans_checksum_fields(self):
