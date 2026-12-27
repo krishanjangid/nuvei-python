@@ -6,7 +6,7 @@ import asyncio
 import time
 import uuid
 import warnings
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from datetime import datetime, timezone
 from typing import Any
 
@@ -23,12 +23,12 @@ from ._transport import (
     retry_delay,
     transport_error,
 )
+from ._urls import UrlDefaults, check_url_details, with_default_urls
 from .checksum import HashAlgorithm, build_checksum_string, calculate_checksum, json_ready
 from .config import Environment, ServerConfig
 from .exceptions import (
     APIError,
     AuthenticationError,
-    ConfigurationError,
     DeclinedError,
     InvalidRequestError,
     NuveiError,
@@ -98,20 +98,6 @@ def _transaction_status(body: dict[str, Any]) -> str:
     return status.upper() if isinstance(status, str) else ""
 
 
-def _check_url_details(urls: Mapping[str, str | None] | None) -> dict[str, str]:
-    """Return the URLs that are set. *None* is skipped, so an unset environment variable can be passed as it is."""
-    if urls is None:
-        return {}
-    if not isinstance(urls, Mapping):
-        raise ConfigurationError("url_details must be a dict")
-    for name, url in urls.items():
-        if name not in ALL_URLS:
-            raise ConfigurationError(f"Unknown url_details field {name!r}; use one of {', '.join(ALL_URLS)}")
-        if url is not None and (not isinstance(url, str) or not url.strip()):
-            raise ConfigurationError(f"url_details {name} must be a URL or None")
-    return {name: url for name, url in urls.items() if url is not None}
-
-
 def is_approved(response: dict[str, Any]) -> bool:
     """Return whether *response* reports an approved transaction.
 
@@ -139,7 +125,7 @@ class _ClientBase:
         raise_on_decline: bool = False,
         base_url: str | None = None,
         max_retries: int = 0,
-        url_details: Mapping[str, str | None] | None = None,
+        url_details: UrlDefaults | None = None,
     ) -> None:
         if request_validation is not None:
             _warn_deprecated("request_validation has never done anything")
@@ -160,7 +146,7 @@ class _ClientBase:
         self.source_application = source_application or _SOURCE_APPLICATION
         self.web_master_id = web_master_id or ""
         self.raise_on_decline = raise_on_decline
-        self._url_details = _check_url_details(url_details)
+        self._url_details = check_url_details(url_details, ALL_URLS)
         self._session_token: str | None = None
 
     @property
@@ -212,9 +198,7 @@ class _ClientBase:
         try:
             data: dict[str, Any] = json_ready(params)
             defaults = {name: url for name, url in self._url_details.items() if name in endpoint.urls}
-            given = data.get("urlDetails", {})
-            if defaults and isinstance(given, dict):
-                data["urlDetails"] = {**defaults, **given}
+            data = with_default_urls(data, defaults)
             if endpoint.checksum is not None:
                 return self._sign(data, endpoint.checksum)
         except RecursionError as exc:
