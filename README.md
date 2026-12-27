@@ -599,7 +599,7 @@ def handle_webhook(raw_body, headers):
 - Pass the raw body. The secret is the DMN key from [REST 2.0 API Credentials](https://docs.nuvei.com/documentation/control-panel-docs/settings/rest-2-0-api-credentials/), not the API key.
 - A webhook more than 300 seconds old is refused. Change that with `tolerance`.
 - For some payment methods a `pending` webhook is followed by a second one with the final status. The status can also be `updated`.
-- To receive webhooks on your machine, open a tunnel and use its address as `webhookUrl`. Nuvei can't reach `localhost`. To test your handler without Nuvei, sign a webhook yourself with a made-up secret:
+- To receive webhooks on your machine, open a tunnel with [Cloudflare Quick Tunnels](https://try.cloudflare.com/) (`cloudflared tunnel --url http://localhost:8000`) or [ngrok](https://ngrok.com/) (`ngrok http 8000`). Use its address, plus the path of your handler, as `webhookUrl`. Nuvei can't reach `localhost`. To test your handler without Nuvei, sign a webhook yourself with a made-up secret:
 
 ```python
 import base64
