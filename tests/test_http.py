@@ -132,6 +132,7 @@ async def test_request_contract(call, http, service, method, params, endpoint):
 def test_every_service_method_has_a_contract_case(client_class):
     client = client_class("mid", "sid", SECRET, "test")
     services = {name: value for name, value in vars(client).items() if type(value).__module__.startswith("nuvei.serv")}
+    del services["withdrawals"]  # tests/test_services_withdrawals.py
     methods = {(name, m) for name, value in services.items() for m in dir(value) if not m.startswith("_")}
     assert methods == {(service, method) for service, method, _, _ in ENDPOINTS} | {("google_pay", "get_merchant_info")}
 

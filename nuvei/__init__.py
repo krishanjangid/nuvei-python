@@ -50,7 +50,7 @@ from .exceptions import (
     UnknownOutcomeError,
     ValidationError,
 )
-from .webhook import verify_event_webhook, verify_webhook, verify_webhook_generic
+from .webhook import verify_event_webhook, verify_webhook, verify_webhook_generic, verify_withdrawal_webhook
 
 __all__ = [
     # Clients
@@ -79,6 +79,7 @@ __all__ = [
     "verify_event_webhook",
     "verify_webhook",
     "verify_webhook_generic",
+    "verify_withdrawal_webhook",
     # Utilities
     "is_approved",
     "calculate_checksum",

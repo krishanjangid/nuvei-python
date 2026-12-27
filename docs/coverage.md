@@ -10,9 +10,9 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 
 | Section | Done | Planned | Out of scope |
 |---|---|---|---|
-| REST 1.0 methods | 51 | 17 | 0 |
+| REST 1.0 methods | 68 | 0 | 0 |
 | REST 2.0 operations | 0 | 49 | 0 |
-| Guides | 15 | 284 | 224 |
+| Guides | 16 | 112 | 395 |
 | Methods in the SDK that Nuvei's reference no longer lists | 5 | 0 | 0 |
 | Browser methods in the REST 1.0 reference | 0 | 0 | 52 |
 
@@ -70,23 +70,23 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/editSubscription`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editSubscription) | done |  |
 | [`/ppp/api/v1/getSubscriptionsList`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getSubscriptionsList) | done |  |
 | [`/ppp/api/v1/cancelSubscription`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#cancelSubscription) | done |  |
-| [`/ppp/api/withdrawal/approveRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#approveRequest) | planned |  |
-| [`/ppp/api/withdrawal/cancelRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#cancelRequest) | planned |  |
-| [`/ppp/api/withdrawal/declineRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#declineRequest) | planned |  |
-| [`/ppp/api/withdrawal/placeWithdrawalOrder`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#placeWithdrawalOrder) | planned |  |
-| [`/ppp/api/withdrawal/sealRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#sealRequest) | planned |  |
-| [`/ppp/api/withdrawal/submitRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#submitRequest) | planned |  |
-| [`/ppp/api/withdrawal/getCandidatesForRefund`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getCandidatesForRefund) | planned |  |
-| [`/ppp/api/withdrawal/getRequests`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getRequests) | planned |  |
-| [`/ppp/api/withdrawal/getOrders`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getOrders) | planned |  |
-| [`/ppp/api/withdrawal/settleWithdrawalOrder`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#settleWithdrawalOrder) | planned |  |
-| [`/ppp/api/withdrawal/getOrderIds`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getOrderIds) | planned |  |
-| [`/ppp/api/withdrawal/settleOrdersInBatch`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#settleOrdersInBatch) | planned |  |
-| [`/ppp/api/withdrawal/deleteWithdrawalOrder`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#deleteWithdrawalOrder) | planned |  |
-| [`/ppp/api/withdrawal/updateOrdersDetails`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#updateOrdersDetails) | planned |  |
-| [`/ppp/api/withdrawal/getNetDeposits`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getNetDeposits) | planned |  |
-| [`/ppp/api/withdrawal/updateNetDepositValue`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#updateNetDepositValue) | planned |  |
-| [`/ppp/api/withdrawal/getUserPaymentMethodNetDeposits`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getUserPaymentMethodNetDeposits) | planned |  |
+| [`/ppp/api/withdrawal/approveRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#approveRequest) | done |  |
+| [`/ppp/api/withdrawal/cancelRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#cancelRequest) | done |  |
+| [`/ppp/api/withdrawal/declineRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#declineRequest) | done |  |
+| [`/ppp/api/withdrawal/placeWithdrawalOrder`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#placeWithdrawalOrder) | done |  |
+| [`/ppp/api/withdrawal/sealRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#sealRequest) | done |  |
+| [`/ppp/api/withdrawal/submitRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#submitRequest) | done |  |
+| [`/ppp/api/withdrawal/getCandidatesForRefund`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getCandidatesForRefund) | done |  |
+| [`/ppp/api/withdrawal/getRequests`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getRequests) | done |  |
+| [`/ppp/api/withdrawal/getOrders`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getOrders) | done |  |
+| [`/ppp/api/withdrawal/settleWithdrawalOrder`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#settleWithdrawalOrder) | done |  |
+| [`/ppp/api/withdrawal/getOrderIds`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getOrderIds) | done |  |
+| [`/ppp/api/withdrawal/settleOrdersInBatch`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#settleOrdersInBatch) | done |  |
+| [`/ppp/api/withdrawal/deleteWithdrawalOrder`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#deleteWithdrawalOrder) | done |  |
+| [`/ppp/api/withdrawal/updateOrdersDetails`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#updateOrdersDetails) | done |  |
+| [`/ppp/api/withdrawal/getNetDeposits`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getNetDeposits) | done |  |
+| [`/ppp/api/withdrawal/updateNetDepositValue`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#updateNetDepositValue) | done |  |
+| [`/ppp/api/withdrawal/getUserPaymentMethodNetDeposits`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getUserPaymentMethodNetDeposits) | done |  |
 | [`/ppp/api/v1/preDisputeDecision`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#preDisputeDecision) | done |  |
 
 ## REST 2.0 operations
@@ -272,54 +272,54 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [additional-links/web-sdk-2-0/web-sdk-2-0-methods](https://docs.nuvei.com/documentation/additional-links/web-sdk-2-0/web-sdk-2-0-methods/) | out of scope: browser or mobile SDK |  |
 | [additional-links/web-sdk-2-0/web-sdk-2-0-supported-functionality](https://docs.nuvei.com/documentation/additional-links/web-sdk-2-0/web-sdk-2-0-supported-functionality/) | out of scope: browser or mobile SDK |  |
 | [alternative-payment-methods-apms](https://docs.nuvei.com/documentation/alternative-payment-methods-apms/) | out of scope: overview or reference text with nothing to implement |  |
-| [apms-overview](https://docs.nuvei.com/documentation/apms-overview/) | planned | APM payments and payouts |
+| [apms-overview](https://docs.nuvei.com/documentation/apms-overview/) | out of scope: guide to local payment methods, not reviewed |  |
 | [apms-overview/account-details-capture](https://docs.nuvei.com/documentation/apms-overview/account-details-capture/) | done | `payments.account_capture` |
-| [apms-overview/apm-countries-and-currencies](https://docs.nuvei.com/documentation/apms-overview/apm-countries-and-currencies/) | planned | APM payments and payouts |
-| [apms-overview/apm-input-parameters](https://docs.nuvei.com/documentation/apms-overview/apm-input-parameters/) | planned | APM payments and payouts |
-| [apms-overview/apm-integrations](https://docs.nuvei.com/documentation/apms-overview/apm-integrations/) | planned | APM payments and payouts |
-| [apms-overview/apm-submethods](https://docs.nuvei.com/documentation/apms-overview/apm-submethods/) | planned | APM payments and payouts |
+| [apms-overview/apm-countries-and-currencies](https://docs.nuvei.com/documentation/apms-overview/apm-countries-and-currencies/) | out of scope: guide to local payment methods, not reviewed |  |
+| [apms-overview/apm-input-parameters](https://docs.nuvei.com/documentation/apms-overview/apm-input-parameters/) | out of scope: guide to local payment methods, not reviewed |  |
+| [apms-overview/apm-integrations](https://docs.nuvei.com/documentation/apms-overview/apm-integrations/) | out of scope: guide to local payment methods, not reviewed |  |
+| [apms-overview/apm-submethods](https://docs.nuvei.com/documentation/apms-overview/apm-submethods/) | out of scope: guide to local payment methods, not reviewed |  |
 | [apms-overview/handling-in-process-webview](https://docs.nuvei.com/documentation/apms-overview/handling-in-process-webview/) | out of scope: browser or mobile SDK |  |
 | [apms-overview/introduction-to-apms](https://docs.nuvei.com/documentation/apms-overview/introduction-to-apms/) | out of scope: overview or reference text with nothing to implement |  |
-| [asia-pacific-guides](https://docs.nuvei.com/documentation/asia-pacific-guides/) | planned | APM payments and payouts |
-| [asia-pacific-guides/alipay-hk](https://docs.nuvei.com/documentation/asia-pacific-guides/alipay-hk/) | planned | APM payments and payouts |
-| [asia-pacific-guides/alipay-unified](https://docs.nuvei.com/documentation/asia-pacific-guides/alipay-unified/) | planned | APM payments and payouts |
-| [asia-pacific-guides/apac-bank-transfer](https://docs.nuvei.com/documentation/asia-pacific-guides/apac-bank-transfer/) | planned | APM payments and payouts |
-| [asia-pacific-guides/au-pay](https://docs.nuvei.com/documentation/asia-pacific-guides/au-pay/) | planned | APM payments and payouts |
-| [asia-pacific-guides/bank-payouts](https://docs.nuvei.com/documentation/asia-pacific-guides/bank-payouts/) | planned | APM payments and payouts |
-| [asia-pacific-guides/dana](https://docs.nuvei.com/documentation/asia-pacific-guides/dana/) | planned | APM payments and payouts |
-| [asia-pacific-guides/dbarai](https://docs.nuvei.com/documentation/asia-pacific-guides/dbarai/) | planned | APM payments and payouts |
-| [asia-pacific-guides/dragonpay](https://docs.nuvei.com/documentation/asia-pacific-guides/dragonpay/) | planned | APM payments and payouts |
-| [asia-pacific-guides/duitnow](https://docs.nuvei.com/documentation/asia-pacific-guides/duitnow/) | planned | APM payments and payouts |
-| [asia-pacific-guides/gcash](https://docs.nuvei.com/documentation/asia-pacific-guides/gcash/) | planned | APM payments and payouts |
-| [asia-pacific-guides/gopay-indonesia](https://docs.nuvei.com/documentation/asia-pacific-guides/gopay-indonesia/) | planned | APM payments and payouts |
-| [asia-pacific-guides/india-payouts](https://docs.nuvei.com/documentation/asia-pacific-guides/india-payouts/) | planned | APM payments and payouts |
-| [asia-pacific-guides/kakaopay](https://docs.nuvei.com/documentation/asia-pacific-guides/kakaopay/) | planned | APM payments and payouts |
-| [asia-pacific-guides/konbini](https://docs.nuvei.com/documentation/asia-pacific-guides/konbini/) | planned | APM payments and payouts |
-| [asia-pacific-guides/line-pay](https://docs.nuvei.com/documentation/asia-pacific-guides/line-pay/) | planned | APM payments and payouts |
-| [asia-pacific-guides/local-payments-indonesia](https://docs.nuvei.com/documentation/asia-pacific-guides/local-payments-indonesia/) | planned | APM payments and payouts |
-| [asia-pacific-guides/lpay](https://docs.nuvei.com/documentation/asia-pacific-guides/lpay/) | planned | APM payments and payouts |
-| [asia-pacific-guides/merpay](https://docs.nuvei.com/documentation/asia-pacific-guides/merpay/) | planned | APM payments and payouts |
-| [asia-pacific-guides/momo-wallet](https://docs.nuvei.com/documentation/asia-pacific-guides/momo-wallet/) | planned | APM payments and payouts |
-| [asia-pacific-guides/naverpay](https://docs.nuvei.com/documentation/asia-pacific-guides/naverpay/) | planned | APM payments and payouts |
-| [asia-pacific-guides/npp](https://docs.nuvei.com/documentation/asia-pacific-guides/npp/) | planned | APM payments and payouts |
-| [asia-pacific-guides/online-bank-transfer-malaysia](https://docs.nuvei.com/documentation/asia-pacific-guides/online-bank-transfer-malaysia/) | planned | APM payments and payouts |
-| [asia-pacific-guides/online-banking-thailand](https://docs.nuvei.com/documentation/asia-pacific-guides/online-banking-thailand/) | planned | APM payments and payouts |
-| [asia-pacific-guides/payco](https://docs.nuvei.com/documentation/asia-pacific-guides/payco/) | planned | APM payments and payouts |
-| [asia-pacific-guides/paynow](https://docs.nuvei.com/documentation/asia-pacific-guides/paynow/) | planned | APM payments and payouts |
-| [asia-pacific-guides/paypay](https://docs.nuvei.com/documentation/asia-pacific-guides/paypay/) | planned | APM payments and payouts |
-| [asia-pacific-guides/payto](https://docs.nuvei.com/documentation/asia-pacific-guides/payto/) | planned | APM payments and payouts |
-| [asia-pacific-guides/promptpay](https://docs.nuvei.com/documentation/asia-pacific-guides/promptpay/) | planned | APM payments and payouts |
-| [asia-pacific-guides/qris](https://docs.nuvei.com/documentation/asia-pacific-guides/qris/) | planned | APM payments and payouts |
-| [asia-pacific-guides/rakuten-pay](https://docs.nuvei.com/documentation/asia-pacific-guides/rakuten-pay/) | planned | APM payments and payouts |
-| [asia-pacific-guides/samsung-pay](https://docs.nuvei.com/documentation/asia-pacific-guides/samsung-pay/) | planned | APM payments and payouts |
-| [asia-pacific-guides/south-korea-localcards](https://docs.nuvei.com/documentation/asia-pacific-guides/south-korea-localcards/) | planned | APM payments and payouts |
-| [asia-pacific-guides/ssgpay](https://docs.nuvei.com/documentation/asia-pacific-guides/ssgpay/) | planned | APM payments and payouts |
-| [asia-pacific-guides/toss-payments](https://docs.nuvei.com/documentation/asia-pacific-guides/toss-payments/) | planned | APM payments and payouts |
-| [asia-pacific-guides/touchngo](https://docs.nuvei.com/documentation/asia-pacific-guides/touchngo/) | planned | APM payments and payouts |
-| [asia-pacific-guides/truemoney](https://docs.nuvei.com/documentation/asia-pacific-guides/truemoney/) | planned | APM payments and payouts |
-| [asia-pacific-guides/upi](https://docs.nuvei.com/documentation/asia-pacific-guides/upi/) | planned | APM payments and payouts |
-| [asia-pacific-guides/wechat](https://docs.nuvei.com/documentation/asia-pacific-guides/wechat/) | planned | APM payments and payouts |
-| [asia-pacific-guides/zalopay](https://docs.nuvei.com/documentation/asia-pacific-guides/zalopay/) | planned | APM payments and payouts |
+| [asia-pacific-guides](https://docs.nuvei.com/documentation/asia-pacific-guides/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/alipay-hk](https://docs.nuvei.com/documentation/asia-pacific-guides/alipay-hk/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/alipay-unified](https://docs.nuvei.com/documentation/asia-pacific-guides/alipay-unified/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/apac-bank-transfer](https://docs.nuvei.com/documentation/asia-pacific-guides/apac-bank-transfer/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/au-pay](https://docs.nuvei.com/documentation/asia-pacific-guides/au-pay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/bank-payouts](https://docs.nuvei.com/documentation/asia-pacific-guides/bank-payouts/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/dana](https://docs.nuvei.com/documentation/asia-pacific-guides/dana/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/dbarai](https://docs.nuvei.com/documentation/asia-pacific-guides/dbarai/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/dragonpay](https://docs.nuvei.com/documentation/asia-pacific-guides/dragonpay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/duitnow](https://docs.nuvei.com/documentation/asia-pacific-guides/duitnow/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/gcash](https://docs.nuvei.com/documentation/asia-pacific-guides/gcash/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/gopay-indonesia](https://docs.nuvei.com/documentation/asia-pacific-guides/gopay-indonesia/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/india-payouts](https://docs.nuvei.com/documentation/asia-pacific-guides/india-payouts/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/kakaopay](https://docs.nuvei.com/documentation/asia-pacific-guides/kakaopay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/konbini](https://docs.nuvei.com/documentation/asia-pacific-guides/konbini/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/line-pay](https://docs.nuvei.com/documentation/asia-pacific-guides/line-pay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/local-payments-indonesia](https://docs.nuvei.com/documentation/asia-pacific-guides/local-payments-indonesia/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/lpay](https://docs.nuvei.com/documentation/asia-pacific-guides/lpay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/merpay](https://docs.nuvei.com/documentation/asia-pacific-guides/merpay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/momo-wallet](https://docs.nuvei.com/documentation/asia-pacific-guides/momo-wallet/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/naverpay](https://docs.nuvei.com/documentation/asia-pacific-guides/naverpay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/npp](https://docs.nuvei.com/documentation/asia-pacific-guides/npp/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/online-bank-transfer-malaysia](https://docs.nuvei.com/documentation/asia-pacific-guides/online-bank-transfer-malaysia/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/online-banking-thailand](https://docs.nuvei.com/documentation/asia-pacific-guides/online-banking-thailand/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/payco](https://docs.nuvei.com/documentation/asia-pacific-guides/payco/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/paynow](https://docs.nuvei.com/documentation/asia-pacific-guides/paynow/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/paypay](https://docs.nuvei.com/documentation/asia-pacific-guides/paypay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/payto](https://docs.nuvei.com/documentation/asia-pacific-guides/payto/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/promptpay](https://docs.nuvei.com/documentation/asia-pacific-guides/promptpay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/qris](https://docs.nuvei.com/documentation/asia-pacific-guides/qris/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/rakuten-pay](https://docs.nuvei.com/documentation/asia-pacific-guides/rakuten-pay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/samsung-pay](https://docs.nuvei.com/documentation/asia-pacific-guides/samsung-pay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/south-korea-localcards](https://docs.nuvei.com/documentation/asia-pacific-guides/south-korea-localcards/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/ssgpay](https://docs.nuvei.com/documentation/asia-pacific-guides/ssgpay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/toss-payments](https://docs.nuvei.com/documentation/asia-pacific-guides/toss-payments/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/touchngo](https://docs.nuvei.com/documentation/asia-pacific-guides/touchngo/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/truemoney](https://docs.nuvei.com/documentation/asia-pacific-guides/truemoney/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/upi](https://docs.nuvei.com/documentation/asia-pacific-guides/upi/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/wechat](https://docs.nuvei.com/documentation/asia-pacific-guides/wechat/) | out of scope: guide to local payment methods, not reviewed |  |
+| [asia-pacific-guides/zalopay](https://docs.nuvei.com/documentation/asia-pacific-guides/zalopay/) | out of scope: guide to local payment methods, not reviewed |  |
 | [control-panel](https://docs.nuvei.com/documentation/control-panel/) | out of scope: Control Panel screen with no API |  |
 | [control-panel-docs](https://docs.nuvei.com/documentation/control-panel-docs/) | out of scope: Control Panel screen with no API |  |
 | [control-panel-docs/dashboard](https://docs.nuvei.com/documentation/control-panel-docs/dashboard/) | out of scope: Control Panel screen with no API |  |
@@ -431,47 +431,47 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [digital-wallets/google-pay/google-pay-integration/google-pay-guide-web-sdk](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-guide-web-sdk/) | out of scope: browser or mobile SDK |  |
 | [digital-wallets/google-pay/google-pay-integration/google-pay-integration-3ds](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-integration-3ds/) | done | `externalToken` in `payments.init_payment` and `payment`. Tested by the maintainer |
 | [digital-wallets/paze](https://docs.nuvei.com/documentation/digital-wallets/paze/) | planned | Wallet payments |
-| [europe-guides](https://docs.nuvei.com/documentation/europe-guides/) | planned | APM payments and payouts |
-| [europe-guides/abon](https://docs.nuvei.com/documentation/europe-guides/abon/) | planned | APM payments and payouts |
-| [europe-guides/aircash](https://docs.nuvei.com/documentation/europe-guides/aircash/) | planned | APM payments and payouts |
-| [europe-guides/bancomat-pay](https://docs.nuvei.com/documentation/europe-guides/bancomat-pay/) | planned | APM payments and payouts |
-| [europe-guides/bancontact-mobile](https://docs.nuvei.com/documentation/europe-guides/bancontact-mobile/) | planned | APM payments and payouts |
-| [europe-guides/bizum](https://docs.nuvei.com/documentation/europe-guides/bizum/) | planned | APM payments and payouts |
-| [europe-guides/bizum-direct](https://docs.nuvei.com/documentation/europe-guides/bizum-direct/) | planned | APM payments and payouts |
-| [europe-guides/blik](https://docs.nuvei.com/documentation/europe-guides/blik/) | planned | APM payments and payouts |
-| [europe-guides/blik-pay-later](https://docs.nuvei.com/documentation/europe-guides/blik-pay-later/) | planned | APM payments and payouts |
-| [europe-guides/clearpay](https://docs.nuvei.com/documentation/europe-guides/clearpay/) | planned | APM payments and payouts |
-| [europe-guides/easypay](https://docs.nuvei.com/documentation/europe-guides/easypay/) | planned | APM payments and payouts |
-| [europe-guides/epay-bg](https://docs.nuvei.com/documentation/europe-guides/epay-bg/) | planned | APM payments and payouts |
-| [europe-guides/faster-payments](https://docs.nuvei.com/documentation/europe-guides/faster-payments/) | planned | APM payments and payouts |
-| [europe-guides/finnish-banks](https://docs.nuvei.com/documentation/europe-guides/finnish-banks/) | planned | APM payments and payouts |
-| [europe-guides/ideal](https://docs.nuvei.com/documentation/europe-guides/ideal/) | planned | APM payments and payouts |
-| [europe-guides/instant-bank-payments](https://docs.nuvei.com/documentation/europe-guides/instant-bank-payments/) | planned | APM payments and payouts |
-| [europe-guides/instant-swiss-payout](https://docs.nuvei.com/documentation/europe-guides/instant-swiss-payout/) | planned | APM payments and payouts |
-| [europe-guides/keepz](https://docs.nuvei.com/documentation/europe-guides/keepz/) | planned | APM payments and payouts |
-| [europe-guides/klarna-pay-now](https://docs.nuvei.com/documentation/europe-guides/klarna-pay-now/) | planned | APM payments and payouts |
-| [europe-guides/mbway](https://docs.nuvei.com/documentation/europe-guides/mbway/) | planned | APM payments and payouts |
-| [europe-guides/mobilepay](https://docs.nuvei.com/documentation/europe-guides/mobilepay/) | planned | APM payments and payouts |
-| [europe-guides/multibanco](https://docs.nuvei.com/documentation/europe-guides/multibanco/) | planned | APM payments and payouts |
-| [europe-guides/okto-cash](https://docs.nuvei.com/documentation/europe-guides/okto-cash/) | planned | APM payments and payouts |
-| [europe-guides/open-banking-apm](https://docs.nuvei.com/documentation/europe-guides/open-banking-apm/) | planned | APM payments and payouts |
-| [europe-guides/pay-by-bank](https://docs.nuvei.com/documentation/europe-guides/pay-by-bank/) | planned | APM payments and payouts |
-| [europe-guides/pay-with-bank-transfer](https://docs.nuvei.com/documentation/europe-guides/pay-with-bank-transfer/) | planned | APM payments and payouts |
-| [europe-guides/paysafecard](https://docs.nuvei.com/documentation/europe-guides/paysafecard/) | planned | APM payments and payouts |
-| [europe-guides/poland-instant-payout](https://docs.nuvei.com/documentation/europe-guides/poland-instant-payout/) | planned | APM payments and payouts |
-| [europe-guides/postfinance-card](https://docs.nuvei.com/documentation/europe-guides/postfinance-card/) | planned | APM payments and payouts |
-| [europe-guides/przelewy24](https://docs.nuvei.com/documentation/europe-guides/przelewy24/) | planned | APM payments and payouts |
-| [europe-guides/riverty](https://docs.nuvei.com/documentation/europe-guides/riverty/) | planned | APM payments and payouts |
-| [europe-guides/satispay](https://docs.nuvei.com/documentation/europe-guides/satispay/) | planned | APM payments and payouts |
-| [europe-guides/sepa-direct-debit](https://docs.nuvei.com/documentation/europe-guides/sepa-direct-debit/) | planned | APM payments and payouts |
-| [europe-guides/sepa-payouts](https://docs.nuvei.com/documentation/europe-guides/sepa-payouts/) | planned | APM payments and payouts |
-| [europe-guides/swish-direct](https://docs.nuvei.com/documentation/europe-guides/swish-direct/) | planned | APM payments and payouts |
-| [europe-guides/swish-via-third-party](https://docs.nuvei.com/documentation/europe-guides/swish-via-third-party/) | planned | APM payments and payouts |
-| [europe-guides/swiss-payments](https://docs.nuvei.com/documentation/europe-guides/swiss-payments/) | planned | APM payments and payouts |
-| [europe-guides/twint](https://docs.nuvei.com/documentation/europe-guides/twint/) | planned | APM payments and payouts |
-| [europe-guides/verified-faster-payments](https://docs.nuvei.com/documentation/europe-guides/verified-faster-payments/) | planned | APM payments and payouts |
-| [europe-guides/verified-sepa-payouts](https://docs.nuvei.com/documentation/europe-guides/verified-sepa-payouts/) | planned | APM payments and payouts |
-| [europe-guides/wero](https://docs.nuvei.com/documentation/europe-guides/wero/) | planned | APM payments and payouts |
+| [europe-guides](https://docs.nuvei.com/documentation/europe-guides/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/abon](https://docs.nuvei.com/documentation/europe-guides/abon/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/aircash](https://docs.nuvei.com/documentation/europe-guides/aircash/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/bancomat-pay](https://docs.nuvei.com/documentation/europe-guides/bancomat-pay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/bancontact-mobile](https://docs.nuvei.com/documentation/europe-guides/bancontact-mobile/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/bizum](https://docs.nuvei.com/documentation/europe-guides/bizum/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/bizum-direct](https://docs.nuvei.com/documentation/europe-guides/bizum-direct/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/blik](https://docs.nuvei.com/documentation/europe-guides/blik/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/blik-pay-later](https://docs.nuvei.com/documentation/europe-guides/blik-pay-later/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/clearpay](https://docs.nuvei.com/documentation/europe-guides/clearpay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/easypay](https://docs.nuvei.com/documentation/europe-guides/easypay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/epay-bg](https://docs.nuvei.com/documentation/europe-guides/epay-bg/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/faster-payments](https://docs.nuvei.com/documentation/europe-guides/faster-payments/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/finnish-banks](https://docs.nuvei.com/documentation/europe-guides/finnish-banks/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/ideal](https://docs.nuvei.com/documentation/europe-guides/ideal/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/instant-bank-payments](https://docs.nuvei.com/documentation/europe-guides/instant-bank-payments/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/instant-swiss-payout](https://docs.nuvei.com/documentation/europe-guides/instant-swiss-payout/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/keepz](https://docs.nuvei.com/documentation/europe-guides/keepz/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/klarna-pay-now](https://docs.nuvei.com/documentation/europe-guides/klarna-pay-now/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/mbway](https://docs.nuvei.com/documentation/europe-guides/mbway/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/mobilepay](https://docs.nuvei.com/documentation/europe-guides/mobilepay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/multibanco](https://docs.nuvei.com/documentation/europe-guides/multibanco/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/okto-cash](https://docs.nuvei.com/documentation/europe-guides/okto-cash/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/open-banking-apm](https://docs.nuvei.com/documentation/europe-guides/open-banking-apm/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/pay-by-bank](https://docs.nuvei.com/documentation/europe-guides/pay-by-bank/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/pay-with-bank-transfer](https://docs.nuvei.com/documentation/europe-guides/pay-with-bank-transfer/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/paysafecard](https://docs.nuvei.com/documentation/europe-guides/paysafecard/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/poland-instant-payout](https://docs.nuvei.com/documentation/europe-guides/poland-instant-payout/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/postfinance-card](https://docs.nuvei.com/documentation/europe-guides/postfinance-card/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/przelewy24](https://docs.nuvei.com/documentation/europe-guides/przelewy24/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/riverty](https://docs.nuvei.com/documentation/europe-guides/riverty/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/satispay](https://docs.nuvei.com/documentation/europe-guides/satispay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/sepa-direct-debit](https://docs.nuvei.com/documentation/europe-guides/sepa-direct-debit/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/sepa-payouts](https://docs.nuvei.com/documentation/europe-guides/sepa-payouts/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/swish-direct](https://docs.nuvei.com/documentation/europe-guides/swish-direct/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/swish-via-third-party](https://docs.nuvei.com/documentation/europe-guides/swish-via-third-party/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/swiss-payments](https://docs.nuvei.com/documentation/europe-guides/swiss-payments/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/twint](https://docs.nuvei.com/documentation/europe-guides/twint/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/verified-faster-payments](https://docs.nuvei.com/documentation/europe-guides/verified-faster-payments/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/verified-sepa-payouts](https://docs.nuvei.com/documentation/europe-guides/verified-sepa-payouts/) | out of scope: guide to local payment methods, not reviewed |  |
+| [europe-guides/wero](https://docs.nuvei.com/documentation/europe-guides/wero/) | out of scope: guide to local payment methods, not reviewed |  |
 | [features](https://docs.nuvei.com/documentation/features/) | planned | Not reviewed yet |
 | [features/3d-secure](https://docs.nuvei.com/documentation/features/3d-secure/) | planned | 3D Secure variants |
 | [features/3d-secure/3ds-data-only-risk-data-sharing](https://docs.nuvei.com/documentation/features/3d-secure/3ds-data-only-risk-data-sharing/) | planned | 3D Secure variants |
@@ -521,22 +521,22 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [features/financial-operations/void](https://docs.nuvei.com/documentation/features/financial-operations/void/) | done | `financial.void_transaction` |
 | [features/network-tokenization](https://docs.nuvei.com/documentation/features/network-tokenization/) | planned | Not reviewed yet |
 | [features/subscription-rebilling](https://docs.nuvei.com/documentation/features/subscription-rebilling/) | planned | Not reviewed yet |
-| [global-guides](https://docs.nuvei.com/documentation/global-guides/) | planned | APM payments and payouts |
-| [global-guides/afterpay](https://docs.nuvei.com/documentation/global-guides/afterpay/) | planned | APM payments and payouts |
-| [global-guides/alipay-unified-recurring](https://docs.nuvei.com/documentation/global-guides/alipay-unified-recurring/) | planned | APM payments and payouts |
-| [global-guides/international-payouts](https://docs.nuvei.com/documentation/global-guides/international-payouts/) | planned | APM payments and payouts |
-| [global-guides/klarna](https://docs.nuvei.com/documentation/global-guides/klarna/) | planned | APM payments and payouts |
-| [global-guides/local-bank-payouts](https://docs.nuvei.com/documentation/global-guides/local-bank-payouts/) | planned | APM payments and payouts |
-| [global-guides/local-currency-payouts](https://docs.nuvei.com/documentation/global-guides/local-currency-payouts/) | planned | APM payments and payouts |
-| [global-guides/neteller](https://docs.nuvei.com/documentation/global-guides/neteller/) | planned | APM payments and payouts |
-| [global-guides/offline-bank-transfer](https://docs.nuvei.com/documentation/global-guides/offline-bank-transfer/) | planned | APM payments and payouts |
-| [global-guides/paypal](https://docs.nuvei.com/documentation/global-guides/paypal/) | planned | APM payments and payouts |
-| [global-guides/paypal-complete-payments](https://docs.nuvei.com/documentation/global-guides/paypal-complete-payments/) | planned | APM payments and payouts |
-| [global-guides/paywithcrypto](https://docs.nuvei.com/documentation/global-guides/paywithcrypto/) | planned | APM payments and payouts |
-| [global-guides/revolut-pay](https://docs.nuvei.com/documentation/global-guides/revolut-pay/) | planned | APM payments and payouts |
-| [global-guides/skrill](https://docs.nuvei.com/documentation/global-guides/skrill/) | planned | APM payments and payouts |
-| [global-guides/visa-direct-to-account](https://docs.nuvei.com/documentation/global-guides/visa-direct-to-account/) | planned | APM payments and payouts |
-| [global-guides/zip](https://docs.nuvei.com/documentation/global-guides/zip/) | planned | APM payments and payouts |
+| [global-guides](https://docs.nuvei.com/documentation/global-guides/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/afterpay](https://docs.nuvei.com/documentation/global-guides/afterpay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/alipay-unified-recurring](https://docs.nuvei.com/documentation/global-guides/alipay-unified-recurring/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/international-payouts](https://docs.nuvei.com/documentation/global-guides/international-payouts/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/klarna](https://docs.nuvei.com/documentation/global-guides/klarna/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/local-bank-payouts](https://docs.nuvei.com/documentation/global-guides/local-bank-payouts/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/local-currency-payouts](https://docs.nuvei.com/documentation/global-guides/local-currency-payouts/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/neteller](https://docs.nuvei.com/documentation/global-guides/neteller/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/offline-bank-transfer](https://docs.nuvei.com/documentation/global-guides/offline-bank-transfer/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/paypal](https://docs.nuvei.com/documentation/global-guides/paypal/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/paypal-complete-payments](https://docs.nuvei.com/documentation/global-guides/paypal-complete-payments/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/paywithcrypto](https://docs.nuvei.com/documentation/global-guides/paywithcrypto/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/revolut-pay](https://docs.nuvei.com/documentation/global-guides/revolut-pay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/skrill](https://docs.nuvei.com/documentation/global-guides/skrill/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/visa-direct-to-account](https://docs.nuvei.com/documentation/global-guides/visa-direct-to-account/) | out of scope: guide to local payment methods, not reviewed |  |
+| [global-guides/zip](https://docs.nuvei.com/documentation/global-guides/zip/) | out of scope: guide to local payment methods, not reviewed |  |
 | [home](https://docs.nuvei.com/documentation/home/) | out of scope: overview or reference text with nothing to implement |  |
 | [integration](https://docs.nuvei.com/documentation/integration/) | out of scope: overview or reference text with nothing to implement |  |
 | [integration/payment-facilitators](https://docs.nuvei.com/documentation/integration/payment-facilitators/) | planned | Not reviewed yet |
@@ -548,38 +548,38 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [integration/webhooks](https://docs.nuvei.com/documentation/integration/webhooks/) | planned | Webhook verification |
 | [integration/webhooks/control-panel](https://docs.nuvei.com/documentation/integration/webhooks/control-panel/) | done | `verify_event_webhook`. No real event received yet |
 | [integration/webhooks/payment-dmns_1321353](https://docs.nuvei.com/documentation/integration/webhooks/payment-dmns_1321353/) | done | `verify_webhook`. Checked with real sandbox deliveries |
-| [integration/webhooks/withdrawal-dmns](https://docs.nuvei.com/documentation/integration/webhooks/withdrawal-dmns/) | planned | Webhook verification |
-| [latin-america-guides](https://docs.nuvei.com/documentation/latin-america-guides/) | planned | APM payments and payouts |
-| [latin-america-guides/banco-azteca](https://docs.nuvei.com/documentation/latin-america-guides/banco-azteca/) | planned | APM payments and payouts |
-| [latin-america-guides/billetera-qr](https://docs.nuvei.com/documentation/latin-america-guides/billetera-qr/) | planned | APM payments and payouts |
-| [latin-america-guides/bre-b](https://docs.nuvei.com/documentation/latin-america-guides/bre-b/) | planned | APM payments and payouts |
-| [latin-america-guides/clave](https://docs.nuvei.com/documentation/latin-america-guides/clave/) | planned | APM payments and payouts |
-| [latin-america-guides/codi](https://docs.nuvei.com/documentation/latin-america-guides/codi/) | planned | APM payments and payouts |
-| [latin-america-guides/colombia-payouts](https://docs.nuvei.com/documentation/latin-america-guides/colombia-payouts/) | planned | APM payments and payouts |
-| [latin-america-guides/daviplata](https://docs.nuvei.com/documentation/latin-america-guides/daviplata/) | planned | APM payments and payouts |
-| [latin-america-guides/efectivo](https://docs.nuvei.com/documentation/latin-america-guides/efectivo/) | planned | APM payments and payouts |
-| [latin-america-guides/efecty](https://docs.nuvei.com/documentation/latin-america-guides/efecty/) | planned | APM payments and payouts |
-| [latin-america-guides/latam-payouts](https://docs.nuvei.com/documentation/latin-america-guides/latam-payouts/) | planned | APM payments and payouts |
-| [latin-america-guides/mx-payouts](https://docs.nuvei.com/documentation/latin-america-guides/mx-payouts/) | planned | APM payments and payouts |
-| [latin-america-guides/nequi](https://docs.nuvei.com/documentation/latin-america-guides/nequi/) | planned | APM payments and payouts |
-| [latin-america-guides/oxxo](https://docs.nuvei.com/documentation/latin-america-guides/oxxo/) | planned | APM payments and payouts |
-| [latin-america-guides/oxxo-pay](https://docs.nuvei.com/documentation/latin-america-guides/oxxo-pay/) | planned | APM payments and payouts |
-| [latin-america-guides/pay4fun](https://docs.nuvei.com/documentation/latin-america-guides/pay4fun/) | planned | APM payments and payouts |
-| [latin-america-guides/paycash](https://docs.nuvei.com/documentation/latin-america-guides/paycash/) | planned | APM payments and payouts |
-| [latin-america-guides/pix](https://docs.nuvei.com/documentation/latin-america-guides/pix/) | planned | APM payments and payouts |
-| [latin-america-guides/pix-payouts](https://docs.nuvei.com/documentation/latin-america-guides/pix-payouts/) | planned | APM payments and payouts |
-| [latin-america-guides/pse](https://docs.nuvei.com/documentation/latin-america-guides/pse/) | planned | APM payments and payouts |
-| [latin-america-guides/qr-redeban](https://docs.nuvei.com/documentation/latin-america-guides/qr-redeban/) | planned | APM payments and payouts |
-| [latin-america-guides/sencillito](https://docs.nuvei.com/documentation/latin-america-guides/sencillito/) | planned | APM payments and payouts |
-| [latin-america-guides/spei](https://docs.nuvei.com/documentation/latin-america-guides/spei/) | planned | APM payments and payouts |
-| [latin-america-guides/webpay-via-paymentez](https://docs.nuvei.com/documentation/latin-america-guides/webpay-via-paymentez/) | planned | APM payments and payouts |
-| [latin-america-guides/yape](https://docs.nuvei.com/documentation/latin-america-guides/yape/) | planned | APM payments and payouts |
+| [integration/webhooks/withdrawal-dmns](https://docs.nuvei.com/documentation/integration/webhooks/withdrawal-dmns/) | done | `verify_withdrawal_webhook` |
+| [latin-america-guides](https://docs.nuvei.com/documentation/latin-america-guides/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/banco-azteca](https://docs.nuvei.com/documentation/latin-america-guides/banco-azteca/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/billetera-qr](https://docs.nuvei.com/documentation/latin-america-guides/billetera-qr/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/bre-b](https://docs.nuvei.com/documentation/latin-america-guides/bre-b/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/clave](https://docs.nuvei.com/documentation/latin-america-guides/clave/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/codi](https://docs.nuvei.com/documentation/latin-america-guides/codi/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/colombia-payouts](https://docs.nuvei.com/documentation/latin-america-guides/colombia-payouts/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/daviplata](https://docs.nuvei.com/documentation/latin-america-guides/daviplata/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/efectivo](https://docs.nuvei.com/documentation/latin-america-guides/efectivo/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/efecty](https://docs.nuvei.com/documentation/latin-america-guides/efecty/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/latam-payouts](https://docs.nuvei.com/documentation/latin-america-guides/latam-payouts/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/mx-payouts](https://docs.nuvei.com/documentation/latin-america-guides/mx-payouts/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/nequi](https://docs.nuvei.com/documentation/latin-america-guides/nequi/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/oxxo](https://docs.nuvei.com/documentation/latin-america-guides/oxxo/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/oxxo-pay](https://docs.nuvei.com/documentation/latin-america-guides/oxxo-pay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/pay4fun](https://docs.nuvei.com/documentation/latin-america-guides/pay4fun/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/paycash](https://docs.nuvei.com/documentation/latin-america-guides/paycash/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/pix](https://docs.nuvei.com/documentation/latin-america-guides/pix/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/pix-payouts](https://docs.nuvei.com/documentation/latin-america-guides/pix-payouts/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/pse](https://docs.nuvei.com/documentation/latin-america-guides/pse/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/qr-redeban](https://docs.nuvei.com/documentation/latin-america-guides/qr-redeban/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/sencillito](https://docs.nuvei.com/documentation/latin-america-guides/sencillito/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/spei](https://docs.nuvei.com/documentation/latin-america-guides/spei/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/webpay-via-paymentez](https://docs.nuvei.com/documentation/latin-america-guides/webpay-via-paymentez/) | out of scope: guide to local payment methods, not reviewed |  |
+| [latin-america-guides/yape](https://docs.nuvei.com/documentation/latin-america-guides/yape/) | out of scope: guide to local payment methods, not reviewed |  |
 | [marketplaces-stub](https://docs.nuvei.com/documentation/marketplaces-stub/) | planned | Not reviewed yet |
 | [marketplaces-stub/integration-of-visa-reporting-for-marketplaces](https://docs.nuvei.com/documentation/marketplaces-stub/integration-of-visa-reporting-for-marketplaces/) | planned | Not reviewed yet |
 | [marketplaces-stub/overview](https://docs.nuvei.com/documentation/marketplaces-stub/overview/) | planned | Not reviewed yet |
-| [middle-east-africa-guides](https://docs.nuvei.com/documentation/middle-east-africa-guides/) | planned | APM payments and payouts |
-| [middle-east-africa-guides/lean](https://docs.nuvei.com/documentation/middle-east-africa-guides/lean/) | planned | APM payments and payouts |
-| [middle-east-africa-guides/local-payments-africa](https://docs.nuvei.com/documentation/middle-east-africa-guides/local-payments-africa/) | planned | APM payments and payouts |
+| [middle-east-africa-guides](https://docs.nuvei.com/documentation/middle-east-africa-guides/) | out of scope: guide to local payment methods, not reviewed |  |
+| [middle-east-africa-guides/lean](https://docs.nuvei.com/documentation/middle-east-africa-guides/lean/) | out of scope: guide to local payment methods, not reviewed |  |
+| [middle-east-africa-guides/local-payments-africa](https://docs.nuvei.com/documentation/middle-east-africa-guides/local-payments-africa/) | out of scope: guide to local payment methods, not reviewed |  |
 | [online-payments](https://docs.nuvei.com/documentation/online-payments/) | out of scope: overview or reference text with nothing to implement |  |
 | [online-payments-docs](https://docs.nuvei.com/documentation/online-payments-docs/) | out of scope: overview or reference text with nothing to implement |  |
 | [online-payments-docs/choosing-an-integration-method](https://docs.nuvei.com/documentation/online-payments-docs/choosing-an-integration-method/) | out of scope: overview or reference text with nothing to implement |  |
@@ -591,32 +591,32 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [partner-tools-docs/introduction](https://docs.nuvei.com/documentation/partner-tools-docs/introduction/) | out of scope: overview or reference text with nothing to implement |  |
 | [partner-tools-docs/partner-features](https://docs.nuvei.com/documentation/partner-tools-docs/partner-features/) | planned | Not reviewed yet |
 | [partner-tools-docs/partner-features/dynamic-merchant-category-code](https://docs.nuvei.com/documentation/partner-tools-docs/partner-features/dynamic-merchant-category-code/) | planned | Not reviewed yet |
-| [partner-tools-docs/partner-onboarding](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/appendices-3](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/appendices-3/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/available-operations-in-the-applink-web-api](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/available-operations-in-the-applink-web-api/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/introduction-to-applink-web-api-3](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/introduction-to-applink-web-api-3/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/overview-of-the-applink-web-api-process-2](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/overview-of-the-applink-web-api-process-2/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/pre-production-development-and-testing](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/pre-production-development-and-testing/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/production-account-setup-3](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/production-account-setup-3/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/quick-start-guide-for-applink-canada-web-api](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/quick-start-guide-for-applink-canada-web-api/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/app-link-api](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/app-link-api/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/appendices-2](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/appendices-2/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/introduction-to-applink-web-api-2](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/introduction-to-applink-web-api-2/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/operations-used-in-the-applink-web-api](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/operations-used-in-the-applink-web-api/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/overview-of-the-applink-web-api-process](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/overview-of-the-applink-web-api-process/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/pre-production-development-and-testing](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/pre-production-development-and-testing/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/production-account-setup-2](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/production-account-setup-2/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/quick-start-guide-for-applink-usa-web-api](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/quick-start-guide-for-applink-usa-web-api/) | planned | Separate AppLink API; scope to be confirmed |
-| [partner-tools-docs/reporting](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/) | planned | Separate Merchant Dashboard API; scope to be confirmed |
-| [partner-tools-docs/reporting/ach-consumer-transaction-reporting-2](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/ach-consumer-transaction-reporting-2/) | planned | Separate Merchant Dashboard API; scope to be confirmed |
-| [partner-tools-docs/reporting/available-operations-2](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/available-operations-2/) | planned | Separate Merchant Dashboard API; scope to be confirmed |
-| [partner-tools-docs/reporting/error-codes-in-the-merchant-dashboard-api](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/error-codes-in-the-merchant-dashboard-api/) | planned | Separate Merchant Dashboard API; scope to be confirmed |
-| [partner-tools-docs/reporting/getting-started-2](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/getting-started-2/) | planned | Separate Merchant Dashboard API; scope to be confirmed |
-| [partner-tools-docs/reporting/introduction-to-the-merchant-dashboard-api](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/introduction-to-the-merchant-dashboard-api/) | planned | Separate Merchant Dashboard API; scope to be confirmed |
-| [partner-tools-docs/reporting/transaction-return-codes-2](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/transaction-return-codes-2/) | planned | Separate Merchant Dashboard API; scope to be confirmed |
-| [partner-tools-docs/reporting/working-with-the-production-environment](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/working-with-the-production-environment/) | planned | Separate Merchant Dashboard API; scope to be confirmed |
+| [partner-tools-docs/partner-onboarding](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/appendices-3](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/appendices-3/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/available-operations-in-the-applink-web-api](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/available-operations-in-the-applink-web-api/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/introduction-to-applink-web-api-3](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/introduction-to-applink-web-api-3/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/overview-of-the-applink-web-api-process-2](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/overview-of-the-applink-web-api-process-2/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/pre-production-development-and-testing](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/pre-production-development-and-testing/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/production-account-setup-3](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/production-account-setup-3/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/quick-start-guide-for-applink-canada-web-api](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/quick-start-guide-for-applink-canada-web-api/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/app-link-api](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/app-link-api/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/appendices-2](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/appendices-2/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/introduction-to-applink-web-api-2](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/introduction-to-applink-web-api-2/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/operations-used-in-the-applink-web-api](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/operations-used-in-the-applink-web-api/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/overview-of-the-applink-web-api-process](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/overview-of-the-applink-web-api-process/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/pre-production-development-and-testing](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/pre-production-development-and-testing/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/production-account-setup-2](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/production-account-setup-2/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/quick-start-guide-for-applink-usa-web-api](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-usa-schema/quick-start-guide-for-applink-usa-web-api/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/reporting](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/reporting/ach-consumer-transaction-reporting-2](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/ach-consumer-transaction-reporting-2/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/reporting/available-operations-2](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/available-operations-2/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/reporting/error-codes-in-the-merchant-dashboard-api](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/error-codes-in-the-merchant-dashboard-api/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/reporting/getting-started-2](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/getting-started-2/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/reporting/introduction-to-the-merchant-dashboard-api](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/introduction-to-the-merchant-dashboard-api/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/reporting/transaction-return-codes-2](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/transaction-return-codes-2/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [partner-tools-docs/reporting/working-with-the-production-environment](https://docs.nuvei.com/documentation/partner-tools-docs/reporting/working-with-the-production-environment/) | out of scope: a separate Nuvei API for partners and reporting |  |
 | [plugins](https://docs.nuvei.com/documentation/plugins/) | out of scope: e-commerce plugin |  |
 | [plugins-docs](https://docs.nuvei.com/documentation/plugins-docs/) | out of scope: e-commerce plugin |  |
 | [plugins-docs/commercetools](https://docs.nuvei.com/documentation/plugins-docs/commercetools/) | out of scope: e-commerce plugin |  |
@@ -654,22 +654,22 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [security-docs/risk-guide/schemes-programs](https://docs.nuvei.com/documentation/security-docs/risk-guide/schemes-programs/) | out of scope: overview or reference text with nothing to implement |  |
 | [security-docs/risk-guide/transaction-types](https://docs.nuvei.com/documentation/security-docs/risk-guide/transaction-types/) | out of scope: overview or reference text with nothing to implement |  |
 | [security-docs/website-compliance-guides](https://docs.nuvei.com/documentation/security-docs/website-compliance-guides/) | out of scope: overview or reference text with nothing to implement |  |
-| [us-and-canada-guides](https://docs.nuvei.com/documentation/us-and-canada-guides/) | planned | APM payments and payouts |
-| [us-and-canada-guides/ach](https://docs.nuvei.com/documentation/us-and-canada-guides/ach/) | planned | APM payments and payouts |
-| [us-and-canada-guides/cash-app-pay](https://docs.nuvei.com/documentation/us-and-canada-guides/cash-app-pay/) | planned | APM payments and payouts |
-| [us-and-canada-guides/eft-payments](https://docs.nuvei.com/documentation/us-and-canada-guides/eft-payments/) | planned | APM payments and payouts |
-| [us-and-canada-guides/interac-combined](https://docs.nuvei.com/documentation/us-and-canada-guides/interac-combined/) | planned | APM payments and payouts |
-| [us-and-canada-guides/interac-ecashout](https://docs.nuvei.com/documentation/us-and-canada-guides/interac-ecashout/) | planned | APM payments and payouts |
-| [us-and-canada-guides/interac-etransfer](https://docs.nuvei.com/documentation/us-and-canada-guides/interac-etransfer/) | planned | APM payments and payouts |
-| [us-and-canada-guides/interac-instant-guide](https://docs.nuvei.com/documentation/us-and-canada-guides/interac-instant-guide/) | planned | APM payments and payouts |
-| [us-and-canada-guides/nuvei-ibt](https://docs.nuvei.com/documentation/us-and-canada-guides/nuvei-ibt/) | planned | APM payments and payouts |
-| [us-and-canada-guides/pay-by-cash](https://docs.nuvei.com/documentation/us-and-canada-guides/pay-by-cash/) | planned | APM payments and payouts |
-| [us-and-canada-guides/paynearme](https://docs.nuvei.com/documentation/us-and-canada-guides/paynearme/) | planned | APM payments and payouts |
-| [us-and-canada-guides/playplus-guide-2](https://docs.nuvei.com/documentation/us-and-canada-guides/playplus-guide-2/) | planned | APM payments and payouts |
-| [us-and-canada-guides/playplus-guide-2/playplus-guide](https://docs.nuvei.com/documentation/us-and-canada-guides/playplus-guide-2/playplus-guide/) | planned | APM payments and payouts |
+| [us-and-canada-guides](https://docs.nuvei.com/documentation/us-and-canada-guides/) | out of scope: guide to local payment methods, not reviewed |  |
+| [us-and-canada-guides/ach](https://docs.nuvei.com/documentation/us-and-canada-guides/ach/) | out of scope: guide to local payment methods, not reviewed |  |
+| [us-and-canada-guides/cash-app-pay](https://docs.nuvei.com/documentation/us-and-canada-guides/cash-app-pay/) | out of scope: guide to local payment methods, not reviewed |  |
+| [us-and-canada-guides/eft-payments](https://docs.nuvei.com/documentation/us-and-canada-guides/eft-payments/) | out of scope: guide to local payment methods, not reviewed |  |
+| [us-and-canada-guides/interac-combined](https://docs.nuvei.com/documentation/us-and-canada-guides/interac-combined/) | out of scope: guide to local payment methods, not reviewed |  |
+| [us-and-canada-guides/interac-ecashout](https://docs.nuvei.com/documentation/us-and-canada-guides/interac-ecashout/) | out of scope: guide to local payment methods, not reviewed |  |
+| [us-and-canada-guides/interac-etransfer](https://docs.nuvei.com/documentation/us-and-canada-guides/interac-etransfer/) | out of scope: guide to local payment methods, not reviewed |  |
+| [us-and-canada-guides/interac-instant-guide](https://docs.nuvei.com/documentation/us-and-canada-guides/interac-instant-guide/) | out of scope: guide to local payment methods, not reviewed |  |
+| [us-and-canada-guides/nuvei-ibt](https://docs.nuvei.com/documentation/us-and-canada-guides/nuvei-ibt/) | out of scope: guide to local payment methods, not reviewed |  |
+| [us-and-canada-guides/pay-by-cash](https://docs.nuvei.com/documentation/us-and-canada-guides/pay-by-cash/) | out of scope: guide to local payment methods, not reviewed |  |
+| [us-and-canada-guides/paynearme](https://docs.nuvei.com/documentation/us-and-canada-guides/paynearme/) | out of scope: guide to local payment methods, not reviewed |  |
+| [us-and-canada-guides/playplus-guide-2](https://docs.nuvei.com/documentation/us-and-canada-guides/playplus-guide-2/) | out of scope: guide to local payment methods, not reviewed |  |
+| [us-and-canada-guides/playplus-guide-2/playplus-guide](https://docs.nuvei.com/documentation/us-and-canada-guides/playplus-guide-2/playplus-guide/) | out of scope: guide to local payment methods, not reviewed |  |
 | [us-and-canada-guides/playplus-guide-2/playplus-guide-web-sdk](https://docs.nuvei.com/documentation/us-and-canada-guides/playplus-guide-2/playplus-guide-web-sdk/) | out of scope: browser or mobile SDK |  |
-| [us-and-canada-guides/venmo](https://docs.nuvei.com/documentation/us-and-canada-guides/venmo/) | planned | APM payments and payouts |
-| [us-and-canada-guides/vip-preferred-sdk](https://docs.nuvei.com/documentation/us-and-canada-guides/vip-preferred-sdk/) | planned | APM payments and payouts |
+| [us-and-canada-guides/venmo](https://docs.nuvei.com/documentation/us-and-canada-guides/venmo/) | out of scope: guide to local payment methods, not reviewed |  |
+| [us-and-canada-guides/vip-preferred-sdk](https://docs.nuvei.com/documentation/us-and-canada-guides/vip-preferred-sdk/) | out of scope: guide to local payment methods, not reviewed |  |
 
 ## Methods in the SDK that Nuvei's reference no longer lists
 
