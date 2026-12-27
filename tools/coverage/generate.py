@@ -44,8 +44,8 @@ UNLISTED_NOTES = {
 REST2_GROUPS = {"apple_pay": "applepay", "google_pay": "googlepay", "orders": "order", "payments": "payment"}
 
 REST2_NOTES = {
-    "order/get-orders-status": (DONE, "Beta. The reference does not say how the order is identified"),
-    "order/patch-order": (DONE, "Beta. The reference does not say how the order is identified"),
+    "order/get-orders-status": (UNVERIFIED, "`orders.get_status`"),
+    "order/patch-order": (UNVERIFIED, "`orders.update`"),
 }
 
 # The longest matching prefix decides. A page that matches nothing is an error.
@@ -65,7 +65,53 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "accept-payment/simply-connect": (BROWSER, ""),
     "accept-payment/web-sdk": (BROWSER, ""),
     "additional-links": (REFERENCE, ""),
-    "additional-links/rest-2-0": (PLANNED, "`nuvei.v2` has the endpoints; this guide is not fully checked"),
+    "additional-links/rest-2-0": (REFERENCE, ""),
+    "additional-links/rest-2-0/api-reference-2": (DONE, "`nuvei.v2`"),
+    "additional-links/rest-2-0/apms": (REFERENCE, ""),
+    "additional-links/rest-2-0/apms/ach": (UNVERIFIED, "`payments.create`"),
+    "additional-links/rest-2-0/apms/apm-input-parameters": (UNVERIFIED, "`alternativePaymentMethod`"),
+    "additional-links/rest-2-0/apms/digital-wallets": (REFERENCE, ""),
+    "additional-links/rest-2-0/apms/digital-wallets/paze-2": (REFERENCE, ""),
+    "additional-links/rest-2-0/apms/paypal": (DONE, "`payments.create` and `payments.payout`"),
+    "additional-links/rest-2-0/apms/skrill-2": (UNVERIFIED, "`payments.create` and `payments.payout`"),
+    "additional-links/rest-2-0/apms/sofort": (DONE, "`payments.create` and `payments.payout`"),
+    "additional-links/rest-2-0/features": (REFERENCE, ""),
+    "additional-links/rest-2-0/features/buyer-management": (UNVERIFIED, "`accounts`"),
+    "additional-links/rest-2-0/features/card-flows-operations": (REFERENCE, ""),
+    "additional-links/rest-2-0/features/card-flows-operations/3d-secure": (
+        DONE,
+        "`payments.create`, `submit_fingerprint`, `submit_challenge`",
+    ),
+    "additional-links/rest-2-0/features/card-flows-operations/card-on-file": (DONE, "`paymentOption.store`"),
+    "additional-links/rest-2-0/features/card-flows-operations/cardholder-name-verification-ani": (
+        DONE,
+        "`nameVerification` in `payments.create`",
+    ),
+    "additional-links/rest-2-0/features/card-flows-operations/merchant-initiated-transactions": (
+        DONE,
+        "`rebill` in `payments.create`",
+    ),
+    "additional-links/rest-2-0/features/card-flows-operations/zero-authorization": (
+        UNVERIFIED,
+        "`zeroAmountReason` in `payments.create`",
+    ),
+    "additional-links/rest-2-0/features/financial-operations": (REFERENCE, ""),
+    "additional-links/rest-2-0/features/financial-operations/account-funding-transactions": (
+        UNVERIFIED,
+        "`recipientDetails` in `payments.create`",
+    ),
+    "additional-links/rest-2-0/features/financial-operations/currency-conversion": (
+        DONE,
+        "`currency.get_rates`, `currencyConversion`",
+    ),
+    "additional-links/rest-2-0/features/financial-operations/payout": (UNVERIFIED, "`payments.payout`"),
+    "additional-links/rest-2-0/features/payment-tokens": (UNVERIFIED, "`accounts`"),
+    "additional-links/rest-2-0/features/retrieving-pix-balances": (DONE, "`balances.get_balances`"),
+    "additional-links/rest-2-0/integration": (REFERENCE, ""),
+    "additional-links/rest-2-0/network-token-processing": (
+        UNVERIFIED,
+        "`networkToken` in `payments.create` and `payments.payout`",
+    ),
     "additional-links/rest-2-0/apms/digital-wallets/apple-pay": (DONE, "`networkToken` in `payments.create`"),
     "additional-links/rest-2-0/apms/digital-wallets/apple-pay/domain-registration-for-apple-pay": (
         DONE,
@@ -84,14 +130,10 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "additional-links/rest-2-0/features/financial-operations/void": (DONE, "`payments.void` and the `void_` methods"),
     "additional-links/rest-2-0/features/idempotency-support": (DONE, "`idempotency_key`"),
     "additional-links/rest-2-0/features/tokenization-in-rest-2-0-payments": (DONE, "`paymentOption.store`"),
-    "additional-links/rest-2-0/integration/response-handling": (DONE, "`v2.get_status` and exceptions"),
-    "additional-links/rest-2-0/integration/webhooks": (DONE, "`v2.verify_webhook`. Beta"),
+    "additional-links/rest-2-0/integration/response-handling": (UNVERIFIED, "`v2.get_status` and exceptions"),
+    "additional-links/rest-2-0/integration/webhooks": (UNVERIFIED, "`v2.verify_webhook`. Beta"),
     "additional-links/rest-2-0/integration/testing-apis-with-postman": (REFERENCE, ""),
     "additional-links/rest-2-0/integration/testing-cards": (REFERENCE, ""),
-    "additional-links/rest-2-0/network-token-processing": (
-        PLANNED,
-        "Beta. The example sends `networkTokens`; the OpenAPI file and the SDK have `networkToken`",
-    ),
     "additional-links/simply-connect-2-0-2": (BROWSER, ""),
     "additional-links/web-sdk-2-0": (BROWSER, ""),
     "alternative-payment-methods-apms": (REFERENCE, ""),
@@ -103,7 +145,7 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "control-panel": (PANEL, ""),
     "control-panel-docs": (PANEL, ""),
     "digital-wallets": (REFERENCE, ""),
-    "digital-wallets/click-to-pay": (PLANNED, "Uses REST 2.0"),
+    "digital-wallets/click-to-pay": (UNVERIFIED, "`payments.init_payment`, or `v2` `payments.create`"),
     "digital-wallets/google-pay/domain-registration": (DONE, "`client.google_pay`"),
     "digital-wallets/paze": (DONE, "`paze.get_client_info`; the token in `payments.payment`"),
     "digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-rest-api": (
@@ -177,7 +219,7 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "integration/webhooks": (DONE, "`verify_webhook` and the other verifiers"),
     "integration/webhooks/control-panel": (UNVERIFIED, "`verify_event_webhook`, `parse_dispute_event`"),
     "integration/webhooks/payment-dmns": (DONE, "`verify_webhook`. Checked with real sandbox deliveries"),
-    "integration/webhooks/withdrawal-dmns": (DONE, "`verify_withdrawal_webhook`"),
+    "integration/webhooks/withdrawal-dmns": (UNVERIFIED, "`verify_withdrawal_webhook`"),
     "latin-america-guides": (LOCAL_METHOD, ""),
     "marketplaces-stub": (PARTNER, ""),
     "marketplaces-stub/integration-of-visa-reporting-for-marketplaces": (DONE, "`items` in the request"),

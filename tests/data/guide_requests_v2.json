@@ -1,0 +1,1501 @@
+{
+ "additional-links/rest-2-0/apms/ach": [
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "merchantTransactionId": "order-1234",
+    "amount": 10.5,
+    "currency": "USD",
+    "paymentOption": {
+     "alternativePaymentMethod": {
+      "name": "ach",
+      "data": {
+       "accountNumber": "111111111",
+       "routingNumber": "999999992",
+       "secCode": "CCD"
+      }
+     }
+    },
+    "custom": {
+     "description": "Some description"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "buyerDetails": {
+     "buyerId": "buyer-1234",
+     "firstName": "John",
+     "lastName": "Smith",
+     "email": "john.smith@example.com",
+     "phone": "6175551414",
+     "nationalIdentificationNumber": "123456789",
+     "billingAddress": {
+      "address": "22 Main Street",
+      "city": "Boston",
+      "zip": "02460",
+      "state": "MA",
+      "phone": "6175551414",
+      "countryCode": "US"
+     },
+     "urlDetails": {
+      "webhookUrl": "https://example.com/return"
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "merchantTransactionId": "order-1234",
+    "amount": 10.5,
+    "currency": "USD",
+    "paymentOption": {
+     "paymentToken": {
+      "paymentTokenId": "test123"
+     }
+    },
+    "custom": {
+     "description": "Some description"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "buyerDetails": {
+     "buyerId": "buyer-1234",
+     "firstName": "John",
+     "lastName": "Smith",
+     "email": "john.smith@example.com",
+     "phone": "6175551414",
+     "nationalIdentificationNumber": "123456789",
+     "billingAddress": {
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "phone": "6175551414"
+     },
+     "urlDetails": {
+      "webhookUrl": "https://example.com/return"
+     }
+    }
+   }
+  }
+ ],
+ "additional-links/rest-2-0/apms/paypal": [
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 1,
+    "currency": "EUR",
+    "paymentOption": {
+     "alternativePaymentMethod": {
+      "name": "payPal"
+     }
+    },
+    "custom": {
+     "description": "Some description"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.168.2.38"
+    },
+    "urlDetails": {
+     "webhookUrl": "https://example.com/webhook",
+     "successUrl": "https://example.com/success",
+     "failureUrl": "https://example.com/failure",
+     "pendingUrl": "https://example.com/pending"
+    },
+    "buyerDetails": {
+     "buyerId": "PayPal-test07",
+     "firstName": "John",
+     "lastName": "Doe",
+     "email": "john.smith@example.com",
+     "phone": "4161238888",
+     "billingAddress": {
+      "address": "30 Alenbi st",
+      "zip": "M6T1J1",
+      "city": "Berlin",
+      "countryCode": "DE",
+      "phone": "4161238888"
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.payout",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 60,
+    "currency": "EUR",
+    "paymentOption": {
+     "alternativePaymentMethod": {
+      "name": "payPal"
+     }
+    },
+    "buyerDetails": {
+     "buyerId": "buyerId123",
+     "firstName": "John",
+     "lastName": "JSmith",
+     "companyName": "Nuvei Corp",
+     "locale": "bg-BG",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "+1234567889",
+     "billingAddress": {
+      "state": "TX",
+      "city": "Austin",
+      "zip": "78652",
+      "countryCode": "US"
+     },
+     "shippingAddress": {
+      "sameAsBilling": true
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.payout",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 60,
+    "currency": "EUR",
+    "paymentOption": {
+     "paymentToken": {
+      "paymentTokenId": "abc123def456ghi789jkl012mno345pq"
+     }
+    },
+    "buyerDetails": {
+     "buyerId": "buyerId123",
+     "firstName": "John",
+     "lastName": "JSmith",
+     "companyName": "Nuvei Corp",
+     "locale": "bg-BG",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "+1234567889",
+     "billingAddress": {
+      "state": "TX",
+      "city": "Austin",
+      "zip": "78652",
+      "countryCode": "US"
+     },
+     "shippingAddress": {
+      "sameAsBilling": true
+     }
+    }
+   }
+  }
+ ],
+ "additional-links/rest-2-0/apms/skrill-2": [
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 1,
+    "currency": "EUR",
+    "transactionType": "Sale",
+    "paymentOption": {
+     "alternativePaymentMethod": {
+      "name": "skrill",
+      "data": {
+       "accountId": "john.smith@example.com"
+      }
+     }
+    },
+    "custom": {
+     "description": "Some description"
+    },
+    "urlDetails": {
+     "webhookUrl": "https://example.com/webhook",
+     "successUrl": "https://example.com/success",
+     "failureUrl": "https://example.com/failure",
+     "pendingUrl": "https://example.com/pending"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.168.2.38"
+    },
+    "buyerDetails": {
+     "buyerId": "JohnSmith123",
+     "firstName": "John",
+     "lastName": "JSmith",
+     "companyName": "Nuvei Corp",
+     "locale": "bg-BG",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "+1234567889",
+     "billingAddress": {
+      "address": "30 Alenbi st",
+      "zip": "1234",
+      "city": "Berlin",
+      "countryCode": "DE",
+      "phone": "+1234567889",
+      "addressMatch": true
+     },
+     "shippingAddress": {
+      "sameAsBilling": true
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.payout",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 60,
+    "currency": "EUR",
+    "paymentOption": {
+     "alternativePaymentMethod": {
+      "name": "skrill"
+     }
+    },
+    "buyerDetails": {
+     "buyerId": "buyerId123",
+     "firstName": "John",
+     "lastName": "JSmith",
+     "companyName": "Nuvei Corp",
+     "locale": "bg-BG",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "+1234567889",
+     "billingAddress": {
+      "state": "TX",
+      "city": "Austin",
+      "zip": "78652",
+      "countryCode": "US"
+     },
+     "shippingAddress": {
+      "sameAsBilling": true
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.payout",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 60,
+    "currency": "EUR",
+    "paymentOption": {
+     "paymentToken": {
+      "paymentTokenId": "abc123def456ghi789jkl012mno345pq"
+     }
+    },
+    "buyerDetails": {
+     "buyerId": "buyerId123",
+     "firstName": "John",
+     "lastName": "JSmith",
+     "companyName": "Nuvei Corp",
+     "locale": "bg-BG",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "+1234567889",
+     "billingAddress": {
+      "state": "TX",
+      "city": "Austin",
+      "zip": "78652",
+      "countryCode": "US"
+     },
+     "shippingAddress": {
+      "sameAsBilling": true
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 10.5,
+    "currency": "USD",
+    "paymentOption": {
+     "alternativePaymentMethod": {
+      "name": "skrill"
+     },
+     "usageIntent": "initial"
+    }
+   }
+  },
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 10.5,
+    "currency": "USD",
+    "paymentOption": {
+     "paymentToken": {
+      "paymentTokenId": "1eaf1356-a9a2-4a16-a0c1-290ba2265257",
+      "usageIntent": "recurring"
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 10.5,
+    "currency": "USD",
+    "paymentOption": {
+     "alternativePaymentMethod": {
+      "name": "skrill",
+      "data": {
+       "skrillRecurringId": "23451234545"
+      }
+     },
+     "usageIntent": "recurring"
+    }
+   }
+  }
+ ],
+ "additional-links/rest-2-0/apms/sofort": [
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 12,
+    "currency": "EUR",
+    "transactionType": "Sale",
+    "paymentOption": {
+     "alternativePaymentMethod": {
+      "name": "sofort"
+     }
+    },
+    "custom": {
+     "description": "Some description"
+    },
+    "deviceDetails": {
+     "deviceType": "desktop",
+     "deviceName": "iPhone 5s",
+     "deviceOS": "iOs 10.2",
+     "ipAddress": "192.168.2.38"
+    },
+    "buyerDetails": {
+     "buyerId": "JohnSmith123",
+     "firstName": "John",
+     "lastName": "JSmith",
+     "companyName": "Nuvei Corp",
+     "locale": "bg-BG",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "+1234567889",
+     "billingAddress": {
+      "address": "30 Alenbi st",
+      "zip": "1234",
+      "city": "Berlin",
+      "countryCode": "DE",
+      "phone": "+1234567889",
+      "addressMatch": true
+     },
+     "shippingAddress": {
+      "sameAsBilling": true,
+      "address": "30 Alenbi st",
+      "zip": "1234",
+      "city": "Berlin",
+      "countryCode": "DE",
+      "phone": "+1234567889"
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.payout",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 60,
+    "currency": "EUR",
+    "paymentOption": {
+     "alternativePaymentMethod": {
+      "name": "sofort"
+     }
+    },
+    "buyerDetails": {
+     "buyerId": "buyerId123",
+     "firstName": "John",
+     "lastName": "JSmith",
+     "companyName": "Nuvei Corp",
+     "locale": "bg-BG",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "+1234567889",
+     "billingAddress": {
+      "state": "TX",
+      "city": "Austin",
+      "zip": "78652",
+      "countryCode": "US"
+     },
+     "shippingAddress": {
+      "sameAsBilling": true
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.payout",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 60,
+    "currency": "EUR",
+    "paymentOption": {
+     "paymentToken": {
+      "paymentTokenId": "abc123def456ghi789jkl012mno345pq"
+     }
+    },
+    "buyerDetails": {
+     "buyerId": "buyerId123",
+     "firstName": "John",
+     "lastName": "JSmith",
+     "companyName": "Nuvei Corp",
+     "locale": "bg-BG",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "+1234567889",
+     "billingAddress": {
+      "state": "TX",
+      "city": "Austin",
+      "zip": "78652",
+      "countryCode": "US"
+     },
+     "shippingAddress": {
+      "sameAsBilling": true
+     }
+    }
+   }
+  }
+ ],
+ "additional-links/rest-2-0/features/buyer-management": [
+  {
+   "call": "accounts.create_or_update_buyer",
+   "path": [
+    "buyer-1234"
+   ],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "buyerDetails": {
+     "firstName": "John",
+     "lastName": "Smith",
+     "companyName": "Nuvei Corp",
+     "locale": "en-US",
+     "dateOfBirth": "1978-06-27",
+     "email": "john.smith@example.com",
+     "phone": "6175551414",
+     "nationalIdentificationNumber": "221685479",
+     "billingAddress": {
+      "address": "22 Main Street",
+      "addressLine2": "Billing Address Line 2",
+      "addressLine3": "Billing Address Line 3",
+      "zip": "02460",
+      "city": "Boston",
+      "state": "MA",
+      "countryCode": "US",
+      "phone": "6175551414",
+      "addressMatch": "true"
+     },
+     "shippingAddress": {
+      "sameAsBilling": "true",
+      "address": "22 Main Street",
+      "addressLine2": "Shipping Address Line 2",
+      "addressLine3": "Shipping Address Line 3",
+      "zip": "02460",
+      "city": "Boston",
+      "state": "MA",
+      "countryCode": "US",
+      "firstName": "John",
+      "lastName": "Smith",
+      "phone": "6175551414"
+     }
+    }
+   }
+  }
+ ],
+ "additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/3ds-server-to-server": [
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "transactionType": "Sale",
+    "amount": 60,
+    "currency": "USD",
+    "paymentOption": {
+     "card": {
+      "cardHolderName": "John Smith",
+      "cardNumber": "5101081046006034",
+      "expirationMonth": "10",
+      "expirationYear": "2026",
+      "cvv": "345",
+      "threeD": {
+       "continueWithoutLiabilityShift": false,
+       "fingerprintNotificationUrl": "https://example.com/return",
+       "challengeNotificationUrl": "https://example.com/return",
+       "challengeWindowSize": "01",
+       "platformType": "02"
+      }
+     }
+    },
+    "buyerDetails": {
+     "buyerId": "buyer-1234"
+    },
+    "deviceDetails": {
+     "browser": {
+      "acceptHeader": "Y",
+      "colorDepth": 48,
+      "javaEnabled": true,
+      "javaScriptEnabled": true,
+      "language": "en",
+      "screenHeight": 1024,
+      "screenWidth": 678,
+      "timeZone": "+3",
+      "userAgent": "Mozilla"
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.submit_fingerprint",
+   "path": [
+    "b5fcbdbf042b406fb2a8db677c579c2f"
+   ],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "fingerprintingIndicator": "Y"
+   }
+  },
+  {
+   "call": "payments.submit_challenge",
+   "path": [
+    "b8c0cbd8edfd48ad94b3c32f79cc8dc4"
+   ],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "cRes": "eyJ0aHJlZURTU2VydmVyVHJhbnNJRCI6ImJkZGU1MjhhLTAxNWMtNDM1ZS04MTNkLTFkNmU1NzU2Zjk5ZiIsImFjc1RyYW5zSUQiOiI3MjEzZGFmOC00MWNhLTQ1NmEtOTQxOC1iOGZkMTNlYTFiNjUiLCJtZXNzYWdlVHlwZSI6IkNSZXMiLCJtZXNzYWdlVmVyc2lvbiI6IjIuMS4wIiwidHJhbnNTdGF0dXMiOiJZIiwibWVzc2FnZUV4dGVuc2lvbiI6W3sibmFtZSI6Im1zZ2V4dG5hbWUiLCJpZCI6IjUwMTM0MTU5MkJfMDAwMV80NTY4IiwiY3JpdGljYWxpdHlJbmRpY2F0b3IiOmZhbHNlLCJkYXRhIjp7InZhbHVlT25lIjoibWVzc2FnZWV4dGVuc2lvbmRhdGEiLCJ2YWx1ZVR3byI6Im1vcmVtZXNzYWdlZXh0ZW5zaW9uZGF0YSJ9fV0sImFjc1NpZ25lZENvbnRlbnQiOm51bGx9"
+   }
+  }
+ ],
+ "additional-links/rest-2-0/features/card-flows-operations/card-on-file": [
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 10.5,
+    "currency": "USD",
+    "transactionType": "Auth",
+    "paymentOption": {
+     "store": "initial",
+     "card": {
+      "cardNumber": "5101081046006034",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "10",
+      "expirationYear": "2026",
+      "cvv": "345"
+     }
+    },
+    "custom": {
+     "description": "Some description"
+    },
+    "deviceDetails": {
+     "browser": {
+      "acceptHeader": "Y",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.36",
+      "javaEnabled": "true",
+      "language": "en-US",
+      "colorDepth": "24",
+      "screenHeight": "1080",
+      "screenWidth": "1920",
+      "timeZone": "0",
+      "javaScriptEnabled": "true"
+     }
+    },
+    "buyerDetails": {
+     "firstName": "John",
+     "lastName": "Smith",
+     "companyName": "Nuvei Corp",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "6175551414",
+     "billingAddress": {
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414",
+      "addressMatch": "true"
+     },
+     "shippingAddress": {
+      "sameAsBilling": "true",
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414"
+     }
+    }
+   }
+  }
+ ],
+ "additional-links/rest-2-0/features/card-flows-operations/cardholder-name-verification-ani": [
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 0,
+    "currency": "USD",
+    "transactionType": "Auth",
+    "paymentOption": {
+     "store": "buyerToken",
+     "card": {
+      "cardNumber": "5101081046006034",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "10",
+      "expirationYear": "2026",
+      "cvv": "345"
+     }
+    },
+    "custom": {
+     "description": "Some description"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1",
+     "browser": {
+      "acceptHeader": "Y",
+      "userAgent": "Mozilla/5.0",
+      "javaEnabled": "true",
+      "language": "en-US",
+      "colorDepth": "24",
+      "screenHeight": "1080",
+      "screenWidth": "1920",
+      "timeZone": "0",
+      "javaScriptEnabled": "true"
+     }
+    },
+    "nameVerification": {
+     "enable": true
+    },
+    "buyerDetails": {
+     "buyerId": "buyer-1234",
+     "firstName": "John",
+     "middleName": "Big",
+     "lastName": "Smith",
+     "companyName": "Nuvei Corp",
+     "dateOfBirth": "1978-06-27",
+     "email": "john.smith@example.com",
+     "phone": "6175551414",
+     "billingAddress": {
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414",
+      "addressMatch": "true"
+     },
+     "shippingAddress": {
+      "sameAsBilling": "true",
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414"
+     }
+    }
+   }
+  }
+ ],
+ "additional-links/rest-2-0/features/card-flows-operations/merchant-initiated-transactions": [
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 12,
+    "currency": "USD",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "5101081046006034",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "10",
+      "expirationYear": "2026",
+      "cvv": "345"
+     }
+    },
+    "custom": {
+     "description": "Some description"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "rebill": {
+     "expiry": "20251002",
+     "frequency": "6",
+     "step": "init"
+    },
+    "buyerDetails": {
+     "buyerId": "buyer-1234",
+     "firstName": "John",
+     "lastName": "Smith",
+     "companyName": "Nuvei Corp",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "6175551414",
+     "billingAddress": {
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414",
+      "addressMatch": "true"
+     },
+     "shippingAddress": {
+      "sameAsBilling": "true",
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414"
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 12,
+    "currency": "USD",
+    "relatedTransactionId": "711000000028034738",
+    "paymentOption": {
+     "store": "buyerToken",
+     "card": {
+      "cardNumber": "5101081046006034",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "10",
+      "expirationYear": "2026",
+      "cvv": "345"
+     }
+    },
+    "custom": {
+     "description": "Some description"
+    },
+    "deviceDetails": {
+     "ipAddress": "customer's IP address>"
+    },
+    "rebill": {
+     "step": "MIT"
+    },
+    "buyerDetails": {
+     "buyerId": "buyer-1234",
+     "firstName": "John",
+     "lastName": "Smith",
+     "companyName": "Nuvei Corp",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "6175551414",
+     "billingAddress": {
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414",
+      "addressMatch": "true"
+     },
+     "shippingAddress": {
+      "sameAsBilling": "true",
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414"
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": "12",
+    "currency": "USD",
+    "paymentOption": {
+     "store": "buyerToken",
+     "card": {
+      "cardNumber": "5101081046006034",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "10",
+      "expirationYear": "2026",
+      "cvv": "345"
+     }
+    },
+    "custom": {
+     "description": "Some description"
+    },
+    "deviceDetails": {
+     "ipAddress": "customer's IP address>"
+    },
+    "rebill": {
+     "step": "MIT"
+    },
+    "externalSchemeDetails": {
+     "transactionId": "711000000028034738",
+     "brand": "MASTERCARD"
+    },
+    "buyerDetails": {
+     "buyerId": "buyer-1234",
+     "firstName": "John",
+     "lastName": "Smith",
+     "companyName": "Nuvei Corp",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "6175551414",
+     "billingAddress": {
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414",
+      "addressMatch": "true"
+     },
+     "shippingAddress": {
+      "sameAsBilling": "true",
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414"
+     }
+    }
+   }
+  }
+ ],
+ "additional-links/rest-2-0/features/card-flows-operations/zero-authorization": [
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 0,
+    "currency": "USD",
+    "transactionType": "Auth",
+    "zeroAmountReason": "addCard",
+    "paymentOption": {
+     "card": {
+      "store": "buyerToken",
+      "cardHolderName": "John Smith",
+      "cardNumber": "5101081046006034",
+      "expirationMonth": "10",
+      "expirationYear": "2026",
+      "cvv": "345",
+      "threeD": {
+       "continueWithoutLiabilityShift": false,
+       "fingerprintNotificationUrl": "https://example.com/return",
+       "challengeNotificationUrl": "https://example.com/return",
+       "challengeWindowSize": "01",
+       "platformType": "02"
+      }
+     }
+    },
+    "buyerDetails": {
+     "buyerId": "buyer-1234"
+    },
+    "deviceDetails": {
+     "browser": {
+      "acceptHeader": "Y",
+      "colorDepth": 48,
+      "javaEnabled": true,
+      "javaScriptEnabled": true,
+      "language": "en",
+      "screenHeight": 1024,
+      "screenWidth": 678,
+      "timeZone": "+3",
+      "userAgent": "Mozilla"
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 0,
+    "currency": "USD",
+    "transactionType": "Auth",
+    "zeroAmountReason": "addCard",
+    "paymentOption": {
+     "store": "buyerToken",
+     "card": {
+      "cardNumber": "5101081046006034",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "10",
+      "expirationYear": "2026",
+      "cvv": "345"
+     }
+    },
+    "custom": {
+     "description": "Some description"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "buyerDetails": {
+     "buyerId": "buyer-1234",
+     "firstName": "John",
+     "lastName": "Smith",
+     "companyName": "Nuvei Corp",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "6175551414",
+     "billingAddress": {
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414",
+      "addressMatch": "true"
+     },
+     "shippingAddress": {
+      "sameAsBilling": "true",
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414"
+     }
+    }
+   }
+  }
+ ],
+ "additional-links/rest-2-0/features/financial-operations/currency-conversion/multiple-currency-pricing-mcp": [
+  {
+   "call": "payments.payout",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 60,
+    "currency": "EUR",
+    "paymentOption": {
+     "card": {
+      "cardHolderName": "John Doe",
+      "cardNumber": "4444493318246892",
+      "expirationMonth": "12",
+      "expirationYear": "2025",
+      "cvv": "090"
+     },
+     "store": "buyerToken"
+    },
+    "currencyConversion": {
+     "type": "MCP",
+     "originalAmount": "15",
+     "originalCurrency": "GBP"
+    },
+    "buyerDetails": {
+     "buyerId": "test1233ssw2",
+     "firstName": "John",
+     "lastName": "JSmith",
+     "companyName": "Nuvei Corp",
+     "locale": "bg-BG",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "+1234567889",
+     "billingAddress": {
+      "state": "TX",
+      "city": "Austin",
+      "zip": "78652",
+      "countryCode": "US"
+     },
+     "shippingAddress": {
+      "sameAsBilling": true
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 10.5,
+    "currency": "USD",
+    "currencyConversion": {
+     "type": "MCP",
+     "originalAmount": "15",
+     "originalCurrency": "GBP"
+    },
+    "paymentOption": {
+     "card": {
+      "cardHolderName": "John Smith",
+      "cardNumber": "5101081046006034",
+      "expirationMonth": "10",
+      "expirationYear": "2026",
+      "cvv": "345"
+     }
+    }
+   }
+  }
+ ],
+ "additional-links/rest-2-0/features/financial-operations/payout": [
+  {
+   "call": "payments.payout",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 60,
+    "currency": "EUR",
+    "paymentOption": {
+     "paymentToken": {
+      "paymentTokenId": "abc123def456ghi789jkl012mno345pq"
+     }
+    },
+    "buyerDetails": {
+     "buyerId": "buyerId123",
+     "firstName": "John",
+     "lastName": "JSmith",
+     "companyName": "Nuvei Corp",
+     "locale": "bg-BG",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "+1234567889",
+     "billingAddress": {
+      "state": "TX",
+      "city": "Austin",
+      "zip": "78652",
+      "countryCode": "US"
+     },
+     "shippingAddress": {
+      "sameAsBilling": true
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.payout",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 60,
+    "currency": "EUR",
+    "isMoto": true,
+    "paymentOption": {
+     "card": {
+      "cardHolderName": "John Doe",
+      "cardNumber": "4444493318246892",
+      "expirationMonth": "12",
+      "expirationYear": "2025",
+      "cvv": "090"
+     },
+     "store": "buyerToken"
+    },
+    "buyerDetails": {
+     "buyerId": "test1233ssw2",
+     "firstName": "John",
+     "lastName": "JSmith",
+     "companyName": "Nuvei Corp",
+     "locale": "bg-BG",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "+1234567889",
+     "billingAddress": {
+      "state": "TX",
+      "city": "Austin",
+      "zip": "78652",
+      "countryCode": "US"
+     },
+     "shippingAddress": {
+      "sameAsBilling": true
+     }
+    }
+   }
+  }
+ ],
+ "additional-links/rest-2-0/features/payment-tokens": [
+  {
+   "call": "accounts.create_payment_token",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "merchantReference": "card-1",
+    "paymentOption": {
+     "card": {
+      "cardHolderName": "John Smith",
+      "cardNumber": "4000027891380961",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "cvv": "591"
+     }
+    },
+    "buyerId": "buyer-1234",
+    "custom": {
+     "hello": "world"
+    }
+   }
+  },
+  {
+   "call": "accounts.create_payment_token",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "merchantReference": "card-1",
+    "paymentOption": {
+     "alternativePaymentMethod": {
+      "name": "ACH",
+      "data": {
+       "accountNumber": "111111111",
+       "routingNumber": "999999992"
+      }
+     }
+    },
+    "buyerId": "buyer-1234",
+    "custom": {
+     "hello": "world"
+    }
+   }
+  },
+  {
+   "call": "accounts.update_payment_token",
+   "path": [
+    "1eaf1356-a9a2-4a16-a0c1-290ba2265257"
+   ],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "paymentOption": {
+     "card": {
+      "cardHolderName": "John Smith",
+      "expirationMonth": "10",
+      "expirationYear": "2026"
+     }
+    },
+    "usageIntent": "addCard",
+    "buyerId": "buyer-1234",
+    "merchantReference": "MREF_6f06168d-ff6e-448b-8401-30051eb6b1af"
+   }
+  },
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 10.5,
+    "currency": "USD",
+    "transactionType": "Sale",
+    "paymentOption": {
+     "paymentToken": {
+      "paymentTokenId": "1eaf1356-a9a2-4a16-a0c1-290ba2265257"
+     }
+    },
+    "custom": {
+     "description": "Some description"
+    },
+    "deviceDetails": {
+     "browser": {
+      "acceptHeader": "Y",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.36",
+      "javaEnabled": "true",
+      "language": "en-US",
+      "colorDepth": "24",
+      "screenHeight": "1080",
+      "screenWidth": "1920",
+      "timeZone": "0",
+      "javaScriptEnabled": "true"
+     }
+    },
+    "buyerDetails": {
+     "buyerId": "buyer-1234",
+     "firstName": "John",
+     "lastName": "Smith",
+     "companyName": "Nuvei Corp",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "6175551414",
+     "billingAddress": {
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414",
+      "addressMatch": "true"
+     },
+     "shippingAddress": {
+      "sameAsBilling": "true",
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414"
+     }
+    }
+   }
+  }
+ ],
+ "additional-links/rest-2-0/network-token-processing": [
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 10.5,
+    "currency": "USD",
+    "transactionType": "Sale",
+    "paymentOption": {
+     "store": "buyerToken",
+     "networkTokens": {
+      "tokenNumber": "4000020951595032",
+      "expirationMonth": "12",
+      "expirationYear": "28",
+      "cryptogram": "ejJRWG9SWWRpU7I1M28DelozSXU",
+      "tokenAssuranceLevel": "3",
+      "tokenRequestorId": "2"
+     }
+    },
+    "custom": {
+     "description": "Some description"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1",
+     "browser": {
+      "acceptHeader": "Y",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.36",
+      "javaEnabled": "true",
+      "language": "en-US",
+      "colorDepth": "24",
+      "screenHeight": "1080",
+      "screenWidth": "1920",
+      "timeZone": "0",
+      "javaScriptEnabled": "true"
+     }
+    },
+    "buyerDetails": {
+     "buyerId": "",
+     "firstName": "John",
+     "lastName": "Smith",
+     "companyName": "Nuvei Corp",
+     "dateOfBirth": "1978-06-27",
+     "email": "john.smith@example.com",
+     "phone": "6175551414",
+     "billingAddress": {
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414",
+      "addressMatch": "true"
+     },
+     "shippingAddress": {
+      "sameAsBilling": "true",
+      "address": "22 Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "countryCode": "US",
+      "phone": "6175551414"
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.payout",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 60,
+    "currency": "EUR",
+    "paymentOption": {
+     "networkTokens": {
+      "tokenNumber": "4000020951595032",
+      "expirationMonth": "12",
+      "expirationYear": "28",
+      "tokenAssuranceLevel": "3",
+      "tokenRequestorId": "2"
+     }
+    },
+    "buyerDetails": {
+     "buyerId": "buyerId123",
+     "firstName": "John",
+     "lastName": "JSmith",
+     "companyName": "Nuvei Corp",
+     "locale": "bg-BG",
+     "dateOfBirth": "1978-01-01",
+     "email": "john.smith@example.com",
+     "phone": "+1234567889",
+     "billingAddress": {
+      "state": "TX",
+      "city": "Austin",
+      "zip": "78652",
+      "countryCode": "US"
+     },
+     "shippingAddress": {
+      "sameAsBilling": true
+     }
+    }
+   }
+  }
+ ],
+ "digital-wallets/click-to-pay": [
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": "30.74",
+    "currency": "USD",
+    "paymentOption": {
+     "networkToken": {
+      "provider": "Click2Pay",
+      "providerData": {
+       "correlationId": "34f4a04b-7df5-4184-8d33-dcd77b3cfd20",
+       "merchantTransactionId": "txn-388f1066dc24b23daeb0b608e86d41d5",
+       "threeD": {
+        "continueWithoutLiabilityShift": true,
+        "challenge": {
+         "preference": "Challenge"
+        },
+        "userAccount": {
+         "addCardAttempts24H": 2,
+         "addressFirstUseDate": "2026-06-01",
+         "addressFirstUseInd": true,
+         "age": "02",
+         "cardSavedDate": "2026-06-01",
+         "cardSavedInd": true,
+         "nameInd": true,
+         "passwordChangeDate": "2026-05-20",
+         "purchasesCount6M": 3,
+         "registrationDate": "2025-12-10",
+         "resetInd": false,
+         "suspiciousActivityInd": false,
+         "transactionsCount1Y": 12,
+         "transactionsCount24H": 1
+        },
+        "giftCard": {
+         "count": 1,
+         "totalAmount": "3.80",
+         "currency": "EUR"
+        },
+        "delivery": {
+         "deliveryEmail": "john.smith@example.com",
+         "timeFrame": "01"
+        },
+        "preOrder": {
+         "date": "2026-06-01",
+         "purchaseId": "7690"
+        },
+        "reorderItemsIndicator": "01",
+        "shippingIndicator": "01",
+        "merchantUrl": "https://merchant-demo.com",
+        "fingerprintNotificationUrl": "https://merchant-demo.com/fingerprint",
+        "challengeNotificationUrl": "https://merchant-demo.com/challenge",
+        "challengeWindowSize": "05",
+        "platformType": "02",
+        "externalRiskScore": 1
+       }
+      }
+     }
+    },
+    "buyerDetails": {
+     "billingAddress": {
+      "countryCode": "US"
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.submit_fingerprint",
+   "path": [
+    "b5fcbdbf042b406fb2a8db677c579c2f"
+   ],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "fingerprintingIndicator": "Y"
+   }
+  }
+ ],
+ "additional-links/rest-2-0/apms/apm-input-parameters": [
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 10.5,
+    "currency": "USD",
+    "paymentOption": {
+     "alternativePaymentMethod": {
+      "name": "ach",
+      "data": {
+       "accountNumber": "1111111111",
+       "routingNumber": "123456789"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "additional-links/rest-2-0/features/financial-operations/account-funding-transactions": [
+  {
+   "call": "payments.create",
+   "path": [],
+   "request": {
+    "processingEntityId": "123e4567-e89b-12d3-a456-426614174000",
+    "amount": 10.5,
+    "currency": "USD",
+    "transactionType": "Sale",
+    "paymentOption": {
+     "card": {
+      "cardHolderName": "John Smith",
+      "cardNumber": "5101081046006034",
+      "expirationMonth": "10",
+      "expirationYear": "2026",
+      "cvv": "345"
+     }
+    },
+    "buyerDetails": {
+     "firstName": "John",
+     "lastName": "Smith",
+     "dateOfBirth": "1978-01-01",
+     "identificationType": "PassportNumber",
+     "identificationValue": "X1234567",
+     "cardHolderEntityType": "Individual",
+     "billingAddress": {
+      "address": "22 Main Street",
+      "street": "Main Street",
+      "city": "Boston",
+      "state": "MA",
+      "countryCode": "US"
+     }
+    },
+    "recipientDetails": {
+     "firstName": "Jane",
+     "middleName": "Ann",
+     "lastName": "Smith",
+     "accountReference": "wallet-1234",
+     "phone": "6175551414",
+     "email": "jane@example.com",
+     "identificationType": "PassportNumber",
+     "identificationValue": "X1234567",
+     "cardHolderEntityType": "Individual",
+     "addressDetails": {
+      "address": "22 Main Street",
+      "addressLine2": "Floor 2",
+      "street": "Main Street",
+      "zip": "02460",
+      "city": "Boston",
+      "state": "MA",
+      "countryCode": "US"
+     }
+    }
+   }
+  }
+ ]
+}

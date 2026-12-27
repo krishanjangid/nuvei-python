@@ -2212,5 +2212,25 @@
     }
    }
   }
+ ],
+ "digital-wallets/click-to-pay": [
+  {
+   "call": "payments.init_payment",
+   "request": {
+    "sessionToken": "session-token",
+    "amount": "10",
+    "currency": "USD",
+    "paymentOption": {
+     "card": {
+      "externalToken": {
+       "externalTokenProvider": "Click2Pay",
+       "providerCorrelationId": "34f4a04b-7df5-4184-8d33-dcd77b3cfd20",
+       "providerTransactionId": "txn-388f1066dc24b23daeb0b608e86d41d5",
+       "providerFlowId": "flow-1234"
+      }
+     }
+    }
+   }
+  }
  ]
 }
