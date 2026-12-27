@@ -14,6 +14,7 @@ from nuvei import Nuvei
 
 README = (Path(__file__).parent.parent / "README.md").read_text(encoding="utf-8")
 FLOW = README.split("### Flow 3:")[1].split("### Flow 4:")[0]
+REST2_EXAMPLE = re.findall(r"```python\n(.*?)```", README.split("## REST 2.0 (Beta)")[1], re.DOTALL)[0]
 PAYMENT_FLOW, AUTHENTICATION_FLOW = re.findall(r"```python\n(.*?)```", FLOW, re.DOTALL)
 
 
@@ -70,3 +71,15 @@ def test_authentication_only_flow(http, namespace, capsys):
     assert sent(verify)[0]["relatedTransactionId"] == "auth-1"
     assert "threeD" not in sent(verify)[0]["paymentOption"]["card"]
     assert capsys.readouterr().out == "5 cavv-value\n"
+
+
+@respx.mock
+def test_rest2_example(capsys):
+    route = respx.post("https://api-sandbox.nuvei.com/payment-api/payments").respond(
+        json={"result": {"status": "approved"}, "paymentId": "pay-1"}
+    )
+
+    exec(REST2_EXAMPLE, {})
+
+    assert b'"amount":49.99' in route.calls.last.request.content
+    assert capsys.readouterr().out == "Payment ID: pay-1\n"

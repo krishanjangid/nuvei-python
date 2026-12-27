@@ -26,7 +26,7 @@ API_PATH = "/ppp/api/v1"
 _LOCAL_HOSTS = ("localhost", "127.0.0.1", "::1")
 
 
-def _check_base_url(base_url: str) -> str:
+def check_base_url(base_url: str) -> str:
     """Return *base_url* without a trailing slash. Card data must not travel over plain HTTP."""
     try:
         parts = urlsplit(base_url)
@@ -55,7 +55,7 @@ class ServerConfig:
         except (AttributeError, ValueError):
             supported = ", ".join(repr(e.value) for e in Environment)
             raise ConfigurationError(f"Unknown environment {environment!r}; use one of {supported}") from None
-        self.base_url = _BASE_URLS[self.environment] if base_url is None else _check_base_url(base_url)
+        self.base_url = _BASE_URLS[self.environment] if base_url is None else check_base_url(base_url)
 
     @property
     def api_url(self) -> str:

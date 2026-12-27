@@ -47,6 +47,14 @@ METHOD_NOTES = {
     "verify3d": (DONE, "Unverified: sent without a checksum, as in the reference"),
 }
 
+# How Nuvei's documentation names the REST 2.0 groups that nuvei.v2 names differently.
+REST2_GROUPS = {"apple_pay": "applepay", "google_pay": "googlepay", "orders": "order", "payments": "payment"}
+
+REST2_NOTES = {
+    "order/get-orders-status": (DONE, "Unverified: the reference does not say how the order is identified"),
+    "order/patch-order": (DONE, "Unverified: the reference does not say how the order is identified"),
+}
+
 # The longest matching prefix decides. A page that matches nothing is an error.
 PAGE_RULES: dict[str, tuple[str, str]] = {
     "accept-payment": (REFERENCE, ""),
@@ -60,7 +68,10 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "accept-payment/simply-connect": (BROWSER, ""),
     "accept-payment/web-sdk": (BROWSER, ""),
     "additional-links": (REFERENCE, ""),
-    "additional-links/rest-2-0": (PLANNED, "REST 2.0 client"),
+    "additional-links/rest-2-0": (PLANNED, "`nuvei.v2` has the endpoints; this guide has not been checked against it"),
+    "additional-links/rest-2-0/features/idempotency-support": (DONE, "`idempotency_key`"),
+    "additional-links/rest-2-0/integration/response-handling": (DONE, "Error codes mapped to exceptions"),
+    "additional-links/rest-2-0/integration/webhooks": (PLANNED, "REST 2.0 webhook verification"),
     "additional-links/rest-2-0/integration/testing-apis-with-postman": (REFERENCE, ""),
     "additional-links/rest-2-0/integration/testing-cards": (REFERENCE, ""),
     "additional-links/simply-connect-2-0-2": (BROWSER, ""),
@@ -125,6 +136,15 @@ def implemented_endpoints() -> set[str]:
     return set(re.findall(r'Endpoint\("(\w+)"', source))
 
 
+def implemented_operations() -> set[str]:
+    operations = set()
+    for path in (ROOT / "nuvei" / "v2" / "services").glob("*.py"):
+        group = REST2_GROUPS.get(path.stem, path.stem)
+        for name in re.findall(r'Endpoint\(\s*"(\w+)"', path.read_text(encoding="utf-8")):
+            operations.add(f"{group}/{re.sub(r'(?=[A-Z])', '-', name).lower()}")
+    return operations
+
+
 def method_status(name: str, implemented: set[str]) -> tuple[str, str]:
     if name not in implemented:
         return METHOD_NOTES.get(name, (PLANNED, ""))
@@ -159,7 +179,11 @@ def render() -> str:
     documented = {name for key in REFERENCES for name, _ in rest1[key]}
     unlisted = [(f"`{name}`", (DONE, "Unverified: may no longer be served")) for name in implemented - documented]
     browser = [(f"`{name}`", (BROWSER, "")) for name in rest1["browser"]]
-    rest2 = [(f"[`{op}`]({DOCS}/api/v2/main/docs/{op})", (PLANNED, "")) for op in operations]
+    implemented2 = implemented_operations()
+    rest2 = [
+        (f"[`{op}`]({DOCS}/api/v2/main/docs/{op})", REST2_NOTES.get(op, (DONE if op in implemented2 else PLANNED, "")))
+        for op in operations
+    ]
     guides = [(f"[{page}]({DOCS}/documentation/{page}/)", page_status(page)) for page in pages]
 
     sections = [

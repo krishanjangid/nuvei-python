@@ -27,6 +27,7 @@ A lightweight Python wrapper for the **Nuvei REST API v1.0** — authentication,
 ## Features
 
 - **Most of the REST API v1.0** — authentication, payments, financial operations, 3D Secure, card operations, subscriptions, user & UPO management, advanced APM. See [Service Modules](#service-modules) for the list and [Not Covered Yet](#not-covered-yet) for the gaps
+- **REST API v2.0 (Beta)** — a separate client in `nuvei.v2` with all 49 published operations. See [REST 2.0](#rest-20-beta)
 - **Sync and async clients** — powered by `httpx`
 - **Automatic checksum calculation** — SHA-256 (default) or MD5
 - **Webhook/DMN verification** — validate `advanceResponseChecksum` on incoming notifications
@@ -130,7 +131,7 @@ The main gaps are below. [docs/coverage.md](https://github.com/krishanjangid/nuv
 - `googlePayMerchantInfoJwt`
 - The withdrawal API (`/ppp/api/withdrawal/`)
 - Verification of Control Panel event and withdrawal webhooks
-- REST 2.0
+- REST 2.0 webhooks
 
 `payment_cc`, `payment_apm`, `dynamic3d`, `get_order_details` and `get_subscription_plans` call endpoints that Nuvei's current reference no longer lists.
 
@@ -464,6 +465,47 @@ status = client.financial.get_payout_status(
 ```
 
 ---
+
+## REST 2.0 (Beta)
+
+`nuvei.v2` is a separate client for Nuvei's REST 2.0 API. Nuvei labels that API Beta, so a new version of its specification can change this module. The SDK's REST 2.0 client has not been run against Nuvei's sandbox yet; test your flows there before going live.
+
+```python
+from decimal import Decimal
+from nuvei.v2 import NuveiV2, is_approved
+
+client = NuveiV2(api_key="your_api_key", environment="test")
+
+payment = client.payments.create(
+    {
+        "processingEntityId": "your_entity_id",
+        "amount": Decimal("49.99"),
+        "currency": "USD",
+        "transactionType": "Sale",
+        "paymentOption": {
+            "card": {
+                "cardNumber": "4111111111111111",
+                "cardHolderName": "Jane Smith",
+                "expirationMonth": "12",
+                "expirationYear": "30",
+                "cvv": "217",
+            }
+        },
+    },
+    idempotency_key="order-1001",
+)
+if is_approved(payment):
+    print("Payment ID:", payment["paymentId"])
+```
+
+`AsyncNuveiV2` has the same methods, awaited. The groups are `payments`, `accounts`, `orders`, `data`, `disputes`, `currency`, `balances`, `apple_pay`, `google_pay`, `paypal` and `paze`. Request and response types are in `nuvei.v2.types`.
+
+- **Authentication** — pass `api_key`, or `access_token` for a bearer token. Nuvei accepts only an API key for balances and for updating or reading an order.
+- **Amounts** — REST 2.0 sends amounts as JSON numbers. Pass `Decimal` or `int`; a `float` raises `ValidationError`. Amounts in responses are `Decimal` or `int`.
+- **Idempotency** — payments, account captures and `orders.create` send an idempotency key, generated if you don't pass one. Nuvei returns the original response for the same key within fifteen minutes. After an `UnknownOutcomeError`, resend the same request with the key in `error.idempotency_key` inside that time.
+- **Retries** — `max_retries` repeats lookups. It repeats a payment only when the connection failed before anything was sent.
+- **Declines** — returned like any other response, even when Nuvei sends them with HTTP 500. Pass `raise_on_decline=True` to get `DeclinedError` instead.
+- **Errors** — the same classes as REST 1.0. `error.code` holds Nuvei's code, such as `"5000.1001"`.
 
 ## Webhook (DMN) Verification
 

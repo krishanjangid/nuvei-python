@@ -1,0 +1,37 @@
+name: REST 2.0 specs
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: Nuvei changed its REST 2.0 specification
+    steps:
+      - uses: actions/checkout@v4
+
+      # Nuvei's robots.txt asks for ten seconds between requests.
+      - name: Download
+        run: |
+          mkdir specs
+          for name in $(jq -r 'keys[]' tools/openapi/specs.json); do
+            curl -sS --fail -o "specs/$name" "https://docs.nuvei.com/api/v2/main/downloads/yaml/$name"
+            sleep 10
+          done
+
+      - name: Compare
+        run: python3 tools/openapi/check_upstream.py specs > report.md
+
+      - name: Open an issue
+        run: |
+          if [ -s report.md ] && [ -z "$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$TITLE" --body-file report.md
+          fi
