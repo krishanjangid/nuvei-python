@@ -4,7 +4,7 @@
 
 Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired pages (`_temp_`, `_legacy_`) and the French translation are left out.
 
-- **done**: implemented and tested offline. Nothing here has been run against Nuvei's sandbox yet.
+- **done**: implemented and tested offline. `tests/test_sandbox.py` also runs the main REST 1.0 card flows against Nuvei's sandbox.
 - **planned**: missing, incomplete, or not reviewed yet.
 - **out of scope**: not something a server-side Python SDK can cover, with the reason.
 
@@ -12,7 +12,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 |---|---|---|---|
 | REST 1.0 methods | 50 | 18 | 0 |
 | REST 2.0 operations | 0 | 49 | 0 |
-| Guides | 9 | 292 | 222 |
+| Guides | 15 | 284 | 224 |
 | Methods in the SDK that Nuvei's reference no longer lists | 5 | 0 | 0 |
 | Browser methods in the REST 1.0 reference | 0 | 0 | 52 |
 
@@ -170,7 +170,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [accept-payment/payment-page/quick-start-for-payment-page](https://docs.nuvei.com/documentation/accept-payment/payment-page/quick-start-for-payment-page/) | planned | Signed request and return checksum |
 | [accept-payment/self-track](https://docs.nuvei.com/documentation/accept-payment/self-track/) | planned | Not reviewed yet |
 | [accept-payment/server-to-server](https://docs.nuvei.com/documentation/accept-payment/server-to-server/) | out of scope: overview or reference text with nothing to implement |  |
-| [accept-payment/server-to-server/rest-1-0](https://docs.nuvei.com/documentation/accept-payment/server-to-server/rest-1-0/) | done | 3D Secure and plain payment flows |
+| [accept-payment/server-to-server/rest-1-0](https://docs.nuvei.com/documentation/accept-payment/server-to-server/rest-1-0/) | done | 3D Secure and plain payment flows. 3D Secure tested by the maintainer |
 | [accept-payment/server-to-server/server-sdks](https://docs.nuvei.com/documentation/accept-payment/server-to-server/server-sdks/) | out of scope: overview or reference text with nothing to implement |  |
 | [accept-payment/server-to-server/server-sdks/java-sdk](https://docs.nuvei.com/documentation/accept-payment/server-to-server/server-sdks/java-sdk/) | out of scope: overview or reference text with nothing to implement |  |
 | [accept-payment/server-to-server/server-sdks/net-sdk](https://docs.nuvei.com/documentation/accept-payment/server-to-server/server-sdks/net-sdk/) | out of scope: overview or reference text with nothing to implement |  |
@@ -404,7 +404,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-guide-checkout](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-guide-checkout/) | out of scope: browser or mobile SDK |  |
 | [digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-guide-web-sdk](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-guide-web-sdk/) | out of scope: browser or mobile SDK |  |
 | [digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-integration-testing-option](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-integration-testing-option/) | planned | Wallet payments |
-| [digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-rest-api](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-rest-api/) | planned | Wallet payments |
+| [digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-rest-api](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-rest-api/) | done | `externalToken` in `payments.payment`. Tested by the maintainer |
 | [digital-wallets/apple-pay-guides/implementation](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/implementation/) | out of scope: browser or mobile SDK |  |
 | [digital-wallets/apple-pay-guides/implementation/dynamic-apple-pay-button](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/implementation/dynamic-apple-pay-button/) | out of scope: browser or mobile SDK |  |
 | [digital-wallets/apple-pay-guides/implementation/payment-page-using-iframe](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/implementation/payment-page-using-iframe/) | out of scope: browser or mobile SDK |  |
@@ -429,7 +429,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [digital-wallets/google-pay/google-pay-integration/google-pay-android](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-android/) | out of scope: browser or mobile SDK |  |
 | [digital-wallets/google-pay/google-pay-integration/google-pay-guide-checkout-sdk](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-guide-checkout-sdk/) | out of scope: browser or mobile SDK |  |
 | [digital-wallets/google-pay/google-pay-integration/google-pay-guide-web-sdk](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-guide-web-sdk/) | out of scope: browser or mobile SDK |  |
-| [digital-wallets/google-pay/google-pay-integration/google-pay-integration-3ds](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-integration-3ds/) | planned | Wallet payments |
+| [digital-wallets/google-pay/google-pay-integration/google-pay-integration-3ds](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-integration-3ds/) | done | `externalToken` in `payments.init_payment` and `payment`. Tested by the maintainer |
 | [digital-wallets/paze](https://docs.nuvei.com/documentation/digital-wallets/paze/) | planned | Wallet payments |
 | [europe-guides](https://docs.nuvei.com/documentation/europe-guides/) | planned | APM payments and payouts |
 | [europe-guides/abon](https://docs.nuvei.com/documentation/europe-guides/abon/) | planned | APM payments and payouts |
@@ -475,16 +475,16 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [features](https://docs.nuvei.com/documentation/features/) | planned | Not reviewed yet |
 | [features/3d-secure](https://docs.nuvei.com/documentation/features/3d-secure/) | planned | 3D Secure variants |
 | [features/3d-secure/3ds-data-only-risk-data-sharing](https://docs.nuvei.com/documentation/features/3d-secure/3ds-data-only-risk-data-sharing/) | planned | 3D Secure variants |
-| [features/3d-secure/3ds-explained](https://docs.nuvei.com/documentation/features/3d-secure/3ds-explained/) | planned | 3D Secure variants |
-| [features/3d-secure/3ds-functions](https://docs.nuvei.com/documentation/features/3d-secure/3ds-functions/) | planned | 3D Secure variants |
-| [features/3d-secure/3ds-functions/3ds-authentication-challenge](https://docs.nuvei.com/documentation/features/3d-secure/3ds-functions/3ds-authentication-challenge/) | planned | 3D Secure variants |
-| [features/3d-secure/3ds-functions/3ds-fingerprinting](https://docs.nuvei.com/documentation/features/3d-secure/3ds-functions/3ds-fingerprinting/) | planned | 3D Secure variants |
+| [features/3d-secure/3ds-explained](https://docs.nuvei.com/documentation/features/3d-secure/3ds-explained/) | out of scope: overview or reference text with nothing to implement |  |
+| [features/3d-secure/3ds-functions](https://docs.nuvei.com/documentation/features/3d-secure/3ds-functions/) | done | README Flow 3. Tested by the maintainer |
+| [features/3d-secure/3ds-functions/3ds-authentication-challenge](https://docs.nuvei.com/documentation/features/3d-secure/3ds-functions/3ds-authentication-challenge/) | done | README Flow 3. Tested by the maintainer |
+| [features/3d-secure/3ds-functions/3ds-fingerprinting](https://docs.nuvei.com/documentation/features/3d-secure/3ds-functions/3ds-fingerprinting/) | done | README Flow 3. Tested by the maintainer |
 | [features/3d-secure/3ds-implementations](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/) | planned | 3D Secure variants |
 | [features/3d-secure/3ds-implementations/3d-secure-requestor-initiated-authentication-3ri](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3d-secure-requestor-initiated-authentication-3ri/) | planned | 3D Secure variants |
 | [features/3d-secure/3ds-implementations/3ds-external-mpi](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3ds-external-mpi/) | planned | 3D Secure variants |
 | [features/3d-secure/3ds-implementations/3ds-mpi-only-rest](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3ds-mpi-only-rest/) | done | Authentication-only flow |
 | [features/3d-secure/3ds-implementations/3ds-mpi-only-web-sdk](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3ds-mpi-only-web-sdk/) | out of scope: browser or mobile SDK |  |
-| [features/3d-secure/3ds-implementations/3ds-responses](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3ds-responses/) | planned | 3D Secure variants |
+| [features/3d-secure/3ds-implementations/3ds-responses](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3ds-responses/) | out of scope: overview or reference text with nothing to implement |  |
 | [features/3d-secure/3ds-implementations/challenges-and-exemptions](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/challenges-and-exemptions/) | planned | 3D Secure variants |
 | [features/addendums](https://docs.nuvei.com/documentation/features/addendums/) | planned | Not reviewed yet |
 | [features/addendums/airline](https://docs.nuvei.com/documentation/features/addendums/airline/) | planned | Not reviewed yet |
@@ -546,8 +546,8 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [integration/testing/testing-apms](https://docs.nuvei.com/documentation/integration/testing/testing-apms/) | out of scope: overview or reference text with nothing to implement |  |
 | [integration/testing/testing-cards](https://docs.nuvei.com/documentation/integration/testing/testing-cards/) | out of scope: overview or reference text with nothing to implement |  |
 | [integration/webhooks](https://docs.nuvei.com/documentation/integration/webhooks/) | planned | Webhook verification |
-| [integration/webhooks/control-panel](https://docs.nuvei.com/documentation/integration/webhooks/control-panel/) | planned | Webhook verification |
-| [integration/webhooks/payment-dmns_1321353](https://docs.nuvei.com/documentation/integration/webhooks/payment-dmns_1321353/) | done | `verify_webhook` |
+| [integration/webhooks/control-panel](https://docs.nuvei.com/documentation/integration/webhooks/control-panel/) | done | `verify_event_webhook`. No real event received yet |
+| [integration/webhooks/payment-dmns_1321353](https://docs.nuvei.com/documentation/integration/webhooks/payment-dmns_1321353/) | done | `verify_webhook`. Checked with real sandbox deliveries |
 | [integration/webhooks/withdrawal-dmns](https://docs.nuvei.com/documentation/integration/webhooks/withdrawal-dmns/) | planned | Webhook verification |
 | [latin-america-guides](https://docs.nuvei.com/documentation/latin-america-guides/) | planned | APM payments and payouts |
 | [latin-america-guides/banco-azteca](https://docs.nuvei.com/documentation/latin-america-guides/banco-azteca/) | planned | APM payments and payouts |

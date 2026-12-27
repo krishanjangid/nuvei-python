@@ -14,6 +14,7 @@ from nuvei import Nuvei
 
 README = (Path(__file__).parent.parent / "README.md").read_text(encoding="utf-8")
 FLOW = README.split("### Flow 3:")[1].split("### Flow 4:")[0]
+WALLET_EXAMPLE = re.findall(r"```python\n(.*?)```", README.split("### Flow 9:")[1], re.DOTALL)[0]
 PAYMENT_FLOW, AUTHENTICATION_FLOW = re.findall(r"```python\n(.*?)```", FLOW, re.DOTALL)
 
 
@@ -70,3 +71,30 @@ def test_authentication_only_flow(http, namespace, capsys):
     assert sent(verify)[0]["relatedTransactionId"] == "auth-1"
     assert "threeD" not in sent(verify)[0]["paymentOption"]["card"]
     assert capsys.readouterr().out == "5 cavv-value\n"
+
+
+@respx.mock
+def test_wallet_example(namespace, caplog):
+    """The token is a string holding JSON, and has to arrive exactly as the wallet made it."""
+    caplog.set_level("DEBUG")
+    token = '{"tokenizationData":{"token":"{\\"signature\\":\\"s\\u003d\\"}"}}'
+    route = respx.post("https://ppp-test.nuvei.com/ppp/api/v1/payment.do").respond(json=response("pay-1", "APPROVED"))
+
+    exec(WALLET_EXAMPLE, {**namespace, "mobile_token": token, "session_token": "tok"})
+
+    assert sent(route)[0]["paymentOption"]["card"] == {
+        "cardHolderName": "Jane Smith", "externalToken": {"externalTokenProvider": "GooglePay", "mobileToken": token},
+    }
+    assert "signature" not in caplog.text
+
+
+def test_wallet_with_3d_secure(http, namespace):
+    route = http.post("payment.do")
+    bodies = [response("pay-1", "REDIRECT"), response("pay-2", "APPROVED")]
+    route.side_effect = [respx.MockResponse(json=body) for body in bodies]
+    wallet = {"externalToken": {"externalTokenProvider": "ApplePay", "mobileToken": "{}"}}
+    flow = re.sub(r"card = \{.*?\n\}", f"card = {wallet}", PAYMENT_FLOW, count=1, flags=re.DOTALL)
+
+    exec(flow, namespace)
+
+    assert [r["paymentOption"]["card"]["externalToken"] for r in sent(route)] == [wallet["externalToken"]] * 2
