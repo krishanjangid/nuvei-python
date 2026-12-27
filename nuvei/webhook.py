@@ -9,31 +9,49 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import re
+from collections.abc import Mapping
 from typing import Any
 
 from .checksum import HashAlgorithm
-from .exceptions import ChecksumError
+from .exceptions import ChecksumError, ConfigurationError
+
+_DIGEST_PATTERNS = {
+    "sha256": re.compile(r"[0-9a-f]{64}"),
+    "md5": re.compile(r"[0-9a-f]{32}"),
+}
+
+_DMN_CHECKSUM_FIELDS = [
+    "totalAmount",
+    "currency",
+    "responseTimeStamp",
+    "PPP_TransactionID",
+    "Status",
+    "productId",
+]
 
 
 def verify_webhook(
-    params: dict[str, Any],
+    params: Mapping[str, Any],
     merchant_secret_key: str,
     *,
     algorithm: HashAlgorithm = "sha256",
     raise_on_failure: bool = True,
 ) -> bool:
-    """Verify the ``advanceResponseChecksum`` in a Nuvei DMN (webhook).
+    """Verify the ``advanceResponseChecksum`` in a Nuvei payment or pre-deposit DMN.
 
-    Nuvei computes the checksum by concatenating specific DMN parameter values
-    in order and hashing with the merchant's secret key appended.
-
-    The standard concatenation order for payment DMNs is::
+    Nuvei computes the checksum over these values, in this order::
 
         merchantSecretKey + totalAmount + currency + responseTimeStamp
         + PPP_TransactionID + Status + productId
 
+    Parameter names are matched case-insensitively, because Nuvei spells
+    ``PPP_TransactionID`` in several ways. A parameter that appears more than
+    once with different values fails verification.
+
     Args:
-        params: The DMN callback parameters (query string or POST body).
+        params: The DMN parameters. Values may be strings or, as
+            ``urllib.parse.parse_qs`` returns them, one-item lists.
         merchant_secret_key: Your merchant secret key.
         algorithm: Hash algorithm (``"sha256"`` or ``"md5"``).
         raise_on_failure: If *True*, raise :class:`ChecksumError` on mismatch.
@@ -43,31 +61,24 @@ def verify_webhook(
 
     Raises:
         ChecksumError: If verification fails and *raise_on_failure* is *True*.
+        ConfigurationError: If *algorithm* is not supported.
     """
-    received_checksum = params.get("advanceResponseChecksum", "")
-    if not received_checksum:
-        if raise_on_failure:
-            raise ChecksumError("No advanceResponseChecksum found in DMN params")
-        return False
+    received = _received_digest(params, "advanceResponseChecksum", ignore_case=True)
+    values = [_single_value(params, field, ignore_case=True) for field in _DMN_CHECKSUM_FIELDS]
+    candidates = [values]
+    product_id = values[-1]
+    if product_id and "+" in product_id:
+        # Nuvei sends spaces in productId as "+", which some frameworks leave undecoded.
+        candidates.append([*values[:-1], product_id.replace("+", " ")])
 
-    raw = "".join(
-        str(params.get(field, ""))
-        for field in _DMN_CHECKSUM_FIELDS
+    is_valid = any(
+        _digest_matches(received, [merchant_secret_key, *candidate], algorithm) for candidate in candidates
     )
-    raw = merchant_secret_key + raw
-
-    computed = hashlib.new(algorithm, raw.encode("utf-8")).hexdigest()
-
-    is_valid = hmac.compare_digest(computed, received_checksum)
-
-    if not is_valid and raise_on_failure:
-        raise ChecksumError("DMN checksum verification failed")
-
-    return is_valid
+    return _result(is_valid, received, "advanceResponseChecksum", raise_on_failure)
 
 
 def verify_webhook_generic(
-    params: dict[str, Any],
+    params: Mapping[str, Any],
     merchant_secret_key: str,
     checksum_fields: list[str],
     *,
@@ -79,7 +90,8 @@ def verify_webhook_generic(
     """Generic DMN verification with custom field ordering.
 
     Some DMN types use different field orderings. Use this function when you
-    need to specify the exact concatenation order.
+    need to specify the exact concatenation order. Unlike :func:`verify_webhook`,
+    parameter names are matched exactly.
 
     Args:
         params: The DMN callback parameters.
@@ -89,34 +101,61 @@ def verify_webhook_generic(
         algorithm: Hash algorithm.
         secret_position: ``"prefix"`` or ``"suffix"`` — where to place the secret key.
         raise_on_failure: If *True*, raise on mismatch.
+
+    Raises:
+        ChecksumError: If verification fails and *raise_on_failure* is *True*.
+        ConfigurationError: If *algorithm* or *secret_position* is not supported.
     """
-    received_checksum = params.get(checksum_param, "")
-    if not received_checksum:
-        if raise_on_failure:
-            raise ChecksumError(f"No {checksum_param} found in DMN params")
+    if secret_position not in ("prefix", "suffix"):
+        raise ConfigurationError(f"Unknown secret_position {secret_position!r}; use 'prefix' or 'suffix'")
+
+    received = _received_digest(params, checksum_param)
+    values: list[str | None] = [_single_value(params, field) for field in checksum_fields]
+    parts = [merchant_secret_key, *values] if secret_position == "prefix" else [*values, merchant_secret_key]
+    return _result(_digest_matches(received, parts, algorithm), received, checksum_param, raise_on_failure)
+
+
+def _single_value(params: Mapping[str, Any], name: str, *, ignore_case: bool = False) -> str | None:
+    """Return the one value sent for *name*, ``""`` if absent, or *None* if it is ambiguous or malformed."""
+    if not isinstance(params, Mapping):
+        return None
+
+    wanted = name.lower() if ignore_case else name
+    found: set[str] = set()
+    for key, value in params.items():
+        if not isinstance(key, str) or (key.lower() if ignore_case else key) != wanted:
+            continue
+        for item in value if isinstance(value, (list, tuple)) else [value]:
+            if item is not None and not isinstance(item, (str, int, float)):
+                return None
+            found.add("" if item is None else str(item))
+
+    if len(found) > 1:
+        return None
+    return found.pop() if found else ""
+
+
+def _received_digest(params: Mapping[str, Any], name: str, *, ignore_case: bool = False) -> str:
+    return (_single_value(params, name, ignore_case=ignore_case) or "").strip().lower()
+
+
+def _digest_matches(received: str, parts: list[str | None], algorithm: str) -> bool:
+    pattern = _DIGEST_PATTERNS.get(algorithm)
+    if pattern is None:
+        raise ConfigurationError(f"Unknown algorithm {algorithm!r}; use 'sha256' or 'md5'")
+    if not pattern.fullmatch(received) or None in parts:
         return False
-
-    parts = [str(params.get(f, "")) for f in checksum_fields]
-
-    if secret_position == "prefix":
-        raw = merchant_secret_key + "".join(parts)
-    else:
-        raw = "".join(parts) + merchant_secret_key
-
-    computed = hashlib.new(algorithm, raw.encode("utf-8")).hexdigest()
-    is_valid = hmac.compare_digest(computed, received_checksum)
-
-    if not is_valid and raise_on_failure:
-        raise ChecksumError("DMN checksum verification failed")
-
-    return is_valid
+    try:
+        text = "".join(part for part in parts if part is not None).encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    computed = hashlib.new(algorithm, text).hexdigest()
+    return hmac.compare_digest(computed.encode("ascii"), received.encode("ascii"))
 
 
-_DMN_CHECKSUM_FIELDS = [
-    "totalAmount",
-    "currency",
-    "responseTimeStamp",
-    "PPP_TransactionID",
-    "Status",
-    "productId",
-]
+def _result(is_valid: bool, received: str, checksum_param: str, raise_on_failure: bool) -> bool:
+    if is_valid or not raise_on_failure:
+        return is_valid
+    if not received:
+        raise ChecksumError(f"No {checksum_param} found in DMN params")
+    raise ChecksumError("DMN checksum verification failed")
