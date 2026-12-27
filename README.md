@@ -520,6 +520,22 @@ client = Nuvei(..., algorithm="md5")
 | `int` | `https://ppp-test.nuvei.com` |
 | `qa` | `https://apmtest.gate2shop.com` |
 
+### Timeouts, Proxies and Retries
+
+```python
+import httpx
+
+client = Nuvei(
+    ...,
+    timeout=httpx.Timeout(30, connect=5),  # or a number of seconds; default 30
+    max_retries=2,                         # default 0
+)
+```
+
+- `max_retries` applies only to lookups such as `get_payment_status` and `get_user_upos`, after a failed connection, a timeout or an HTTP 5xx. Calls that move money or create something are never repeated, whatever you set.
+- `http_client` takes your own `httpx.Client` (or `httpx.AsyncClient`), for example to use a proxy. Its timeout applies unless you also pass `timeout`. You close it yourself.
+- `base_url` replaces the host, for example to reach a local mock server. It must use `https`, except on `localhost`.
+
 ### Context Manager
 
 ```python
