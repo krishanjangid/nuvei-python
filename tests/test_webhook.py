@@ -11,6 +11,7 @@ import pytest
 from nuvei.exceptions import ChecksumError, ConfigurationError
 from nuvei.webhook import (
     verify_event_webhook,
+    verify_subscription_webhook,
     verify_webhook,
     verify_webhook_generic,
     verify_withdrawal_webhook,
@@ -194,6 +195,42 @@ class TestVerifyEventWebhook:
         assert verify_event_webhook(body, self.DIGEST, self.SECRET) is False
 
 
+class TestVerifySubscriptionWebhook:
+    # Shortened from the example in Nuvei's guide, which hides its secret: the values in order, then the secret.
+    # https://docs.nuvei.com/documentation/features/subscription-rebilling/
+    SIGNED = "subscription1111112222223333331111111123123ACTIVERebilling Plan4****11114E+K4R18rBm=United Kingdom"
+    BODY = (
+        "dmnType=subscription&merchant_id=111111222222333333&merchant_site_id=1111111&subscriptionId=123123"
+        "&subscriptionState=ACTIVE&productName=Rebilling+Plan&cardNumber=4****1111&uniqueCC=4E%2BK4R18rBm%3D"
+        "&customField1=&country=United%20Kingdom"
+    )
+    CHECKSUM = hashlib.sha256((SIGNED + SECRET).encode()).hexdigest()
+
+    @pytest.mark.parametrize("body", [
+        f"{BODY}&responsechecksum={CHECKSUM}",
+        f"responsechecksum={CHECKSUM.upper()}&{BODY}",
+        f"{BODY}&responsechecksum={CHECKSUM}".encode(),
+    ])
+    def test_valid(self, body):
+        assert verify_subscription_webhook(body, SECRET) is True
+        assert verify_subscription_webhook(body, "other") is False
+        assert verify_subscription_webhook(body, SECRET, algorithm="md5") is False
+
+    def test_md5(self):
+        checksum = hashlib.md5((self.SIGNED + SECRET).encode()).hexdigest()
+        assert verify_subscription_webhook(f"{self.BODY}&responsechecksum={checksum}", SECRET, algorithm="md5") is True
+
+    @pytest.mark.parametrize("body", [
+        f"{BODY.replace('ACTIVE', 'INACTIVE')}&responsechecksum={CHECKSUM}",
+        f"{BODY}&extra=1&responsechecksum={CHECKSUM}",
+        f"{BODY}&responsechecksum={CHECKSUM}&responsechecksum={CHECKSUM}",
+        f"{BODY}&checksum={CHECKSUM}",
+        BODY, "", b"\xff", "a=%FF&responsechecksum=" + CHECKSUM, None, 5, {"responsechecksum": CHECKSUM},
+    ])
+    def test_refused(self, body):
+        assert verify_subscription_webhook(body, SECRET) is False
+
+
 @pytest.mark.parametrize("secret", ["", "  ", None])
 def test_empty_secret_is_refused(secret):
     """Anyone could sign a webhook for a server whose secret is missing."""
@@ -202,6 +239,7 @@ def test_empty_secret_is_refused(secret):
         lambda: verify_webhook({**DMN, "advanceResponseChecksum": forged}, secret, raise_on_failure=False),
         lambda: verify_webhook_generic({"cs": "0" * 64}, secret, [], checksum_param="cs", raise_on_failure=False),
         lambda: verify_event_webhook(b"{}", hashlib.sha256(b"{}").hexdigest(), secret),
+        lambda: verify_subscription_webhook(f"a=b&responsechecksum={hashlib.sha256(b'b').hexdigest()}", secret),
     ]
     for call in calls:
         with pytest.raises(ConfigurationError, match="empty"):

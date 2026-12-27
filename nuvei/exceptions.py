@@ -117,7 +117,7 @@ class StillProcessingError(UnknownOutcomeError, APIError):
 
 
 class InvalidResponseError(UnknownOutcomeError):
-    """Raised when the response body is not a JSON object, e.g. a gateway error page.
+    """Raised when the response body is not a JSON object with a status, e.g. a gateway error page.
 
     ``body_excerpt`` is kept out of the message so it does not reach logs by default.
     """

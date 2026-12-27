@@ -105,6 +105,7 @@ ENDPOINTS: list[tuple[str, str, dict[str, Any], str]] = [
      {"domainNames": ["a.example.com"], "agreedToGooglePayTermsAndConditions": "true"}, "registerGooglePayDomains"),
     ("google_pay", "unregister_domains", {"domainNames": ["a.example.com"]}, "unregisterGooglePayDomains"),
     ("google_pay", "get_registered_domains", {}, "getRegisteredGooglePayDomains"),
+    ("paze", "get_client_info", {"session_token": "tok"}, "getClientInfo"),
     ("disputes", "pre_dispute_decision",
      {"alertDetails": {"correlationId": "c1"}, "decisionDetails": {"decisionDescription": "previously_refunded"}},
      "preDisputeDecision"),
@@ -171,6 +172,11 @@ async def test_google_pay_domain_not_registered(call, http):
         (200, b""),
         (200, b"\xff\xfe\x00"),
         (302, b"<html>moved</html>"),
+        (200, b'{"errCode": 0, "transactionStatus": "APPROVED"}'),
+        (200, b'{"status": null, "transactionId": "1"}'),
+        (200, b'{"status": ""}'),
+        (200, b'{"status": 0}'),
+        (200, b"{}"),
     ],
 )
 async def test_unusable_body_raises_invalid_response(call, http, status, content):

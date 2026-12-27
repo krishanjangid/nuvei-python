@@ -9,7 +9,7 @@
 [![License](https://img.shields.io/pypi/l/nuvei)](https://github.com/krishanjangid/nuvei-python/blob/main/LICENSE)
 [![GitHub Follows](https://img.shields.io/github/followers/krishanjangid?label=Github%20Follows)](https://github.com/krishanjangid)
 
-A lightweight Python wrapper for the **Nuvei REST API v1.0** — authentication, payments, 3D Secure, financial operations, subscriptions, user & payment option management, all in one package.
+A lightweight Python SDK for the **Nuvei REST API v1.0** and **v2.0 (Beta)** — payments, 3D Secure, Apple Pay and Google Pay, refunds, payouts, withdrawals, subscriptions, saved payment methods and webhooks, all in one package.
 
 **Requires Python 3.9+**
 
@@ -26,7 +26,7 @@ A lightweight Python wrapper for the **Nuvei REST API v1.0** — authentication,
 
 ## Features
 
-- **REST API v1.0** — authentication, payments, financial operations, 3D Secure, card operations, subscriptions, user & UPO management, advanced APM. See [Service Modules](#service-modules) for the list and [Not Covered Yet](#not-covered-yet) for the gaps
+- **REST API v1.0** — authentication, payments, financial operations, 3D Secure, card operations, subscriptions, user & UPO management, advanced APM, withdrawals, and links to Nuvei's hosted payment page. See [Service Modules](#service-modules)
 - **REST API v2.0 (Beta)** — a separate client in `nuvei.v2` with all 49 published operations. See [REST 2.0](#rest-20-beta)
 - **Sync and async clients** — powered by `httpx`
 - **Automatic checksum calculation** — SHA-256 (default) or MD5
@@ -122,6 +122,7 @@ Access API endpoints through organized service namespaces:
 | **Subscriptions** | `client.subscriptions` | `create_plan`, `edit_plan`, `get_plans_list`, `create_subscription`, `edit_subscription`, `cancel_subscription`, `get_subscriptions_list`, `get_subscription_plans` |
 | **Advanced APM** | `client.advanced_apm` | `add_bank_account`, `enroll_account`, `fund_account`, `get_account_details`, `get_document_url` |
 | **Google Pay** | `client.google_pay` | `register_domains`, `unregister_domains`, `get_registered_domains`, `get_merchant_info` |
+| **Paze** | `client.paze` | `get_client_info` |
 | **Disputes** | `client.disputes` | `pre_dispute_decision` |
 | **Withdrawals** | `client.withdrawals` | `submit_request`, `approve_request`, `cancel_request`, `decline_request`, `seal_request`, `get_requests`, `get_candidates_for_refund`, `place_order`, `settle_order`, `settle_orders`, `delete_order`, `update_orders`, `get_orders`, `get_order_ids`, `get_net_deposits`, `get_payment_method_net_deposits`, `update_net_deposit` |
 
@@ -571,6 +572,28 @@ page = client.withdrawal_page(
 - **Result**: confirm payments with the webhook, not with the page the customer returns to. You can check the parameters of the return URL with `verify_webhook`.
 - Nuvei asks for a form POST instead of a link for the Cashier in production.
 
+### Partial Approval and Currency Conversion
+
+With `isPartialApproval="1"` the bank can approve less than you asked for. The payment still counts as approved, so compare the amounts before you ship:
+
+```python
+from decimal import Decimal
+
+partial = payment.get("partialApproval")
+if partial and Decimal(partial["processedAmount"]) < Decimal(partial["requestedAmount"]):
+    print("Only", partial["processedAmount"], partial["processedCurrency"], "was paid")
+```
+
+To cancel it, call `client.financial.void_transaction`.
+
+To charge in the customer's currency, get a rate from `client.payments.get_mcp_rates` or `get_dcc_details`, then add `currencyConversion` to the payment:
+
+```python
+currencyConversion={"type": "DCC", "originalAmount": "15", "originalCurrency": "GBP"}  # or "MCP"
+```
+
+Both have to be turned on for your account by Nuvei.
+
 ### Additional Fields
 
 Methods send every keyword argument you pass, so you can use any field in Nuvei's reference, including ones this README doesn't mention:
@@ -724,6 +747,8 @@ from nuvei import verify_event_webhook
 is_valid = verify_event_webhook(raw_body, headers.get("checksum"), merchant_secret_key="your_secret_key")
 ```
 
+To read a verified dispute event, use `parse_dispute_event`: see [Disputes](#disputes).
+
 `verify_webhook` was checked with real sandbox deliveries for a sale, an auth, a settle, a refund, a void and a decline. `verify_event_webhook` was checked with the example Nuvei publishes, not with a real event.
 
 Withdrawal DMNs sign every field in the order sent, so pass the raw form body here too:
@@ -738,6 +763,16 @@ Nuvei can wait for your answer to a new request: `action=APPROVE`, `action=DECLI
 
 Nuvei sets the address for these DMNs on your account, so ask its integration team to change it. A `notificationUrl` in the request is ignored, and so is the client's `url_details`.
 
+Subscription DMNs, with a `dmnType` of `subscription` or `subscriptionPayment`, sign every value in order. Pass the raw form body:
+
+```python
+from nuvei import verify_subscription_webhook
+
+is_valid = verify_subscription_webhook(raw_body, merchant_secret_key="your_secret_key")
+```
+
+This one follows Nuvei's [guide](https://docs.nuvei.com/documentation/features/subscription-rebilling/) and has not seen a real delivery yet.
+
 For custom DMN types with different field orderings:
 
 ```python
@@ -751,6 +786,46 @@ verify_webhook_generic(
     secret_position="prefix",  # or "suffix"
 )
 ```
+
+---
+
+## Disputes
+
+`nuvei.disputes` turns Nuvei's dispute events into typed objects and looks up reason codes. Turn the events on in the Control Panel, under Events Configuration.
+
+```python
+from nuvei import verify_event_webhook
+from nuvei.disputes import AlertEvent, ChargebackEvent, ReasonCategory, parse_dispute_event
+
+def handle_event(raw_body, headers):
+    if not verify_event_webhook(raw_body, headers.get("checksum"), merchant_secret_key="your_secret_key"):
+        return 401
+    event = parse_dispute_event(raw_body)
+    if isinstance(event, ChargebackEvent):
+        print(event.transaction_id, event.amount, event.currency, event.status_category, event.due_date)
+        if event.reason_code and event.reason_code.category is ReasonCategory.FRAUD:
+            print("Fraud:", event.reason_code.description)
+    elif isinstance(event, AlertEvent) and event.is_external:
+        print("Answer within 48 hours:", event.ethoca_id)
+    return 200
+```
+
+| Step | Event | What to do |
+|------|-------|------------|
+| 1. Alert, before a chargeback | `AlertEvent` | Payment made through Nuvei: answer in the Control Panel, or let an automatic refund rule do it. Made elsewhere (`is_external`): refund it there, then call `client.disputes.pre_dispute_decision` within 48 hours |
+| 1. Visa RDR case | `RdrEvent` | Nothing. Your RDR rules already decided it |
+| 2. Retrieval request | `ChargebackEvent` with `is_retrieval` | Send the documents in the Control Panel. Amex, Diners and Discover only |
+| 3. Chargeback | `ChargebackEvent` | Accept or contest it before `due_date`, in the Control Panel or with REST 2.0 as below |
+| 4. Response | `DisputeFileResult`, `DisputeActionResult` | Results of the REST 2.0 calls |
+| 5. Outcome | `ChargebackEvent` again | Read `status_category` and `status_code` |
+
+- **Contesting with REST 2.0** covers Visa and Mastercard payments that Nuvei acquired. Call `disputes.upload_file` with a PDF of up to 2 MB, wait for `DisputeFileResult`, then call `disputes.respond(entity_id, event.dispute_id, "REJECT", {"files": [result.image_id], ...})`. The other actions are `"ACCEPT"` and `"PARTIAL"`. These calls are on `NuveiV2`, which is a beta version.
+- **Answering an alert** — `ALERT_DECISIONS[event.alert_type]` lists the decisions Ethoca accepts and the refund indicators allowed with each. Check `result.status` in the answer: Nuvei reports a refused decision there, with `status` still `SUCCESS`, so nothing is raised.
+- **Status category** says who has the money, not whether the case is closed. `Regular`: taken from you, whether the case is open or lost. `cancelled`: back with you, because you contested it or won; it can still change. `Duplicate`: taken again, because you lost after contesting. For the exact stage use `status_code`, such as `FC-CLSD-MF`. Nuvei also sends `RDR-Refund` and `Soft_CB`. `status_category` is `None` when Nuvei sends nothing or a new value; the original is in `event.raw`.
+- **Reason codes** — `find_reason_code("4837")` returns the card scheme, category and description. `DISPUTE_STATUSES` describes each `status_code`.
+- `event.raw` holds the masked card number and the customer's email, so don't log it.
+
+Nuvei's guides leave a few points unclear. They are listed in [open questions](https://github.com/krishanjangid/nuvei-python/blob/main/docs/rest2-open-questions.md).
 
 ---
 
@@ -769,6 +844,8 @@ client = Nuvei(..., algorithm="md5")
 |-------------|----------|
 | `prod` | `https://secure.safecharge.com` |
 | `test` | `https://ppp-test.nuvei.com` |
+
+Always pass `environment`. Leaving it out still means production, with a `DeprecationWarning`; version 2.0.0 will require it. `None`, for example from an environment variable that isn't set, raises `ConfigurationError`.
 
 The `int` and `qa` environments are deprecated.
 
@@ -860,7 +937,7 @@ except ConnectError:
     # The request was not sent. It is safe to try again.
     ...
 except UnknownOutcomeError:
-    # Timeout, dropped connection, HTTP 5xx or a non-JSON answer.
+    # Timeout, dropped connection, HTTP 5xx, or an answer that is not JSON or has no status.
     # Nuvei may have processed the payment. Check before sending it again.
     ...
 except AuthenticationError as e:

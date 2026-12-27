@@ -1,4 +1,4 @@
-"""Nuvei REST API v1.0 SDK for Python.
+"""Nuvei REST API v1.0 SDK for Python. The REST API v2.0 (Beta) client is in ``nuvei.v2``.
 
 Quickstart::
 
@@ -52,7 +52,13 @@ from .exceptions import (
     UnknownOutcomeError,
     ValidationError,
 )
-from .webhook import verify_event_webhook, verify_webhook, verify_webhook_generic, verify_withdrawal_webhook
+from .webhook import (
+    verify_event_webhook,
+    verify_subscription_webhook,
+    verify_webhook,
+    verify_webhook_generic,
+    verify_withdrawal_webhook,
+)
 
 __all__ = [
     # Clients
@@ -82,6 +88,7 @@ __all__ = [
     "HostedPage",
     # Webhooks
     "verify_event_webhook",
+    "verify_subscription_webhook",
     "verify_webhook",
     "verify_webhook_generic",
     "verify_withdrawal_webhook",
