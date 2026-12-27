@@ -109,3 +109,13 @@ def test_google_pay_merchant_info(nuvei):
     token = nuvei.authentication.get_session_token()["sessionToken"]
     info = nuvei.google_pay.get_merchant_info(merchantOrigin=domains[0], sessionToken=token)["merchantInfo"]
     assert info["authJwt"] and info["merchantOrigin"] == domains[0]
+
+
+def test_google_pay_register_domains(nuvei):
+    """Registers only the domains that are already there, so the account stays as it was."""
+    domains = nuvei.google_pay.get_registered_domains().get("domains")
+    if not domains:
+        pytest.skip("no Google Pay domain is registered for these keys")
+    result = nuvei.google_pay.register_domains(domainNames=domains, agreedToGooglePayTermsAndConditions="true")
+    assert [entry["status"] for entry in result["domains"]] == ["SUCCESS"] * len(domains)
+    assert sorted(nuvei.google_pay.get_registered_domains()["domains"]) == sorted(domains)
