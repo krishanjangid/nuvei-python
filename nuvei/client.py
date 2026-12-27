@@ -46,6 +46,7 @@ from .services.financial import FinancialService
 from .services.google_pay import GooglePayService
 from .services.orders import OrderService
 from .services.payments import PaymentService
+from .services.paze import PazeService
 from .services.subscriptions import SubscriptionService
 from .services.three_d_secure import ThreeDSecureService
 from .services.user_payment_options import UserPaymentOptionService
@@ -364,6 +365,7 @@ class Nuvei(_ClientBase):
         self.orders = OrderService(self)
         self.advanced_apm = AdvancedAPMService(self)
         self.google_pay = GooglePayService(self)
+        self.paze = PazeService(self)
         self.disputes = DisputeService(self)
         self.withdrawals = WithdrawalService(self)
 
@@ -462,6 +464,7 @@ class AsyncNuvei(_ClientBase):
         self.orders = OrderService(self)
         self.advanced_apm = AdvancedAPMService(self)
         self.google_pay = GooglePayService(self)
+        self.paze = PazeService(self)
         self.disputes = DisputeService(self)
         self.withdrawals = WithdrawalService(self)
 

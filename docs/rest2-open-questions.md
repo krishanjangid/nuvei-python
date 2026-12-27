@@ -12,6 +12,12 @@ If you can confirm one, please [open an issue](https://github.com/krishanjangid/
 | Is the paging limit for disputes tied to `retrieve_files`? | The same guide names the parameter `retrieve_files`, then `retrieveImages` for the limit of 10 per page | Sends `retrieve_files`, as in the OpenAPI file | The parameter name |
 | Does a dispute action return `result`? | The OpenAPI file requires it. The guide's example has only `disputeEventId` | Accepts both | The response type |
 
+## Subscriptions
+
+| Question | What Nuvei's docs say | What the SDK does now | What would change |
+|---|---|---|---|
+| Do real subscription webhooks verify with `verify_subscription_webhook`? | The [rebilling guide](https://docs.nuvei.com/documentation/features/subscription-rebilling/) signs every value in order, then the secret key. It prints a checksum but hides the secret, so its example can't be repeated | Follows the text | The order, or which fields are left out |
+
 ## Dispute events and alerts
 
 | Question | What Nuvei's docs say | What the SDK does now | What would change |

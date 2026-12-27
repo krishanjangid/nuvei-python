@@ -1,0 +1,2216 @@
+{
+ "features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc/dcc-in-rest-api-workflows": [
+  {
+   "call": "card_operations.get_card_details",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "cardNumber": "4017356934955740"
+   }
+  },
+  {
+   "call": "payments.get_dcc_details",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "cardNumber": "4473146022489737",
+    "originalAmount": "15",
+    "originalCurrency": "GBP",
+    "currency": "EUR"
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "amount": "18.551085208425",
+    "clientUniqueId": "reference-1",
+    "currency": "EUR",
+    "paymentOption": {
+     "alternativePaymentMethod": {
+      "paymentMethod": "apmgw_Neteller",
+      "nettelerAccount": "453313818311",
+      "nettelerSecureId": "173419"
+     }
+    },
+    "currencyConversion": {
+     "type": "DCC",
+     "originalAmount": "15",
+     "originalCurrency": "GBP"
+    },
+    "billingAddress": {
+     "email": "jane@example.com",
+     "country": "DE"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "urlDetails": {
+     "notificationUrl": "https://example.com/dmn"
+    }
+   }
+  }
+ ],
+ "features/financial-operations/currency-conversion-dcc-and-mcp/multiple-currency-pricing-mcp": [
+  {
+   "call": "payments.get_mcp_rates",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "rateType": "payout",
+    "fromCurrency": "EUR",
+    "toCurrency": [
+     "USD"
+    ],
+    "paymentMethods": [
+     "cc_card"
+    ]
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "amount": "18.551085208425",
+    "clientUniqueId": "reference-1",
+    "currency": "EUR",
+    "paymentOption": {
+     "alternativePaymentMethod": {
+      "paymentMethod": "apmgw_Neteller",
+      "nettelerAccount": "453313818311",
+      "nettelerSecureId": "173419"
+     }
+    },
+    "currencyConversion": {
+     "type": "MCP",
+     "originalAmount": "15",
+     "originalCurrency": "GBP"
+    },
+    "billingAddress": {
+     "email": "jane@example.com",
+     "country": "DE"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "urlDetails": {
+     "notificationUrl": "https://example.com/dmn"
+    }
+   }
+  },
+  {
+   "call": "financial.payout",
+   "request": {
+    "userTokenId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "clientRequestId": "reference-1",
+    "amount": "200",
+    "currency": "USD",
+    "currencyConversion": {
+     "type": "MCP",
+     "originalAmount": "100",
+     "originalCurrency": "EUR"
+    },
+    "userPaymentOption": {
+     "cardData": {
+      "cardNumber": "4000027891380961",
+      "cardHolderName": "CL-BRW1",
+      "expirationMonth": "12",
+      "expirationYear": "2025"
+     }
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "urlDetails": {
+     "notificationUrl": "https://example.com/dmn"
+    }
+   }
+  }
+ ],
+ "features/financial-operations/aft": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "amount": "200",
+    "currency": "USD",
+    "userTokenId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000027891380961",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217"
+     }
+    },
+    "relatedTransactionId": "1110000000000000001",
+    "billingAddress": {
+     "country": "US",
+     "email": "jane@example.com"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "recipientDetails": {
+     "firstName": "string",
+     "middleName": "string",
+     "lastName": "string",
+     "address": "alphanumeric",
+     "addressLine2": "string",
+     "street": "string",
+     "city": "string",
+     "stateCode": "string",
+     "zip": "string",
+     "countryCode": "string",
+     "phoneNumber": "string",
+     "email": "string",
+     "dateOfBirth": "string; YYYY-MM-DD",
+     "accountNumber": "alphanumeric",
+     "identificationTypeCode": "nvarchar",
+     "identificationValue": "nvarchar"
+    }
+   }
+  }
+ ],
+ "features/financial-operations/partial-approval": [
+  {
+   "call": "orders.open_order",
+   "request": {
+    "clientRequestId": "reference-1",
+    "userTokenId": "reference-1",
+    "transactionType": "Auth",
+    "currency": "USD",
+    "amount": "300",
+    "isPartialApproval": "1",
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "billingAddress": {
+     "email": "jane@example.com",
+     "country": "US"
+    }
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "amount": "10",
+    "currency": "USD",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000027891380961",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217"
+     }
+    },
+    "isPartialApproval": "1"
+   }
+  }
+ ],
+ "features/financial-operations/p2p": [
+  {
+   "call": "payments.p2p_payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "currency": "USD",
+    "amount": "100",
+    "senderDetails": {
+     "userTokenId": "reference-1",
+     "paymentOption": {
+      "card": {
+       "cardNumber": "4000027891380961",
+       "cardHolderName": "CL-BRW1",
+       "expirationMonth": "12",
+       "expirationYear": "25",
+       "CVV": "217"
+      }
+     },
+     "billingAddress": {
+      "firstName": "John",
+      "lastName": "Smith",
+      "address": "22 Main Street",
+      "cell": "6175553333",
+      "phone": "6175551414",
+      "zip": "02460",
+      "city": "Botson",
+      "country": "US",
+      "state": "MA",
+      "email": "jane@example.com",
+      "county": "Suffolk",
+      "addressMatch": "N",
+      "addressLine2": "Billing Addres Line 2",
+      "addressLine3": "Billing Addres Line 3",
+      "homePhone": "6175551414",
+      "workPhone": "6175551414"
+     },
+     "deviceDetails": {
+      "deviceType": "TABLET",
+      "deviceName": "iPad",
+      "deviceOS": "iOS",
+      "browser": "safari",
+      "ipAddress": "192.0.2.1"
+     }
+    },
+    "recipientDetails": {
+     "userTokenId": "reference-1",
+     "firstName": "RecFirstName",
+     "lastName": "RecLastName",
+     "paymentOption": {
+      "card": {
+       "cardNumber": "4123407439043051",
+       "cardHolderName": "Rec Cardname",
+       "expirationMonth": "12",
+       "expirationYear": "25",
+       "CVV": "675"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.p2p_payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "currency": "USD",
+    "amount": "200",
+    "senderDetails": {
+     "relatedTransactionId": "1110000000000000001",
+     "userTokenId": "reference-1",
+     "paymentOption": {
+      "card": {
+       "cardNumber": "4000020951595032",
+       "cardHolderName": "CL-BRW1",
+       "expirationMonth": "12",
+       "expirationYear": "25",
+       "CVV": "217",
+       "threeD": {
+        "methodCompletionInd": "U",
+        "version": "2.2.0",
+        "notificationURL": "https://example.com/dmn",
+        "merchantURL": "https://example.com/dmn",
+        "platformType": "02",
+        "v2AdditionalParams": {
+         "challengeWindowSize": "05"
+        },
+        "browserDetails": {
+         "acceptHeader": "text/html,application/xhtml+xml",
+         "ip": "192.168.1.11",
+         "javaEnabled": "TRUE",
+         "javaScriptEnabled": "TRUE",
+         "language": "EN",
+         "colorDepth": "48",
+         "screenHeight": "400",
+         "screenWidth": "600",
+         "timeZone": "0",
+         "userAgent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64; rv:47"
+        }
+       }
+      }
+     },
+     "billingAddress": {
+      "country": "US",
+      "email": "jane@example.com"
+     },
+     "deviceDetails": {
+      "ipAddress": "192.0.2.1"
+     }
+    },
+    "recipientDetails": {
+     "userTokenId": "reference-1",
+     "firstName": "RecFirstName",
+     "lastName": "RecLastName",
+     "paymentOption": {
+      "card": {
+       "cardNumber": "4761344136141390",
+       "cardHolderName": "test cardholder details",
+       "expirationMonth": "12",
+       "expirationYear": "25",
+       "CVV": "675"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.p2p_payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "currency": "USD",
+    "amount": "200",
+    "senderDetails": {
+     "relatedTransactionId": "1110000000000000001",
+     "userTokenId": "reference-1",
+     "paymentOption": {
+      "card": {
+       "cardNumber": "4000020951595032",
+       "cardHolderName": "CL-BRW1",
+       "expirationMonth": "12",
+       "expirationYear": "25",
+       "CVV": "217"
+      }
+     },
+     "billingAddress": {
+      "firstName": "John",
+      "lastName": "Smith",
+      "address": "22 Main Street",
+      "city": "Boston",
+      "country": "MA",
+      "email": "jane@example.com"
+     },
+     "deviceDetails": {
+      "ipAddress": "192.0.2.1"
+     }
+    },
+    "recipientDetails": {
+     "userTokenId": "reference-1",
+     "firstName": "RecFirstName",
+     "lastName": "RecLastName",
+     "paymentOption": {
+      "card": {
+       "cardNumber": "4761344136141390",
+       "cardHolderName": "test cardholder details",
+       "expirationMonth": "12",
+       "expirationYear": "25",
+       "CVV": "675"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.p2p_payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "currency": "USD",
+    "amount": "100",
+    "senderDetails": {
+     "userTokenId": "reference-1",
+     "paymentOption": {
+      "card": {
+       "cardNumber": "4000020951595032",
+       "cardHolderName": "CL-BRW1",
+       "expirationMonth": "12",
+       "expirationYear": "25",
+       "CVV": "217",
+       "threeD": {
+        "externalMpi": {
+         "eci": "5",
+         "threeDProtocolVersion": "2",
+         "cavv": "ejJRWG9SWWRpU2I1M21DelozSXU=",
+         "dsTransID": "d8dd306c-8fb5-4590-bb35-3131516b2b00"
+        }
+       }
+      }
+     },
+     "billingAddress": {
+      "country": "US",
+      "email": "jane@example.com"
+     },
+     "deviceDetails": {
+      "ipAddress": "192.0.2.1"
+     }
+    },
+    "recipientDetails": {
+     "userTokenId": "blkakadsf",
+     "firstName": "RecFirstName",
+     "lastName": "RecLastName",
+     "paymentOption": {
+      "userPaymentOptionId": "reference-1"
+     }
+    }
+   }
+  }
+ ],
+ "features/3d-secure/3ds-implementations/3ds-external-mpi": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "amount": "200",
+    "currency": "USD",
+    "userTokenId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000027891380961",
+      "cardHolderName": "CL-BRW1",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217",
+      "threeD": {
+       "externalMpi": {
+        "eci": "2",
+        "cavv": "ejJRWG9SWWRpU2I1M21DelozSXU=",
+        "dsTransID": "9e6c6e9b-b390-4b11-ada9-0a8f595e8600"
+       }
+      }
+     }
+    },
+    "billingAddress": {
+     "country": "US",
+     "email": "jane@example.com"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    }
+   }
+  }
+ ],
+ "digital-wallets/paze": [
+  {
+   "call": "paze.get_client_info",
+   "request": {
+    "sessionToken": "session-token"
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "amount": "10",
+    "currency": "USD",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "5111426646345761",
+      "cardHolderName": "FL-BRW1",
+      "expirationMonth": "02",
+      "expirationYear": "2032",
+      "brand": "Mastercard",
+      "last4Digits": "5208",
+      "externalToken": {
+       "externalTokenProvider": "Paze",
+       "eciProvider": "7",
+       "cryptogram": "AwAAAAAAUjULbRAAAAAAgQIAAAA="
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "amount": "10",
+    "currency": "USD",
+    "paymentOption": {
+     "card": {
+      "externalToken": {
+       "externalTokenProvider": "Paze",
+       "mobileToken": "wallet-token"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "features/network-tokenization": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "amount": "200",
+    "currency": "USD",
+    "paymentOption": {
+     "card": {
+      "expirationMonth": "12",
+      "expirationYear": "2025",
+      "externalToken": {
+       "networkTokenNumber": "4008370896662369",
+       "networkTokenCryptogram": "ejJRWG9SWWRpU7I1M28DelozSXU=",
+       "tokenAssuranceLevel": "3",
+       "tokenRequestorId": "2"
+      }
+     }
+    },
+    "billingAddress": {
+     "email": "jane@example.com",
+     "country": "US"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    }
+   }
+  },
+  {
+   "call": "payments.init_payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "currency": "USD",
+    "amount": "200",
+    "paymentOption": {
+     "card": {
+      "expirationMonth": "12",
+      "expirationYear": "25",
+      "externalToken": {
+       "networkTokenNumber": "4008370896662369",
+       "networkTokenCryptogram": "ejJRWG9SWWRpU7I1M28DelozSXU=",
+       "tokenAssuranceLevel": "3",
+       "tokenRequestorId": "2"
+      },
+      "threeD": {
+       "methodNotificationUrl": "https://example.com/dmn",
+       "platformType": "01"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "currency": "USD",
+    "amount": "200",
+    "relatedTransactionId": "1110000000000000001",
+    "paymentOption": {
+     "card": {
+      "expirationMonth": "12",
+      "expirationYear": "25",
+      "externalToken": {
+       "networkTokenNumber": "4008370896662369",
+       "networkTokenCryptogram": "ejJRWG9SWWRpU7I1M28DelozSXU=",
+       "tokenAssuranceLevel": "3",
+       "tokenRequestorId": "2"
+      },
+      "threeD": {
+       "methodCompletionInd": "U",
+       "version": "reference-1",
+       "notificationURL": "https://example.com/dmn",
+       "merchantURL": "https://example.com/dmn",
+       "platformType": "02",
+       "v2AdditionalParams": {
+        "challengePreference": "01",
+        "deliveryEmail": "reference-1",
+        "deliveryTimeFrame": "03",
+        "giftCardAmount": "1",
+        "giftCardCount": "41",
+        "giftCardCurrency": "USD",
+        "preOrderDate": "20220511",
+        "preOrderPurchaseInd": "02",
+        "reorderItemsInd": "01",
+        "shipIndicator": "06",
+        "rebillExpiry": "20200101",
+        "rebillFrequency": "13",
+        "challengeWindowSize": "05"
+       },
+       "browserDetails": {
+        "acceptHeader": "text/html,application/xhtml+xml",
+        "ip": "192.168.1.11",
+        "javaEnabled": "TRUE",
+        "javaScriptEnabled": "TRUE",
+        "language": "EN",
+        "colorDepth": "48",
+        "screenHeight": "400",
+        "screenWidth": "600",
+        "timeZone": "0",
+        "userAgent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64; rv:47"
+       },
+       "account": {
+        "age": "05",
+        "lastChangeDate": "20190220",
+        "lastChangeInd": "04",
+        "registrationDate": "20190221",
+        "passwordChangeDate": "20190222",
+        "resetInd": "01",
+        "purchasesCount6M": "6",
+        "addCardAttempts24H": "24",
+        "transactionsCount24H": "23",
+        "transactionsCount1Y": "998",
+        "cardSavedDate": "20190223",
+        "cardSavedInd": "02",
+        "addressFirstUseDate": "20190224",
+        "addressFirstUseInd": "03",
+        "nameInd": "02",
+        "suspiciousActivityInd": "01"
+       }
+      }
+     }
+    },
+    "billingAddress": {
+     "firstName": "John",
+     "lastName": "Smith",
+     "address": "221B Baker Street",
+     "city": "London",
+     "country": "GB",
+     "email": "jane@example.com"
+    },
+    "shippingAddress": {
+     "firstName": "John",
+     "lastName": "Smith",
+     "address": "221B Baker Street",
+     "city": "London",
+     "country": "GB",
+     "email": "jane@example.com"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    }
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "relatedTransactionId": "1110000000000000001",
+    "currency": "USD",
+    "amount": "200",
+    "transactionType": "Auth",
+    "paymentOption": {
+     "card": {
+      "expirationMonth": "12",
+      "expirationYear": "25",
+      "externalToken": {
+       "networkTokenNumber": "4008370896662369",
+       "networkTokenCryptogram": "ejJRWG9SWWRpU7I1M28DelozSXU=",
+       "tokenAssuranceLevel": "3",
+       "tokenRequestorId": "2"
+      },
+      "billingAddress": {
+       "firstName": "John",
+       "lastName": "Smith",
+       "address": "22 Main Street",
+       "city": "London",
+       "country": "GB",
+       "email": "jane@example.com"
+      },
+      "deviceDetails": {
+       "ipAddress": "192.0.2.1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "amount": "200",
+    "currency": "USD",
+    "clientUniqueId": "reference-1",
+    "paymentOption": {
+     "card": {
+      "expirationMonth": "12",
+      "expirationYear": "25",
+      "externalToken": {
+       "networkTokenNumber": "4008370896662369",
+       "networkTokenCryptogram": "ejJRWG9SWWRpU7I1M28DelozSXU=",
+       "tokenAssuranceLevel": "3",
+       "tokenRequestorId": "2"
+      },
+      "threeD": {
+       "externalMpi": {
+        "eci": "2",
+        "cavv": "ejJRWG9SWWRpU2I1M21DelozSXU=",
+        "dsTransID": "9e6c6e9b-b390-4b11-ada9-0a8f595e8600"
+       }
+      }
+     }
+    },
+    "billingAddress": {
+     "email": "jane@example.com",
+     "country": "US"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1",
+     "deviceManufacturerIdentifier": "iPhoneX"
+    },
+    "userDetails": {
+     "country": "US"
+    }
+   }
+  },
+  {
+   "call": "financial.payout",
+   "request": {
+    "clientRequestId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "userTokenId": "reference-1",
+    "cardData": {
+     "expirationMonth": "12",
+     "expirationYear": "25"
+    },
+    "externalToken": {
+     "networkTokenNumber": "4000020951595032",
+     "tokenAssuranceLevel": "3",
+     "tokenRequestorId": "2"
+    },
+    "currency": "USD",
+    "amount": "200",
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "customData": ""
+   }
+  }
+ ],
+ "features/card-operations/card-on-file": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "amount": "200",
+    "currency": "USD",
+    "userTokenId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000027891380961",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217",
+      "storedCredentials": {
+       "storedCredentialsMode": "1"
+      }
+     }
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "billingAddress": {
+     "email": "jane@example.com",
+     "country": "US"
+    }
+   }
+  }
+ ],
+ "features/card-operations/merchant-initiated-transactions": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "userTokenId": "reference-1",
+    "clientRequestId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "currency": "USD",
+    "amount": "200",
+    "isRebilling": "0",
+    "relatedTransactionId": "1110000000000000001",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000020951595032",
+      "cardHolderName": "john smith",
+      "expirationMonth": "12",
+      "expirationYear": "25",
+      "CVV": "217",
+      "threeD": {
+       "methodCompletionInd": "Y",
+       "version": "2.2.0",
+       "notificationURL": "https://example.com/dmn",
+       "merchantURL": "https://example.com/dmn",
+       "platformType": "02",
+       "v2AdditionalParams": {
+        "rebillExpiry": "20200101",
+        "rebillFrequency": "30",
+        "challengeWindowSize": "05"
+       }
+      }
+     }
+    },
+    "billingAddress": {
+     "country": "GB",
+     "email": "jane@example.com"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    }
+   }
+  },
+  {
+   "call": "orders.open_order",
+   "request": {
+    "clientUniqueId": "reference-1",
+    "clientRequestId": "reference-1",
+    "userTokenId": "reference-1",
+    "currency": "USD",
+    "amount": "200",
+    "isRebilling": "0",
+    "paymentOption": {
+     "card": {
+      "threeD": {
+       "v2AdditionalParams": {
+        "rebillExpiry": "reference-1",
+        "rebillFrequency": "reference-1"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "userTokenId": "reference-1",
+    "clientRequestId": "reference-1",
+    "currency": "USD",
+    "amount": "200",
+    "transactionType": "Sale",
+    "isRebilling": "1",
+    "rebillingType": "MIT",
+    "relatedTransactionId": "1110000000000000001",
+    "paymentOption": {
+     "userPaymentOptionId": "reference-1"
+    },
+    "billingAddress": {
+     "country": "US",
+     "email": "jane@example.com"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    }
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "userTokenId": "reference-1",
+    "clientRequestId": "reference-1",
+    "currency": "USD",
+    "amount": "200",
+    "transactionType": "Sale",
+    "isRebilling": "1",
+    "rebillingType": "MIT",
+    "externalSchemeDetails": {
+     "transactionId": "1110000000000000001",
+     "brand": "VISA"
+    },
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000020951595032",
+      "cardHolderName": "john smith",
+      "expirationMonth": "12",
+      "expirationYear": "25"
+     }
+    },
+    "billingAddress": {
+     "country": "US",
+     "email": "jane@example.com"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    }
+   }
+  }
+ ],
+ "features/card-operations/zero-authorization": [
+  {
+   "call": "orders.open_order",
+   "request": {
+    "clientUniqueId": "reference-1",
+    "clientRequestId": "reference-1",
+    "currency": "USD",
+    "amount": "0",
+    "userTokenId": "reference-1",
+    "transactionType": "Auth"
+   }
+  },
+  {
+   "call": "authentication.get_session_token",
+   "request": {
+    "clientRequestId": "reference-1"
+   }
+  },
+  {
+   "call": "payments.init_payment",
+   "request": {
+    "sessionToken": "session-token",
+    "userTokenId": "reference-1",
+    "clientRequestId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "currency": "USD",
+    "amount": "0",
+    "transactionType": "Auth",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000027891380961",
+      "cardHolderName": "CL-BRW1",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217",
+      "threeD": {
+       "methodNotificationUrl": "https://example.com/dmn"
+      }
+     }
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    }
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "amount": "0",
+    "currency": "USD",
+    "transactionType": "Auth",
+    "authenticationOnlyType": "ADDCARD",
+    "userTokenId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000027891380961",
+      "cardHolderName": "CL-BRW1",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217",
+      "threeD": {
+       "methodCompletionInd": "Y",
+       "version": "2.2.0",
+       "notificationURL": "https://example.com/dmn",
+       "merchantURL": "https://example.com/dmn",
+       "platformType": "02",
+       "v2AdditionalParams": {
+        "challengeWindowSize": "05"
+       },
+       "browserDetails": {
+        "acceptHeader": "text/html,application/xhtml+xml",
+        "ip": "192.168.1.11",
+        "javaEnabled": "TRUE",
+        "javaScriptEnabled": "TRUE",
+        "language": "EN",
+        "colorDepth": "48",
+        "screenHeight": "400",
+        "screenWidth": "600",
+        "timeZone": "0",
+        "userAgent": "Mozilla"
+       }
+      }
+     }
+    },
+    "relatedTransactionId": "1110000000000000001",
+    "billingAddress": {
+     "country": "US",
+     "email": "jane@example.com"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    }
+   }
+  },
+  {
+   "call": "payments.init_payment",
+   "request": {
+    "sessionToken": "session-token",
+    "userTokenId": "reference-1",
+    "clientRequestId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "currency": "USD",
+    "amount": "0",
+    "transactionType": "Auth",
+    "paymentOption": {
+     "card": {
+      "ccTempToken": "reference-1",
+      "cardHolderName": "CL-BRW1",
+      "threeD": {
+       "methodNotificationUrl": "https://example.com/dmn"
+      }
+     }
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    }
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "amount": "0",
+    "currency": "USD",
+    "transactionType": "Auth",
+    "authenticationOnlyType": "ADDCARD",
+    "userTokenId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "paymentOption": {
+     "card": {
+      "ccTempToken": "reference-1",
+      "cardHolderName": "CL-BRW1",
+      "threeD": {
+       "methodCompletionInd": "Y",
+       "version": "2.2.0",
+       "notificationURL": "https://example.com/dmn",
+       "merchantURL": "https://example.com/dmn",
+       "platformType": "02",
+       "v2AdditionalParams": {
+        "challengeWindowSize": "05"
+       },
+       "browserDetails": {
+        "acceptHeader": "text/html,application/xhtml+xml",
+        "ip": "192.168.1.11",
+        "javaEnabled": "TRUE",
+        "javaScriptEnabled": "TRUE",
+        "language": "EN",
+        "colorDepth": "48",
+        "screenHeight": "400",
+        "screenWidth": "600",
+        "timeZone": "0",
+        "userAgent": "Mozilla"
+       }
+      }
+     }
+    },
+    "relatedTransactionId": "1110000000000000001",
+    "billingAddress": {
+     "country": "US",
+     "email": "jane@example.com"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    }
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "amount": "0",
+    "currency": "USD",
+    "transactionType": "Auth",
+    "authenticationOnlyType": "ADDCARD",
+    "userTokenId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000027891380961",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217"
+     }
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "billingAddress": {
+     "email": "jane@example.com",
+     "country": "US"
+    }
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "amount": "0",
+    "currency": "USD",
+    "transactionType": "Auth",
+    "authenticationOnlyType": "ADDCARD",
+    "userTokenId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "paymentOption": {
+     "card": {
+      "ccTempToken": "reference-1",
+      "cardHolderName": "CL-BRW1"
+     }
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "billingAddress": {
+     "email": "jane@example.com",
+     "country": "US"
+    }
+   }
+  }
+ ],
+ "features/card-operations/cardholder-name-verification": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "amount": "0",
+    "currency": "USD",
+    "transactionType": "Auth",
+    "authenticationOnlyType": "ADDCARD",
+    "userTokenId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000027891380961",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217"
+     }
+    },
+    "cardHolderNameVerification": {
+     "performNameVerification": "true"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "billingAddress": {
+     "firstName": "John",
+     "middleName": "Stephen",
+     "lastName": "Smith",
+     "email": "jane@example.com",
+     "country": "US"
+    }
+   }
+  },
+  {
+   "call": "orders.open_order",
+   "request": {
+    "amount": "0",
+    "currency": "USD",
+    "cardHolderNameVerification": {
+     "performNameVerification": "true"
+    }
+   }
+  }
+ ],
+ "features/card-operations/bancontact/bancontact-manual": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "amount": "100",
+    "currency": "EUR",
+    "userTokenId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "reference-1",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "06",
+      "expirationYear": "2027"
+     }
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "billingAddress": {
+     "firstName": "John",
+     "lastName": "Smith",
+     "address": "22 Main Street",
+     "city": "Brussels",
+     "country": "BE",
+     "email": "jane@example.com",
+     "phone": "323094526617",
+     "zip": "1000"
+    },
+    "userDetails": {
+     "firstName": "John",
+     "lastName": "Smith",
+     "address": "22 Main Street",
+     "city": "Brussels",
+     "country": "BE",
+     "email": "jane@example.com",
+     "phone": "323094526617",
+     "zip": "1000",
+     "dateOfBirth": "2000-06-30",
+     "gender": "Male"
+    }
+   }
+  }
+ ],
+ "features/co-badged-cards": [
+  {
+   "call": "payments.init_payment",
+   "request": {
+    "sessionToken": "session-token",
+    "userTokenId": "reference-1",
+    "clientRequestId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "currency": "EUR",
+    "amount": "200",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "reference-1",
+      "cardHolderName": "CL-BRW1",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217",
+      "selectedBrand": "Bancontact",
+      "threeD": {
+       "methodNotificationUrl": "https://example.com/dmn"
+      }
+     }
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    }
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "amount": "200",
+    "currency": "EUR",
+    "userTokenId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "reference-1",
+      "cardHolderName": "CL-BRW1",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "selectedBrand": "Bancontact",
+      "threeD": {
+       "methodCompletionInd": "Y",
+       "version": "2.2.0",
+       "notificationURL": "https://example.com/dmn",
+       "merchantURL": "https://example.com/dmn",
+       "platformType": "02",
+       "v2AdditionalParams": {
+        "challengeWindowSize": "05"
+       },
+       "browserDetails": {
+        "acceptHeader": "text/html,application/xhtml+xml",
+        "ip": "192.168.1.11",
+        "javaEnabled": "TRUE",
+        "javaScriptEnabled": "TRUE",
+        "language": "EN",
+        "colorDepth": "48",
+        "screenHeight": "400",
+        "screenWidth": "600",
+        "timeZone": "0",
+        "userAgent": "Mozilla"
+       }
+      }
+     }
+    },
+    "relatedTransactionId": "1110000000000000001",
+    "billingAddress": {
+     "firstName": "John",
+     "lastName": "Smith",
+     "country": "BE",
+     "email": "jane@example.com"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "userDetails": {
+     "firstName": "John",
+     "lastName": "Smith",
+     "address": "22 Main Street",
+     "city": "Brussels",
+     "country": "BE",
+     "email": "jane@example.com",
+     "phone": "323094526617",
+     "zip": "1000",
+     "dateOfBirth": "2000-06-30",
+     "gender": "Male"
+    }
+   }
+  },
+  {
+   "call": "financial.payout",
+   "request": {
+    "userTokenId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "clientRequestId": "reference-1",
+    "amount": "200",
+    "currency": "EUR",
+    "cardData": {
+     "cardNumber": "reference-1",
+     "cardHolderName": "CL-BRW1",
+     "expirationMonth": "12",
+     "expirationYear": "2030",
+     "selectedBrand": "Bancontact"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    }
+   }
+  }
+ ],
+ "features/addendums/airline/external-authorization": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "clientRequestId": "56402ab8-9795-41b3-b18d-1042178e1fab",
+    "clientUniqueId": "8389548603089",
+    "amount": "200",
+    "currency": "CAD",
+    "sessionToken": "4c9d422e-df34-4db6-a45d-5a06d920da46",
+    "transactionType": "Auth",
+    "billingAddress": {
+     "country": "CA"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "paymentOption": {
+     "card": {
+      "cardNumber": "400002XXXXXX5864",
+      "expirationMonth": "09",
+      "expirationYear": "25"
+     }
+    },
+    "addendums": {
+     "externalAuthorizationData": {
+      "ApprovalCode": "067881",
+      "FormOfPaymentTransactionIdentifier": "5812540765327192NZPS",
+      "CardVerificationValueResult": "N",
+      "SourceOfApprovalCode": null,
+      "TimeOfIssue": "0000",
+      "DateOfIssue": "210910",
+      "BSPCountryCode": "CA",
+      "RetrievalReferenceNumber": "211012091404",
+      "SystemTraceAuditNumber": "339056",
+      "AdditionalCardPaymentDataVisa": {
+       "PointOfServiceEntryModeCode": "01",
+       "PointOfServiceEntryConditionCode": "08",
+       "ResponseCode": "00",
+       "AdditionalPOSInformation": {
+        "TerminalType": "0",
+        "TerminalEntryCapability": "9",
+        "CardholderIDMethodIndicator": "0",
+        "ChipConditionCode": "0",
+        "SpecialConditionIndicator": "0",
+        "ChipTransactionIndicator": "0",
+        "ChipCardAuthenticationReliabilityIndicator": "0"
+       },
+       "AuthorisationCharacteristicsIndicator": "N"
+      }
+     },
+     "airlines": {
+      "reservationDetails": {
+       "passengerCount": 1,
+       "ticketNumber": "8389548603089",
+       "travelAgencyCode": "66500280",
+       "flightDateUTC": "2022-01-03 11:10:00",
+       "issueDate": "2021-09-10 00:00:00"
+      },
+      "passengerDetails": [
+       {
+        "passengerName": "POBJOY/ELLIOT MR"
+       }
+      ],
+      "flightLegDetails": [
+       {
+        "legAirlineCode": "WS",
+        "departureDate": "03JAN1110A",
+        "arrivalDate": null,
+        "departureAirport": "LGW",
+        "destinationAirport": "YYZ",
+        "type": null,
+        "fareBasisCode": "SP0J3AES",
+        "seatClass": "S",
+        "serviceClass": "S",
+        "stopOverCode": null
+       }
+      ]
+     }
+    },
+    "customData": "06788120211012"
+   }
+  }
+ ],
+ "features/addendums/level-2-3": [
+  {
+   "call": "financial.settle_transaction",
+   "request": {
+    "clientRequestId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "amount": "200",
+    "currency": "USD",
+    "relatedTransactionId": "1110000000000000001",
+    "authCode": "reference-1",
+    "addendums": {
+     "l23processingData": {
+      "taxIndicator": "1",
+      "customerCode": "5807704",
+      "merchantVATRegNum": "78875627",
+      "customerVATRegNum": "291826",
+      "summaryCommodityCode": "7907",
+      "destinationZip": "31820",
+      "shipFromZip": "36877",
+      "destinationCountryCode": "US",
+      "uniqueVATReference": "661487902584ALM",
+      "orderDate": "230622",
+      "vatOrTaxRate": "0.05",
+      "lineItemCount": "1",
+      "lineItemCountTax": "1",
+      "taxItems": [
+       {
+        "taxAmountIndicator": "Y",
+        "taxAmount": "0.024",
+        "taxRate": "0.0012",
+        "taxRateExponent": "2",
+        "taxTypeApplied": "72TR",
+        "taxTypeIdentifier": "00"
+       }
+      ],
+      "items": [
+       {
+        "commodityCode": "7907",
+        "description": "Garden Supplies",
+        "productCode": "ZC Gen Merch",
+        "quantity": "5",
+        "unitMeasure": "Each",
+        "price": "4.00",
+        "vatOrTaxAmount": "0.05",
+        "vatOrTaxRate": "0.025",
+        "totalAmount": "20.00",
+        "discountRate": "0.015",
+        "discount": "0.30",
+        "taxType": "1111",
+        "quantityExponentIndicator": "2",
+        "discountRateExponent": "2",
+        "discountTreatmentCode": "2",
+        "creditIndicator": "D",
+        "extendedAmount": "1.00"
+       }
+      ],
+      "amountDetails": {
+       "nationalTaxAmount": "0.12",
+       "totalDiscount": "0.30",
+       "totalShipping": "5.55",
+       "dutyAmount": "0.16",
+       "vatOrTaxAmount": "0.88",
+       "taxAmount": "0.22"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "features/addendums/local-payment-installments": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "userTokenId": "reference-1",
+    "currency": "USD",
+    "amount": "10.37",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4444493318246892",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "12",
+      "expirationYear": "25",
+      "CVV": "670"
+     }
+    },
+    "billingAddress": {
+     "firstName": "John",
+     "lastName": "Smith",
+     "email": "jane@example.com",
+     "country": "CL"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "addendums": {
+     "localPayment": {
+      "numberOfInstallments": "121",
+      "nationalId": "123456789",
+      "installmentType": "3",
+      "debitType": "2"
+     }
+    },
+    "urlDetails": {
+     "notificationUrl": "https://example.com/dmn"
+    }
+   }
+  },
+  {
+   "call": "orders.open_order",
+   "request": {
+    "clientUniqueId": "reference-1",
+    "clientRequestId": "reference-1",
+    "currency": "MXN",
+    "amount": "200",
+    "addendums": {
+     "localPayment": {
+      "numberOfInstallments": "121",
+      "nationalId": "123456789",
+      "installmentType": "3",
+      "debitType": "2",
+      "minNumberofInstallments": "1",
+      "maxNumberofInstallments": "10"
+     }
+    }
+   }
+  },
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "clientRequestId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "userTokenId": "reference-1",
+    "currency": "USD",
+    "amount": "10.37",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4444493318246892",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "12",
+      "expirationYear": "25",
+      "CVV": "670"
+     }
+    },
+    "billingAddress": {
+     "firstName": "John",
+     "lastName": "Smith",
+     "email": "jane@example.com",
+     "country": "CO"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1"
+    },
+    "addendums": {
+     "localPayment": {
+      "nationalId": "123456789",
+      "vatAmount": "20",
+      "nationalConsumptionTaxAmount": "19",
+      "taxAmountBase": "18",
+      "tipAmount": "17",
+      "taxCurrencyCodeBase": "USD",
+      "airportChargeAmount": "15"
+     }
+    },
+    "urlDetails": {
+     "notificationUrl": "https://example.com/dmn"
+    }
+   }
+  }
+ ],
+ "features/addendums/lodging": [
+  {
+   "call": "financial.settle_transaction",
+   "request": {
+    "currency": "USD",
+    "amount": "10",
+    "clientUniqueId": "reference-1",
+    "addendums": {
+     "lodging": {
+      "reservationDetails": {
+       "purchaseId": "HR56K930911",
+       "customerServicePhone": "800-654-8701",
+       "noShowIndicator": "0",
+       "extraCharges": "1",
+       "checkInDate": "231101",
+       "checkOutDate": "231103",
+       "propertyPhone": "762-756-9789",
+       "lodgingName": "Virgin",
+       "lodgingType": "1",
+       "totalAuthAmount": "1000",
+       "rooms": {
+        "rate": "104.21",
+        "nights": "3"
+       },
+       "passengerDetails": [
+        {
+         "fullName": "John Smith"
+        }
+       ],
+       "segments": [
+        {
+         "departureDate": "20231201"
+        },
+        {
+         "departureDate": "20231203"
+        },
+        {
+         "departureDate": "20231206"
+        },
+        {
+         "departureDate": "20231209"
+        }
+       ]
+      }
+     }
+    },
+    "relatedTransactionId": "1110000000000000001",
+    "authCode": "reference-1"
+   }
+  }
+ ],
+ "integration/payment-facilitators": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "userTokenId": "reference-1",
+    "clientUniqueId": "reference-1",
+    "currency": "GBP",
+    "amount": "10",
+    "subMerchant": {
+     "countryCode": "GB",
+     "city": "London",
+     "id": "12323"
+    },
+    "dynamicDescriptor": {
+     "merchantName": "reference-1",
+     "merchantPhone": "reference-1"
+    },
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4017356934955740",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217"
+     }
+    },
+    "deviceDetails": {
+     "ipAddress": "192.168.2.38"
+    },
+    "billingAddress": {
+     "country": "GB",
+     "email": "jane@example.com"
+    }
+   }
+  }
+ ],
+ "marketplaces-stub/integration-of-visa-reporting-for-marketplaces": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "8e7a8b8e-4f4e-4c1c-9a9d-1f1f1f1f1f1f",
+    "clientRequestId": "REQ-20260701-0001",
+    "clientUniqueId": "ORDER-20260701-0001",
+    "currency": "USD",
+    "amount": "250.00",
+    "userTokenId": "buyer_5567",
+    "billingAddress": {
+     "firstName": "John",
+     "lastName": "Doe",
+     "address": "221B Baker Street",
+     "city": "London",
+     "country": "GB",
+     "zip": "NW1 6XE",
+     "email": "jane@example.com"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.168.1.10"
+    },
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000023104662535",
+      "cardHolderName": "John Doe",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217"
+     }
+    },
+    "items": [
+     {
+      "name": "Wireless Headphones",
+      "price": "85.00",
+      "quantity": "1",
+      "MPSellerId": "SELLER_10001",
+      "MPSellerCountry": "GB"
+     },
+     {
+      "name": "USB-C Charging Cable",
+      "price": "15.00",
+      "quantity": "2",
+      "MPSellerId": "SELLER_10001",
+      "MPSellerCountry": "GB"
+     },
+     {
+      "name": "Smartphone Case",
+      "price": "25.00",
+      "quantity": "1",
+      "MPSellerId": "SELLER_20015",
+      "MPSellerCountry": "DE"
+     },
+     {
+      "name": "Portable Power Bank",
+      "price": "40.00",
+      "quantity": "1",
+      "MPSellerId": "SELLER_30024",
+      "MPSellerCountry": "ES"
+     },
+     {
+      "name": "Laptop Stand",
+      "price": "35.00",
+      "quantity": "2",
+      "MPSellerId": "SELLER_40032",
+      "MPSellerCountry": "FR"
+     }
+    ]
+   }
+  },
+  {
+   "call": "orders.open_order",
+   "request": {
+    "clientRequestId": "REQ-20260701-0001",
+    "clientUniqueId": "ORDER-20260701-0001",
+    "currency": "USD",
+    "amount": "250.00",
+    "userTokenId": "buyer_5567",
+    "items": [
+     {
+      "name": "Wireless Headphones",
+      "price": "85.00",
+      "quantity": "1",
+      "MPSellerId": "SELLER_10001",
+      "MPSellerCountry": "GB"
+     },
+     {
+      "name": "USB-C Charging Cable",
+      "price": "15.00",
+      "quantity": "2",
+      "MPSellerId": "SELLER_10001",
+      "MPSellerCountry": "GB"
+     },
+     {
+      "name": "Smartphone Case",
+      "price": "25.00",
+      "quantity": "1",
+      "MPSellerId": "SELLER_20015",
+      "MPSellerCountry": "DE"
+     },
+     {
+      "name": "Portable Power Bank",
+      "price": "40.00",
+      "quantity": "1",
+      "MPSellerId": "SELLER_30024",
+      "MPSellerCountry": "ES"
+     },
+     {
+      "name": "Laptop Stand",
+      "price": "35.00",
+      "quantity": "2",
+      "MPSellerId": "SELLER_40032",
+      "MPSellerCountry": "FR"
+     }
+    ]
+   }
+  }
+ ],
+ "partner-tools-docs/partner-features/dynamic-merchant-category-code": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "{{sessionToken}}",
+    "clientRequestId": "{{clientRequestId}}",
+    "currency": "{{currency}}",
+    "amount": "{{amount}}",
+    "mcc": "1234",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000020951595032",
+      "cardHolderName": "john smith",
+      "expirationMonth": "12",
+      "expirationYear": "25",
+      "CVV": "217"
+     }
+    },
+    "billingAddress": {
+     "address": "340689 main St.",
+     "city": "London",
+     "country": "GB",
+     "email": "jane@example.com"
+    },
+    "deviceDetails": {
+     "ipAddress": "1.1.1.1"
+    },
+    "urlDetails": {
+     "notificationUrl": "https://webhook.site/9e40802f-7001-41da-b76f-531fd928eac1"
+    }
+   }
+  },
+  {
+   "call": "orders.open_order",
+   "request": {
+    "userTokenId": "user_842791",
+    "clientUniqueId": "ORDER-2026-00045",
+    "clientRequestId": "REQ-9F3A21C6",
+    "currency": "USD",
+    "amount": "200.00",
+    "amountDetails": {
+     "totalHandling": "5.00",
+     "totalShipping": "10.00",
+     "totalDiscount": "15.00",
+     "totalTax": "0.00"
+    },
+    "items": [
+     {
+      "name": "Organic Protein Powder",
+      "price": "120.00",
+      "quantity": "1"
+     },
+     {
+      "name": "Shaker Bottle",
+      "price": "80.00",
+      "quantity": "1"
+     }
+    ],
+    "transactionType": "Sale",
+    "mcc": "5462",
+    "billingAddress": {
+     "firstName": "John",
+     "lastName": "Doe",
+     "email": "jane@example.com",
+     "phone": "+1-212-555-0147",
+     "address": "120 Broadway",
+     "city": "New York",
+     "country": "US",
+     "state": "NY",
+     "zip": "10271",
+     "cell": "+1-212-555-0198",
+     "county": "New York",
+     "addressMatch": "Exact",
+     "addressLine2": "Floor 5",
+     "homePhone": "+1-212-555-0101",
+     "workPhone": "+1-212-555-0102"
+    },
+    "userDetails": {
+     "firstName": "John",
+     "lastName": "Doe",
+     "email": "jane@example.com",
+     "phone": "+1-212-555-0147",
+     "address": "120 Broadway",
+     "city": "New York",
+     "country": "US",
+     "state": "NY",
+     "zip": "10271",
+     "dateOfBirth": "1985-06-18",
+     "county": "New York",
+     "locale": "en-US",
+     "cell": "+1-212-555-0198"
+    },
+    "shippingAddress": {
+     "firstName": "John",
+     "lastName": "Doe",
+     "email": "jane@example.com",
+     "phone": "+1-212-555-0147",
+     "address": "120 Broadway",
+     "city": "New York",
+     "country": "US",
+     "state": "NY",
+     "zip": "10271",
+     "cell": "+1-212-555-0198",
+     "county": "New York"
+    },
+    "deviceDetails": {
+     "deviceType": "Desktop",
+     "deviceName": "Windows PC",
+     "deviceOS": "Windows 11",
+     "browser": "Chrome",
+     "ipAddress": "203.0.113.45"
+    },
+    "dynamicDescriptor": {
+     "merchantName": "Wellness Store",
+     "merchantPhone": "+1-800-555-6677"
+    },
+    "merchantDetails": {
+     "customField1": "Membership-Sale",
+     "customField2": "SpringCampaign"
+    },
+    "customSiteName": "Wellness Online Shop",
+    "productId": "WS-PLATINUM-01",
+    "customData": "campaign=SPRING_2026",
+    "webMasterId": "WM-102938"
+   }
+  }
+ ],
+ "features/addendums/airline": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "amount": "10",
+    "currency": "USD",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000027891380961",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217"
+     }
+    },
+    "addendums": {
+     "airlines": {
+      "reservationDetails": {
+       "pnrCode": "MF8919WL3Q",
+       "bookingSystemUniqueId": "YCWOP57IZK",
+       "computerizedReservationSystem": "Galileo",
+       "ticketNumber": "0299593814",
+       "documentType": "BoardingPass",
+       "flightDateUTC": "2019-06-17T07:47:09.6521079Z",
+       "issueDate": "2019-06-11T17:47:09.000000Z",
+       "travelAgencyCode": "8513707175",
+       "travelAgencyName": "NuveiSunnyTravel",
+       "travelAgencyInvoiceNumber": "9652863700",
+       "travelAgencyPlanName": "NuveiPlanName",
+       "restrictedTicketIndicator": "1",
+       "issuingCarrierCode": "DIA",
+       "isCardholderTraveling": "True",
+       "passengersCount": "50",
+       "infantsCount": "12",
+       "payerPassportId": "C9GKGXCN5D",
+       "totalFare": "56",
+       "totalTaxes": "14",
+       "totalFee": "16",
+       "boardingFee": "18",
+       "ticketIssueAddress": "Address1",
+       "passengerDetails": [
+        {
+         "passportNumber": "G7MMOGWFWF",
+         "customerCode": "XJ2GWLN9T5",
+         "frequentFlyerCode": "J2YH9TPVUZ",
+         "title": "Mr",
+         "firstName": "Tal",
+         "lastName": "Nuvei",
+         "middleName": "G",
+         "dateOfBirth": "2000-06-30",
+         "passengerName": "PassengerNNameN",
+         "phoneNumber": "+359234"
+        }
+       ],
+       "flightLegDetails": [
+        {
+         "airlineCode": "LZ",
+         "flightNumber": "2408903489",
+         "departureDate": "2020-06-17T07:47:09.6521079Z",
+         "arrivalDate": "2021-06-17T07:47:09.6521079Z",
+         "departureCountry": "BG",
+         "departureCity": "SOF",
+         "departureAirport": "SIA",
+         "destinationCountry": "TV",
+         "destinationCity": "TVC",
+         "destinationAirport": "TIA",
+         "type": "Domestic",
+         "flightType": "RoundTrip",
+         "ticketDeliveryMethod": "email",
+         "ticketDeliveryRecipient": "DGH",
+         "fareBasisCode": "Discounted",
+         "serviceClass": "A",
+         "seatClass": "F",
+         "stopOverCode": "X",
+         "departureTaxAmount": "34",
+         "departureTaxCurrency": "EUR",
+         "fareAmount": "33",
+         "feeAmount": "10",
+         "taxAmount": "11",
+         "layoutIntegererval": "60"
+        },
+        {
+         "airlineCode": "BN",
+         "flightNumber": "2222220101586",
+         "departureDate": "2033-06-17T07:47:09.6521079Z",
+         "arrivalDate": "2033-06-17T07:47:09.6521079Z",
+         "departureCountry": "BR",
+         "departureCity": "RDJ",
+         "departureAirport": "RIA",
+         "destinationCountry": "RM",
+         "destinationCity": "BUC",
+         "destinationAirport": "BIA",
+         "type": "Foreign",
+         "flightType": "OneWay",
+         "ticketDeliveryMethod": "speedmail",
+         "ticketDeliveryRecipient": "Tatot",
+         "fareBasisCode": "Regular",
+         "serviceClass": "B",
+         "seatClass": "B",
+         "stopOverCode": "X",
+         "departureTaxAmount": "22",
+         "departureTaxCurrency": "USD",
+         "fareAmount": "23",
+         "feeAmount": "12",
+         "taxAmount": "21",
+         "layoutIntegererval": "27"
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ],
+ "features/addendums/marketplace": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "amount": "10",
+    "currency": "USD",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000027891380961",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217"
+     }
+    },
+    "addendums": {
+     "marketplace": {
+      "description": "new market place",
+      "sellerInfo": [
+       {
+        "uniqueAccountIdentifierSeller": {
+         "phone": "12121231242",
+         "email": "jane@example.com",
+         "other": "passthrough data"
+        },
+        "subMerchantId": "1234567890qwertyuiopasdfg",
+        "subMerchantName": "Marketbrick Ltd.",
+        "subMerchantPostalCode": "11010",
+        "productCategory": "Computers",
+        "productName": "Acer 5400",
+        "accountRegistration_date": "2020-06-10T12:02:21Z",
+        "accountLastModified": {
+         "password": "2020-06-10T12:02:21Z",
+         "email": "2020-06-10T12:02:21Z",
+         "listing": "2020-06-10T12:02:21Z",
+         "login": "2020-06-10T12:02:21Z",
+         "address": "2020-06-10T12:02:21Z"
+        },
+        "sellerRating": "4.5",
+        "numberOfTrades": "34",
+        "volumeOfTrades": "4500"
+       }
+      ],
+      "clientInfo": [
+       {
+        "uniqueAccountIdentifierClient": {
+         "phone": "+33623232323",
+         "email": "jane@example.com",
+         "other": "passthrough data"
+        },
+        "accountRegistrationDate": "2020-06-10T12:02:21Z",
+        "accountLastModified": {
+         "password": "2020-06-10T12:02:21Z",
+         "email": "2020-06-10T12:02:21Z",
+         "listing": "2020-06-10T12:02:21Z",
+         "login": "2020-06-10T12:02:21Z",
+         "address": "2020-06-10T12:02:21Z"
+        },
+        "numberOfTrades": "34",
+        "volumeOfTrades": "4500"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "features/3d-secure/3ds-implementations/3d-secure-requestor-initiated-authentication-3ri": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "amount": "10",
+    "currency": "USD",
+    "isRebilling": "1",
+    "rebillingType": "MIT",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000027891380961",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217"
+     }
+    },
+    "externalSchemeDetails": {
+     "transactionId": "1085798118",
+     "brand": "VISA",
+     "initial3DSData": {
+      "eci": "5",
+      "dsTransId": "550e8400-e29b-41d4-a716-446655440000",
+      "acsTransId": "A000000003",
+      "rebillExpiry": "20300219",
+      "rebillFrequency": "75",
+      "threeDSReqPriorAuthTimestamp": "202606011200"
+     }
+    }
+   }
+  }
+ ],
+ "features/3d-secure/3ds-data-only-risk-data-sharing": [
+  {
+   "call": "payments.payment",
+   "request": {
+    "sessionToken": "session-token",
+    "amount": "10",
+    "currency": "USD",
+    "paymentOption": {
+     "card": {
+      "cardNumber": "4000027891380961",
+      "cardHolderName": "John Smith",
+      "expirationMonth": "12",
+      "expirationYear": "2030",
+      "CVV": "217"
+     }
+    },
+    "billingAddress": {
+     "email": "jane@example.com",
+     "phone": "12025550100",
+     "address": "Main Street",
+     "streetNumber": "1",
+     "zip": "20001",
+     "city": "Washington",
+     "state": "DC",
+     "addressLine2": "Floor 2",
+     "addressLine3": "Suite 3",
+     "country": "US"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1",
+     "deviceManufacturerIdentifier": "device-1"
+    }
+   }
+  },
+  {
+   "call": "orders.open_order",
+   "request": {
+    "amount": "10",
+    "currency": "USD",
+    "billingAddress": {
+     "email": "jane@example.com",
+     "phone": "12025550100",
+     "address": "Main Street",
+     "streetNumber": "1",
+     "zip": "20001",
+     "city": "Washington",
+     "state": "DC",
+     "addressLine2": "Floor 2",
+     "addressLine3": "Suite 3",
+     "country": "US"
+    },
+    "deviceDetails": {
+     "ipAddress": "192.0.2.1",
+     "deviceManufacturerIdentifier": "device-1"
+    }
+   }
+  }
+ ]
+}

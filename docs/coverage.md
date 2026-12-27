@@ -13,8 +13,8 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 |---|---|---|---|---|
 | REST 1.0 methods | 68 | 0 | 0 | 0 |
 | REST 2.0 operations | 49 | 0 | 0 | 0 |
-| Guides | 37 | 3 | 87 | 396 |
-| Methods in the SDK that Nuvei's reference no longer lists | 5 | 0 | 0 | 0 |
+| Guides | 65 | 4 | 35 | 419 |
+| Methods in the SDK that Nuvei's reference does not list | 6 | 0 | 0 | 0 |
 | Browser methods in the REST 1.0 reference | 0 | 0 | 0 | 52 |
 
 ## REST 1.0 methods
@@ -169,7 +169,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [accept-payment/payment-page/output-parameters](https://docs.nuvei.com/documentation/accept-payment/payment-page/output-parameters/) | done | `payment_page`; the return URL with `verify_webhook` |
 | [accept-payment/payment-page/payment-page-features](https://docs.nuvei.com/documentation/accept-payment/payment-page/payment-page-features/) | done | `payment_page`; the return URL with `verify_webhook` |
 | [accept-payment/payment-page/quick-start-for-payment-page](https://docs.nuvei.com/documentation/accept-payment/payment-page/quick-start-for-payment-page/) | done | `payment_page`; the return URL with `verify_webhook` |
-| [accept-payment/self-track](https://docs.nuvei.com/documentation/accept-payment/self-track/) | planned | Not reviewed yet |
+| [accept-payment/self-track](https://docs.nuvei.com/documentation/accept-payment/self-track/) | out of scope: manual account or device setup |  |
 | [accept-payment/server-to-server](https://docs.nuvei.com/documentation/accept-payment/server-to-server/) | out of scope: overview or reference text with nothing to implement |  |
 | [accept-payment/server-to-server/rest-1-0](https://docs.nuvei.com/documentation/accept-payment/server-to-server/rest-1-0/) | done | 3D Secure and plain payment flows. 3D Secure tested by the maintainer |
 | [accept-payment/server-to-server/server-sdks](https://docs.nuvei.com/documentation/accept-payment/server-to-server/server-sdks/) | out of scope: overview or reference text with nothing to implement |  |
@@ -399,12 +399,12 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [control-panel-docs/settings/rest-2-0-api-credentials](https://docs.nuvei.com/documentation/control-panel-docs/settings/rest-2-0-api-credentials/) | out of scope: Control Panel screen with no API |  |
 | [control-panel-docs/settings/team](https://docs.nuvei.com/documentation/control-panel-docs/settings/team/) | out of scope: Control Panel screen with no API |  |
 | [control-panel-docs/support](https://docs.nuvei.com/documentation/control-panel-docs/support/) | out of scope: Control Panel screen with no API |  |
-| [digital-wallets](https://docs.nuvei.com/documentation/digital-wallets/) | planned | Wallet payments |
-| [digital-wallets/apple-pay-guides](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/) | planned | Wallet payments |
-| [digital-wallets/apple-pay-guides/apple-pay-integrations](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/) | planned | Wallet payments |
+| [digital-wallets](https://docs.nuvei.com/documentation/digital-wallets/) | out of scope: overview or reference text with nothing to implement |  |
+| [digital-wallets/apple-pay-guides](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/) | out of scope: overview or reference text with nothing to implement |  |
+| [digital-wallets/apple-pay-guides/apple-pay-integrations](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/) | out of scope: overview or reference text with nothing to implement |  |
 | [digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-guide-checkout](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-guide-checkout/) | out of scope: browser or mobile SDK |  |
 | [digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-guide-web-sdk](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-guide-web-sdk/) | out of scope: browser or mobile SDK |  |
-| [digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-integration-testing-option](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-integration-testing-option/) | planned | Wallet payments |
+| [digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-integration-testing-option](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-integration-testing-option/) | out of scope: overview or reference text with nothing to implement |  |
 | [digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-rest-api](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-rest-api/) | done | `externalToken` in `payments.payment`. Tested by the maintainer |
 | [digital-wallets/apple-pay-guides/implementation](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/implementation/) | out of scope: browser or mobile SDK |  |
 | [digital-wallets/apple-pay-guides/implementation/dynamic-apple-pay-button](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/implementation/dynamic-apple-pay-button/) | out of scope: browser or mobile SDK |  |
@@ -423,15 +423,15 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [digital-wallets/apple-pay-guides/registering-with-apple-pay/register-in-the-apple-system/register-a-merchant-id/create-a-merchant-identity-certificate](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/registering-with-apple-pay/register-in-the-apple-system/register-a-merchant-id/create-a-merchant-identity-certificate/) | out of scope: manual account or device setup |  |
 | [digital-wallets/apple-pay-guides/registering-with-apple-pay/register-in-the-apple-system/register-a-merchant-id/create-a-payment-processing-certificate](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/registering-with-apple-pay/register-in-the-apple-system/register-a-merchant-id/create-a-payment-processing-certificate/) | out of scope: manual account or device setup |  |
 | [digital-wallets/apple-pay-guides/registering-with-apple-pay/register-in-the-apple-system/register-a-merchant-id/register-and-verify-your-domain](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/registering-with-apple-pay/register-in-the-apple-system/register-a-merchant-id/register-and-verify-your-domain/) | out of scope: manual account or device setup |  |
-| [digital-wallets/click-to-pay](https://docs.nuvei.com/documentation/digital-wallets/click-to-pay/) | planned | Wallet payments |
-| [digital-wallets/google-pay](https://docs.nuvei.com/documentation/digital-wallets/google-pay/) | planned | Wallet payments |
-| [digital-wallets/google-pay/domain-registration](https://docs.nuvei.com/documentation/digital-wallets/google-pay/domain-registration/) | planned | Wallet payments |
-| [digital-wallets/google-pay/google-pay-integration](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/) | planned | Wallet payments |
+| [digital-wallets/click-to-pay](https://docs.nuvei.com/documentation/digital-wallets/click-to-pay/) | planned | Uses REST 2.0 |
+| [digital-wallets/google-pay](https://docs.nuvei.com/documentation/digital-wallets/google-pay/) | out of scope: overview or reference text with nothing to implement |  |
+| [digital-wallets/google-pay/domain-registration](https://docs.nuvei.com/documentation/digital-wallets/google-pay/domain-registration/) | done | `client.google_pay` |
+| [digital-wallets/google-pay/google-pay-integration](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/) | out of scope: overview or reference text with nothing to implement |  |
 | [digital-wallets/google-pay/google-pay-integration/google-pay-android](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-android/) | out of scope: browser or mobile SDK |  |
 | [digital-wallets/google-pay/google-pay-integration/google-pay-guide-checkout-sdk](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-guide-checkout-sdk/) | out of scope: browser or mobile SDK |  |
 | [digital-wallets/google-pay/google-pay-integration/google-pay-guide-web-sdk](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-guide-web-sdk/) | out of scope: browser or mobile SDK |  |
 | [digital-wallets/google-pay/google-pay-integration/google-pay-integration-3ds](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-integration-3ds/) | done | `externalToken` in `payments.init_payment` and `payment`. Tested by the maintainer |
-| [digital-wallets/paze](https://docs.nuvei.com/documentation/digital-wallets/paze/) | planned | Wallet payments |
+| [digital-wallets/paze](https://docs.nuvei.com/documentation/digital-wallets/paze/) | done | `paze.get_client_info`; the token in `payments.payment` |
 | [europe-guides](https://docs.nuvei.com/documentation/europe-guides/) | out of scope: guide to local payment methods, not reviewed |  |
 | [europe-guides/abon](https://docs.nuvei.com/documentation/europe-guides/abon/) | out of scope: guide to local payment methods, not reviewed |  |
 | [europe-guides/aircash](https://docs.nuvei.com/documentation/europe-guides/aircash/) | out of scope: guide to local payment methods, not reviewed |  |
@@ -473,55 +473,55 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [europe-guides/verified-faster-payments](https://docs.nuvei.com/documentation/europe-guides/verified-faster-payments/) | out of scope: guide to local payment methods, not reviewed |  |
 | [europe-guides/verified-sepa-payouts](https://docs.nuvei.com/documentation/europe-guides/verified-sepa-payouts/) | out of scope: guide to local payment methods, not reviewed |  |
 | [europe-guides/wero](https://docs.nuvei.com/documentation/europe-guides/wero/) | out of scope: guide to local payment methods, not reviewed |  |
-| [features](https://docs.nuvei.com/documentation/features/) | planned | Not reviewed yet |
-| [features/3d-secure](https://docs.nuvei.com/documentation/features/3d-secure/) | planned | 3D Secure variants |
-| [features/3d-secure/3ds-data-only-risk-data-sharing](https://docs.nuvei.com/documentation/features/3d-secure/3ds-data-only-risk-data-sharing/) | planned | 3D Secure variants |
+| [features](https://docs.nuvei.com/documentation/features/) | out of scope: overview or reference text with nothing to implement |  |
+| [features/3d-secure](https://docs.nuvei.com/documentation/features/3d-secure/) | out of scope: overview or reference text with nothing to implement |  |
+| [features/3d-secure/3ds-data-only-risk-data-sharing](https://docs.nuvei.com/documentation/features/3d-secure/3ds-data-only-risk-data-sharing/) | done | Extra fields in `payment` and `open_order` |
 | [features/3d-secure/3ds-explained](https://docs.nuvei.com/documentation/features/3d-secure/3ds-explained/) | out of scope: overview or reference text with nothing to implement |  |
 | [features/3d-secure/3ds-functions](https://docs.nuvei.com/documentation/features/3d-secure/3ds-functions/) | done | README Flow 3. Tested by the maintainer |
 | [features/3d-secure/3ds-functions/3ds-authentication-challenge](https://docs.nuvei.com/documentation/features/3d-secure/3ds-functions/3ds-authentication-challenge/) | done | README Flow 3. Tested by the maintainer |
 | [features/3d-secure/3ds-functions/3ds-fingerprinting](https://docs.nuvei.com/documentation/features/3d-secure/3ds-functions/3ds-fingerprinting/) | done | README Flow 3. Tested by the maintainer |
-| [features/3d-secure/3ds-implementations](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/) | planned | 3D Secure variants |
-| [features/3d-secure/3ds-implementations/3d-secure-requestor-initiated-authentication-3ri](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3d-secure-requestor-initiated-authentication-3ri/) | planned | 3D Secure variants |
-| [features/3d-secure/3ds-implementations/3ds-external-mpi](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3ds-external-mpi/) | planned | 3D Secure variants |
+| [features/3d-secure/3ds-implementations](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/) | out of scope: overview or reference text with nothing to implement |  |
+| [features/3d-secure/3ds-implementations/3d-secure-requestor-initiated-authentication-3ri](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3d-secure-requestor-initiated-authentication-3ri/) | done | `externalSchemeDetails` in `payments.payment` |
+| [features/3d-secure/3ds-implementations/3ds-external-mpi](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3ds-external-mpi/) | done | `externalMpi` in `payments.payment` |
 | [features/3d-secure/3ds-implementations/3ds-mpi-only-rest](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3ds-mpi-only-rest/) | done | Authentication-only flow |
 | [features/3d-secure/3ds-implementations/3ds-mpi-only-web-sdk](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3ds-mpi-only-web-sdk/) | out of scope: browser or mobile SDK |  |
 | [features/3d-secure/3ds-implementations/3ds-responses](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3ds-responses/) | out of scope: overview or reference text with nothing to implement |  |
-| [features/3d-secure/3ds-implementations/challenges-and-exemptions](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/challenges-and-exemptions/) | planned | 3D Secure variants |
-| [features/addendums](https://docs.nuvei.com/documentation/features/addendums/) | planned | Not reviewed yet |
-| [features/addendums/airline](https://docs.nuvei.com/documentation/features/addendums/airline/) | planned | Not reviewed yet |
-| [features/addendums/airline/external-authorization](https://docs.nuvei.com/documentation/features/addendums/airline/external-authorization/) | planned | Not reviewed yet |
-| [features/addendums/level-2-3](https://docs.nuvei.com/documentation/features/addendums/level-2-3/) | planned | Not reviewed yet |
-| [features/addendums/local-payment-installments](https://docs.nuvei.com/documentation/features/addendums/local-payment-installments/) | planned | Not reviewed yet |
-| [features/addendums/lodging](https://docs.nuvei.com/documentation/features/addendums/lodging/) | planned | Not reviewed yet |
-| [features/addendums/marketplace](https://docs.nuvei.com/documentation/features/addendums/marketplace/) | planned | Not reviewed yet |
+| [features/3d-secure/3ds-implementations/challenges-and-exemptions](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/challenges-and-exemptions/) | out of scope: overview or reference text with nothing to implement |  |
+| [features/addendums](https://docs.nuvei.com/documentation/features/addendums/) | out of scope: overview or reference text with nothing to implement |  |
+| [features/addendums/airline](https://docs.nuvei.com/documentation/features/addendums/airline/) | done | `addendums` in `payments.payment` |
+| [features/addendums/airline/external-authorization](https://docs.nuvei.com/documentation/features/addendums/airline/external-authorization/) | done | `addendums` in `payments.payment` |
+| [features/addendums/level-2-3](https://docs.nuvei.com/documentation/features/addendums/level-2-3/) | done | `addendums` in `financial.settle_transaction` |
+| [features/addendums/local-payment-installments](https://docs.nuvei.com/documentation/features/addendums/local-payment-installments/) | done | `addendums` in `payment` and `open_order` |
+| [features/addendums/lodging](https://docs.nuvei.com/documentation/features/addendums/lodging/) | done | `addendums` in `financial.settle_transaction` |
+| [features/addendums/marketplace](https://docs.nuvei.com/documentation/features/addendums/marketplace/) | done | `addendums` in `payments.payment` |
 | [features/authentication](https://docs.nuvei.com/documentation/features/authentication/) | done | `authentication.get_session_token` |
-| [features/card-operations](https://docs.nuvei.com/documentation/features/card-operations/) | planned | Not reviewed yet |
-| [features/card-operations/bancontact](https://docs.nuvei.com/documentation/features/card-operations/bancontact/) | planned | Not reviewed yet |
-| [features/card-operations/bancontact/bancontact-manual](https://docs.nuvei.com/documentation/features/card-operations/bancontact/bancontact-manual/) | planned | Not reviewed yet |
-| [features/card-operations/blocking-cards](https://docs.nuvei.com/documentation/features/card-operations/blocking-cards/) | planned | Not reviewed yet |
-| [features/card-operations/card-on-file](https://docs.nuvei.com/documentation/features/card-operations/card-on-file/) | planned | Not reviewed yet |
-| [features/card-operations/cardholder-name-verification](https://docs.nuvei.com/documentation/features/card-operations/cardholder-name-verification/) | planned | Not reviewed yet |
-| [features/card-operations/merchant-initiated-transactions](https://docs.nuvei.com/documentation/features/card-operations/merchant-initiated-transactions/) | planned | Not reviewed yet |
-| [features/card-operations/pci-and-tokenization](https://docs.nuvei.com/documentation/features/card-operations/pci-and-tokenization/) | planned | Not reviewed yet |
-| [features/card-operations/zero-authorization](https://docs.nuvei.com/documentation/features/card-operations/zero-authorization/) | planned | Not reviewed yet |
-| [features/co-badged-cards](https://docs.nuvei.com/documentation/features/co-badged-cards/) | planned | Not reviewed yet |
-| [features/financial-operations](https://docs.nuvei.com/documentation/features/financial-operations/) | planned | Not reviewed yet |
-| [features/financial-operations/aft](https://docs.nuvei.com/documentation/features/financial-operations/aft/) | planned | Not reviewed yet |
+| [features/card-operations](https://docs.nuvei.com/documentation/features/card-operations/) | out of scope: overview or reference text with nothing to implement |  |
+| [features/card-operations/bancontact](https://docs.nuvei.com/documentation/features/card-operations/bancontact/) | out of scope: overview or reference text with nothing to implement |  |
+| [features/card-operations/bancontact/bancontact-manual](https://docs.nuvei.com/documentation/features/card-operations/bancontact/bancontact-manual/) | done | `payments.payment` |
+| [features/card-operations/blocking-cards](https://docs.nuvei.com/documentation/features/card-operations/blocking-cards/) | out of scope: browser or mobile SDK |  |
+| [features/card-operations/card-on-file](https://docs.nuvei.com/documentation/features/card-operations/card-on-file/) | done | `storedCredentials` in `payments.payment` |
+| [features/card-operations/cardholder-name-verification](https://docs.nuvei.com/documentation/features/card-operations/cardholder-name-verification/) | done | `cardHolderNameVerification` |
+| [features/card-operations/merchant-initiated-transactions](https://docs.nuvei.com/documentation/features/card-operations/merchant-initiated-transactions/) | done | `isRebilling` and `rebillingType` |
+| [features/card-operations/pci-and-tokenization](https://docs.nuvei.com/documentation/features/card-operations/pci-and-tokenization/) | out of scope: overview or reference text with nothing to implement |  |
+| [features/card-operations/zero-authorization](https://docs.nuvei.com/documentation/features/card-operations/zero-authorization/) | done | `amount="0"` with `transactionType="Auth"` |
+| [features/co-badged-cards](https://docs.nuvei.com/documentation/features/co-badged-cards/) | done | `payments` and `financial.payout` |
+| [features/financial-operations](https://docs.nuvei.com/documentation/features/financial-operations/) | out of scope: overview or reference text with nothing to implement |  |
+| [features/financial-operations/aft](https://docs.nuvei.com/documentation/features/financial-operations/aft/) | done | `recipientDetails` in `payments.payment` |
 | [features/financial-operations/auth-and-settle](https://docs.nuvei.com/documentation/features/financial-operations/auth-and-settle/) | done | `financial.settle_transaction` |
-| [features/financial-operations/currency-conversion-dcc-and-mcp](https://docs.nuvei.com/documentation/features/financial-operations/currency-conversion-dcc-and-mcp/) | planned | Not reviewed yet |
-| [features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc](https://docs.nuvei.com/documentation/features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc/) | planned | Not reviewed yet |
-| [features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc/dcc-in-cashier-or-payment-page](https://docs.nuvei.com/documentation/features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc/dcc-in-cashier-or-payment-page/) | planned | Not reviewed yet |
-| [features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc/dcc-in-rest-api-workflows](https://docs.nuvei.com/documentation/features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc/dcc-in-rest-api-workflows/) | planned | Not reviewed yet |
+| [features/financial-operations/currency-conversion-dcc-and-mcp](https://docs.nuvei.com/documentation/features/financial-operations/currency-conversion-dcc-and-mcp/) | out of scope: overview or reference text with nothing to implement |  |
+| [features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc](https://docs.nuvei.com/documentation/features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc/) | out of scope: overview or reference text with nothing to implement |  |
+| [features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc/dcc-in-cashier-or-payment-page](https://docs.nuvei.com/documentation/features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc/dcc-in-cashier-or-payment-page/) | out of scope: overview or reference text with nothing to implement |  |
+| [features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc/dcc-in-rest-api-workflows](https://docs.nuvei.com/documentation/features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc/dcc-in-rest-api-workflows/) | done | `payments.get_dcc_details`, `currencyConversion` |
 | [features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc/dcc-in-web-sdk-workflows](https://docs.nuvei.com/documentation/features/financial-operations/currency-conversion-dcc-and-mcp/dynamic-currency-conversion-dcc/dcc-in-web-sdk-workflows/) | out of scope: browser or mobile SDK |  |
-| [features/financial-operations/currency-conversion-dcc-and-mcp/multiple-currency-pricing-mcp](https://docs.nuvei.com/documentation/features/financial-operations/currency-conversion-dcc-and-mcp/multiple-currency-pricing-mcp/) | planned | Not reviewed yet |
-| [features/financial-operations/p2p](https://docs.nuvei.com/documentation/features/financial-operations/p2p/) | planned | Not reviewed yet |
-| [features/financial-operations/partial-approval](https://docs.nuvei.com/documentation/features/financial-operations/partial-approval/) | planned | Not reviewed yet |
+| [features/financial-operations/currency-conversion-dcc-and-mcp/multiple-currency-pricing-mcp](https://docs.nuvei.com/documentation/features/financial-operations/currency-conversion-dcc-and-mcp/multiple-currency-pricing-mcp/) | done | `payments.get_mcp_rates`, `currencyConversion` |
+| [features/financial-operations/p2p](https://docs.nuvei.com/documentation/features/financial-operations/p2p/) | done | `payments.p2p_payment` |
+| [features/financial-operations/partial-approval](https://docs.nuvei.com/documentation/features/financial-operations/partial-approval/) | done | `isPartialApproval` |
 | [features/financial-operations/payout](https://docs.nuvei.com/documentation/features/financial-operations/payout/) | done | `financial.payout`, `financial.get_payout_status` |
 | [features/financial-operations/pre-chargeback](https://docs.nuvei.com/documentation/features/financial-operations/pre-chargeback/) | unverified | `parse_dispute_event`, `disputes.pre_dispute_decision` |
 | [features/financial-operations/refund](https://docs.nuvei.com/documentation/features/financial-operations/refund/) | done | `financial.refund_transaction` |
 | [features/financial-operations/void](https://docs.nuvei.com/documentation/features/financial-operations/void/) | done | `financial.void_transaction` |
-| [features/network-tokenization](https://docs.nuvei.com/documentation/features/network-tokenization/) | planned | Not reviewed yet |
-| [features/subscription-rebilling](https://docs.nuvei.com/documentation/features/subscription-rebilling/) | planned | Not reviewed yet |
+| [features/network-tokenization](https://docs.nuvei.com/documentation/features/network-tokenization/) | done | `payments` and `financial.payout` |
+| [features/subscription-rebilling](https://docs.nuvei.com/documentation/features/subscription-rebilling/) | unverified | `subscriptions`, `verify_subscription_webhook` |
 | [global-guides](https://docs.nuvei.com/documentation/global-guides/) | out of scope: guide to local payment methods, not reviewed |  |
 | [global-guides/afterpay](https://docs.nuvei.com/documentation/global-guides/afterpay/) | out of scope: guide to local payment methods, not reviewed |  |
 | [global-guides/alipay-unified-recurring](https://docs.nuvei.com/documentation/global-guides/alipay-unified-recurring/) | out of scope: guide to local payment methods, not reviewed |  |
@@ -540,13 +540,13 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [global-guides/zip](https://docs.nuvei.com/documentation/global-guides/zip/) | out of scope: guide to local payment methods, not reviewed |  |
 | [home](https://docs.nuvei.com/documentation/home/) | out of scope: overview or reference text with nothing to implement |  |
 | [integration](https://docs.nuvei.com/documentation/integration/) | out of scope: overview or reference text with nothing to implement |  |
-| [integration/payment-facilitators](https://docs.nuvei.com/documentation/integration/payment-facilitators/) | planned | Not reviewed yet |
-| [integration/response-handling](https://docs.nuvei.com/documentation/integration/response-handling/) | planned | Error codes mapped to exceptions |
+| [integration/payment-facilitators](https://docs.nuvei.com/documentation/integration/payment-facilitators/) | done | `subMerchant` in `payments.payment`. Onboarding is a separate API |
+| [integration/response-handling](https://docs.nuvei.com/documentation/integration/response-handling/) | done | Exceptions, `is_approved` |
 | [integration/testing](https://docs.nuvei.com/documentation/integration/testing/) | out of scope: overview or reference text with nothing to implement |  |
 | [integration/testing/testing-apis-with-postman](https://docs.nuvei.com/documentation/integration/testing/testing-apis-with-postman/) | out of scope: overview or reference text with nothing to implement |  |
 | [integration/testing/testing-apms](https://docs.nuvei.com/documentation/integration/testing/testing-apms/) | out of scope: overview or reference text with nothing to implement |  |
 | [integration/testing/testing-cards](https://docs.nuvei.com/documentation/integration/testing/testing-cards/) | out of scope: overview or reference text with nothing to implement |  |
-| [integration/webhooks](https://docs.nuvei.com/documentation/integration/webhooks/) | planned | Webhook verification |
+| [integration/webhooks](https://docs.nuvei.com/documentation/integration/webhooks/) | done | `verify_webhook` and the other verifiers |
 | [integration/webhooks/control-panel](https://docs.nuvei.com/documentation/integration/webhooks/control-panel/) | unverified | `verify_event_webhook`, `parse_dispute_event` |
 | [integration/webhooks/payment-dmns_1321353](https://docs.nuvei.com/documentation/integration/webhooks/payment-dmns_1321353/) | done | `verify_webhook`. Checked with real sandbox deliveries |
 | [integration/webhooks/withdrawal-dmns](https://docs.nuvei.com/documentation/integration/webhooks/withdrawal-dmns/) | done | `verify_withdrawal_webhook` |
@@ -575,9 +575,9 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [latin-america-guides/spei](https://docs.nuvei.com/documentation/latin-america-guides/spei/) | out of scope: guide to local payment methods, not reviewed |  |
 | [latin-america-guides/webpay-via-paymentez](https://docs.nuvei.com/documentation/latin-america-guides/webpay-via-paymentez/) | out of scope: guide to local payment methods, not reviewed |  |
 | [latin-america-guides/yape](https://docs.nuvei.com/documentation/latin-america-guides/yape/) | out of scope: guide to local payment methods, not reviewed |  |
-| [marketplaces-stub](https://docs.nuvei.com/documentation/marketplaces-stub/) | planned | Not reviewed yet |
-| [marketplaces-stub/integration-of-visa-reporting-for-marketplaces](https://docs.nuvei.com/documentation/marketplaces-stub/integration-of-visa-reporting-for-marketplaces/) | planned | Not reviewed yet |
-| [marketplaces-stub/overview](https://docs.nuvei.com/documentation/marketplaces-stub/overview/) | planned | Not reviewed yet |
+| [marketplaces-stub](https://docs.nuvei.com/documentation/marketplaces-stub/) | out of scope: a separate Nuvei API for partners and reporting |  |
+| [marketplaces-stub/integration-of-visa-reporting-for-marketplaces](https://docs.nuvei.com/documentation/marketplaces-stub/integration-of-visa-reporting-for-marketplaces/) | done | `items` in the request |
+| [marketplaces-stub/overview](https://docs.nuvei.com/documentation/marketplaces-stub/overview/) | out of scope: a separate Nuvei API for partners and reporting |  |
 | [middle-east-africa-guides](https://docs.nuvei.com/documentation/middle-east-africa-guides/) | out of scope: guide to local payment methods, not reviewed |  |
 | [middle-east-africa-guides/lean](https://docs.nuvei.com/documentation/middle-east-africa-guides/lean/) | out of scope: guide to local payment methods, not reviewed |  |
 | [middle-east-africa-guides/local-payments-africa](https://docs.nuvei.com/documentation/middle-east-africa-guides/local-payments-africa/) | out of scope: guide to local payment methods, not reviewed |  |
@@ -590,8 +590,8 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [partner-tools](https://docs.nuvei.com/documentation/partner-tools/) | out of scope: overview or reference text with nothing to implement |  |
 | [partner-tools-docs](https://docs.nuvei.com/documentation/partner-tools-docs/) | out of scope: overview or reference text with nothing to implement |  |
 | [partner-tools-docs/introduction](https://docs.nuvei.com/documentation/partner-tools-docs/introduction/) | out of scope: overview or reference text with nothing to implement |  |
-| [partner-tools-docs/partner-features](https://docs.nuvei.com/documentation/partner-tools-docs/partner-features/) | planned | Not reviewed yet |
-| [partner-tools-docs/partner-features/dynamic-merchant-category-code](https://docs.nuvei.com/documentation/partner-tools-docs/partner-features/dynamic-merchant-category-code/) | planned | Not reviewed yet |
+| [partner-tools-docs/partner-features](https://docs.nuvei.com/documentation/partner-tools-docs/partner-features/) | out of scope: overview or reference text with nothing to implement |  |
+| [partner-tools-docs/partner-features/dynamic-merchant-category-code](https://docs.nuvei.com/documentation/partner-tools-docs/partner-features/dynamic-merchant-category-code/) | done | `mcc` in the request |
 | [partner-tools-docs/partner-onboarding](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/) | out of scope: a separate Nuvei API for partners and reporting |  |
 | [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/) | out of scope: a separate Nuvei API for partners and reporting |  |
 | [partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/appendices-3](https://docs.nuvei.com/documentation/partner-tools-docs/partner-onboarding/applink-web-api-canada-schema/appendices-3/) | out of scope: a separate Nuvei API for partners and reporting |  |
@@ -672,11 +672,12 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [us-and-canada-guides/venmo](https://docs.nuvei.com/documentation/us-and-canada-guides/venmo/) | out of scope: guide to local payment methods, not reviewed |  |
 | [us-and-canada-guides/vip-preferred-sdk](https://docs.nuvei.com/documentation/us-and-canada-guides/vip-preferred-sdk/) | out of scope: guide to local payment methods, not reviewed |  |
 
-## Methods in the SDK that Nuvei's reference no longer lists
+## Methods in the SDK that Nuvei's reference does not list
 
 | Method | Status | Note |
 |---|---|---|
 | `dynamic3D` | done | Still served in the sandbox; no payment was made with it |
+| `getClientInfo` | done | Only in the Paze guide. The sandbox answers it |
 | `getOrderDetails` | done |  |
 | `getSubscriptionPlans` | done | Deprecated: the sandbox answers HTTP 404 |
 | `paymentAPM` | done | Still served in the sandbox; no payment was made with it |

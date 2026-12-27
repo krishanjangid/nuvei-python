@@ -52,7 +52,13 @@ from .exceptions import (
     UnknownOutcomeError,
     ValidationError,
 )
-from .webhook import verify_event_webhook, verify_webhook, verify_webhook_generic, verify_withdrawal_webhook
+from .webhook import (
+    verify_event_webhook,
+    verify_subscription_webhook,
+    verify_webhook,
+    verify_webhook_generic,
+    verify_withdrawal_webhook,
+)
 
 __all__ = [
     # Clients
@@ -82,6 +88,7 @@ __all__ = [
     "HostedPage",
     # Webhooks
     "verify_event_webhook",
+    "verify_subscription_webhook",
     "verify_webhook",
     "verify_webhook_generic",
     "verify_withdrawal_webhook",
