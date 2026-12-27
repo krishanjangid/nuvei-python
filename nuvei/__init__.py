@@ -30,6 +30,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING as _TYPE_CHECKING
 
+from ._hosted_page import HostedPage
 from .checksum import HashAlgorithm, calculate_checksum
 from .client import AsyncNuvei, Nuvei, is_approved
 from .config import Environment, ServerConfig
@@ -75,6 +76,8 @@ __all__ = [
     "TransportError",
     "UnknownOutcomeError",
     "ValidationError",
+    # Hosted pages
+    "HostedPage",
     # Webhooks
     "verify_event_webhook",
     "verify_webhook",

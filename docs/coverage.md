@@ -12,7 +12,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 |---|---|---|---|
 | REST 1.0 methods | 68 | 0 | 0 |
 | REST 2.0 operations | 0 | 49 | 0 |
-| Guides | 16 | 112 | 395 |
+| Guides | 24 | 103 | 396 |
 | Methods in the SDK that Nuvei's reference no longer lists | 5 | 0 | 0 |
 | Browser methods in the REST 1.0 reference | 0 | 0 | 52 |
 
@@ -158,16 +158,16 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [accept-payment/mobile-sdk/ios-native-sdk/ios-nuvei-fields-native-sdk](https://docs.nuvei.com/documentation/accept-payment/mobile-sdk/ios-native-sdk/ios-nuvei-fields-native-sdk/) | out of scope: browser or mobile SDK |  |
 | [accept-payment/mobile-sdk/ios-native-sdk/ios-simply-connect-native-sdk](https://docs.nuvei.com/documentation/accept-payment/mobile-sdk/ios-native-sdk/ios-simply-connect-native-sdk/) | out of scope: browser or mobile SDK |  |
 | [accept-payment/mobile-sdk/react-native-sdk](https://docs.nuvei.com/documentation/accept-payment/mobile-sdk/react-native-sdk/) | out of scope: browser or mobile SDK |  |
-| [accept-payment/payment-page](https://docs.nuvei.com/documentation/accept-payment/payment-page/) | planned | Signed request and return checksum |
-| [accept-payment/payment-page/cashier](https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier/) | planned | Signed request and return checksum |
+| [accept-payment/payment-page](https://docs.nuvei.com/documentation/accept-payment/payment-page/) | done | `payment_page`; the return URL with `verify_webhook` |
+| [accept-payment/payment-page/cashier](https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier/) | done | `payment_page`; the return URL with `verify_webhook` |
 | [accept-payment/payment-page/cashier-demo-sites](https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier-demo-sites/) | out of scope: overview or reference text with nothing to implement |  |
-| [accept-payment/payment-page/cashier/cashier-events-guide](https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier/cashier-events-guide/) | planned | Signed request and return checksum |
-| [accept-payment/payment-page/cashier/cashier-features](https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier/cashier-features/) | planned | Signed request and return checksum |
-| [accept-payment/payment-page/cashier/withdrawal-guide](https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier/withdrawal-guide/) | planned | Signed request and return checksum |
-| [accept-payment/payment-page/input-parameters](https://docs.nuvei.com/documentation/accept-payment/payment-page/input-parameters/) | planned | Signed request and return checksum |
-| [accept-payment/payment-page/output-parameters](https://docs.nuvei.com/documentation/accept-payment/payment-page/output-parameters/) | planned | Signed request and return checksum |
-| [accept-payment/payment-page/payment-page-features](https://docs.nuvei.com/documentation/accept-payment/payment-page/payment-page-features/) | planned | Signed request and return checksum |
-| [accept-payment/payment-page/quick-start-for-payment-page](https://docs.nuvei.com/documentation/accept-payment/payment-page/quick-start-for-payment-page/) | planned | Signed request and return checksum |
+| [accept-payment/payment-page/cashier/cashier-events-guide](https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier/cashier-events-guide/) | out of scope: browser or mobile SDK |  |
+| [accept-payment/payment-page/cashier/cashier-features](https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier/cashier-features/) | done | `payment_page`; the return URL with `verify_webhook` |
+| [accept-payment/payment-page/cashier/withdrawal-guide](https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier/withdrawal-guide/) | done | `withdrawal_page` |
+| [accept-payment/payment-page/input-parameters](https://docs.nuvei.com/documentation/accept-payment/payment-page/input-parameters/) | done | `payment_page`; the return URL with `verify_webhook` |
+| [accept-payment/payment-page/output-parameters](https://docs.nuvei.com/documentation/accept-payment/payment-page/output-parameters/) | done | `payment_page`; the return URL with `verify_webhook` |
+| [accept-payment/payment-page/payment-page-features](https://docs.nuvei.com/documentation/accept-payment/payment-page/payment-page-features/) | done | `payment_page`; the return URL with `verify_webhook` |
+| [accept-payment/payment-page/quick-start-for-payment-page](https://docs.nuvei.com/documentation/accept-payment/payment-page/quick-start-for-payment-page/) | done | `payment_page`; the return URL with `verify_webhook` |
 | [accept-payment/self-track](https://docs.nuvei.com/documentation/accept-payment/self-track/) | planned | Not reviewed yet |
 | [accept-payment/server-to-server](https://docs.nuvei.com/documentation/accept-payment/server-to-server/) | out of scope: overview or reference text with nothing to implement |  |
 | [accept-payment/server-to-server/rest-1-0](https://docs.nuvei.com/documentation/accept-payment/server-to-server/rest-1-0/) | done | 3D Secure and plain payment flows. 3D Secure tested by the maintainer |

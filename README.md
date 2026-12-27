@@ -529,6 +529,47 @@ client.withdrawals.approve_request(
 - **Several orders at once**: `settle_orders` and `update_orders` succeed even for an order that doesn't exist. Check the result with `get_orders`.
 - **Differences from Nuvei's reference**: its sandbox wants dates as `yyyyMMdd` or `yyyyMMddHHmm`, `currency` in lower case in the amount ranges, `from` and `to` in the other ranges, and `comment` in `settle_order`.
 
+### Flow 11: Payment Page and Cashier
+
+Nuvei hosts a page where the customer enters their card or picks another payment method. You only build a signed link to it. This makes no request, so don't `await` it on `AsyncNuvei`.
+
+```python
+page = client.payment_page(
+    total_amount="25.00",
+    currency="USD",
+    user_token_id="customer_12345",
+    item_name_1="Order 1001",
+    item_amount_1="25.00",
+    item_quantity_1="1",
+    merchant_unique_id="order-1001",
+    email="jane@example.com",
+    country="US",
+    success_url="https://example.com/success",
+    notify_url="https://example.com/nuvei/webhook",
+)
+
+# Redirect the customer to page.url, or POST page.fields to page.action from a form.
+```
+
+For withdrawals, `client.withdrawal_page` does the same for a customer who already exists:
+
+```python
+page = client.withdrawal_page(
+    user_token="auto",
+    user_token_id="customer_12345",
+    wd_amount="25.00",
+    wd_currency="USD",
+    wd_min_amount="10.00",
+    wd_max_amount="100.00",
+)
+```
+
+- **Field names** follow Nuvei's lists for the [payment page](https://docs.nuvei.com/documentation/accept-payment/payment-page/input-parameters/) and the [withdrawal page](https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier/withdrawal-guide/), which differ from the rest of the API. You can pass any field in them.
+- **Total**: `total_amount` must equal the items plus tax, shipping and handling, less discounts.
+- **Callback URLs** set with `url_details` are used here too.
+- **Result**: confirm payments with the webhook, not with the page the customer returns to. You can check the parameters of the return URL with `verify_webhook`.
+- Nuvei asks for a form POST instead of a link for the Cashier in production.
+
 ### Additional Fields
 
 Methods send every keyword argument you pass, so you can use any field in Nuvei's reference, including ones this README doesn't mention:

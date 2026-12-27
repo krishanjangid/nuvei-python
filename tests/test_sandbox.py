@@ -8,6 +8,7 @@ from __future__ import annotations
 import os
 import uuid
 
+import httpx
 import pytest
 
 from nuvei import APIError, AuthenticationError, Nuvei, is_approved
@@ -126,3 +127,23 @@ def test_withdrawal_signature(nuvei, method):
         raise
     except APIError as exc:
         assert "not found" in exc.reason or "Invalid userTokenId" in exc.reason
+
+
+@pytest.mark.parametrize("secret", ["right", "wrong"])
+def test_hosted_pages(nuvei, user, secret):
+    """Opens the pages without submitting anything. Nuvei shows an error or redirects if the signature is wrong."""
+    client = nuvei
+    if secret == "wrong":
+        client = Nuvei(nuvei.merchant_id, nuvei.merchant_site_id, "wrong", "test", url_details=URLS)
+    deposit = client.payment_page(
+        total_amount="10.00", currency="USD", user_token_id=user, item_name_1="Test product", item_amount_1="10.00",
+        item_quantity_1="1", first_name="José",
+    )
+    withdrawal = client.withdrawal_page(
+        user_token="auto", user_token_id=user, wd_amount="10.00", wd_currency="USD", wd_min_amount="1.00",
+        wd_max_amount="20.00", customField1="José",
+    )
+    accepted = secret == "right"
+    assert (httpx.get(deposit.url, timeout=60).status_code == 200) is accepted
+    assert (httpx.post(deposit.action, data=deposit.fields, timeout=60).status_code == 200) is accepted
+    assert ("Invalid checksum" not in httpx.get(withdrawal.url, timeout=60).text) is accepted

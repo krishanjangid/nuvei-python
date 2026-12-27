@@ -49,8 +49,9 @@ UNLISTED_NOTES = {
 PAGE_RULES: dict[str, tuple[str, str]] = {
     "accept-payment": (REFERENCE, ""),
     "accept-payment/mobile-sdk": (BROWSER, ""),
-    "accept-payment/payment-page": (PLANNED, "Signed request and return checksum"),
-    "accept-payment/payment-page/cashier": (PLANNED, "Signed request and return checksum"),
+    "accept-payment/payment-page": (DONE, "`payment_page`; the return URL with `verify_webhook`"),
+    "accept-payment/payment-page/cashier/cashier-events-guide": (BROWSER, ""),
+    "accept-payment/payment-page/cashier/withdrawal-guide": (DONE, "`withdrawal_page`"),
     "accept-payment/payment-page/cashier-demo-sites": (REFERENCE, ""),
     "accept-payment/self-track": (PLANNED, "Not reviewed yet"),
     "accept-payment/server-to-server": (REFERENCE, ""),
