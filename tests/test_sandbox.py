@@ -11,7 +11,9 @@ import uuid
 import httpx
 import pytest
 
-from nuvei import Nuvei, is_approved
+from nuvei import APIError, AuthenticationError, Nuvei, is_approved
+
+from .test_services_withdrawals import METHODS
 
 pytestmark = pytest.mark.skipif(os.environ.get("NUVEI_SANDBOX_TESTS") != "1", reason="needs Nuvei sandbox keys")
 
@@ -110,6 +112,21 @@ def test_google_pay_merchant_info(nuvei):
     token = nuvei.authentication.get_session_token()["sessionToken"]
     info = nuvei.google_pay.get_merchant_info(merchantOrigin=domains[0], sessionToken=token)["merchantInfo"]
     assert info["authJwt"] and info["merchantOrigin"] == domains[0]
+
+
+@pytest.mark.parametrize("method", METHODS)
+def test_withdrawal_signature(nuvei, method):
+    """Names a customer, request or order that cannot exist, so nothing is created or changed."""
+    fields = dict(METHODS[method][2])
+    for name, value in (("userTokenId", unique()), ("merchantSiteIds", [nuvei.merchant_site_id])):
+        if name in fields:
+            fields[name] = value
+    try:
+        getattr(nuvei.withdrawals, method)(**fields)
+    except AuthenticationError:
+        raise
+    except APIError as exc:
+        assert "not found" in exc.reason or "Invalid userTokenId" in exc.reason
 
 
 @pytest.mark.parametrize("secret", ["right", "wrong"])

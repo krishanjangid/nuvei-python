@@ -50,6 +50,7 @@ from .services.subscriptions import SubscriptionService
 from .services.three_d_secure import ThreeDSecureService
 from .services.user_payment_options import UserPaymentOptionService
 from .services.users import UserService
+from .services.withdrawals import WithdrawalService
 
 _SOURCE_APPLICATION = "PYTHON_SDK"
 
@@ -58,6 +59,7 @@ _ERRORS_BY_CODE: dict[int, type[APIError]] = {
     1001: AuthenticationError,
     1013: AuthenticationError,
     1022: AuthenticationError,
+    9000: AuthenticationError,  # an invalid checksum, from the withdrawal API
     1069: SessionExpiredError,
     1019: InvalidRequestError,
     1040: InvalidRequestError,
@@ -290,7 +292,7 @@ class _ClientBase:
     def _handle_response(
         cls, body: dict[str, Any], endpoint_name: str, *, http_status: int | None = None
     ) -> dict[str, Any]:
-        if body.get("status") == "ERROR":
+        if str(body.get("status")).upper() == "ERROR":
             raise cls._api_error(body, endpoint_name, http_status=http_status)
         return body
 
@@ -363,6 +365,7 @@ class Nuvei(_ClientBase):
         self.advanced_apm = AdvancedAPMService(self)
         self.google_pay = GooglePayService(self)
         self.disputes = DisputeService(self)
+        self.withdrawals = WithdrawalService(self)
 
     # -- convenience shortcuts --
 
@@ -460,6 +463,7 @@ class AsyncNuvei(_ClientBase):
         self.advanced_apm = AdvancedAPMService(self)
         self.google_pay = GooglePayService(self)
         self.disputes = DisputeService(self)
+        self.withdrawals = WithdrawalService(self)
 
     async def get_session_token(self, **kwargs: Any) -> dict[str, Any]:
         result = await self.authentication.get_session_token(**kwargs)

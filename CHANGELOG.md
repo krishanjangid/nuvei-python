@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.0](https://github.com/krishanjangid/nuvei-python/compare/v1.1.0...v1.2.0) (2026-12-27)
+
+
+### Features
+
+* add default callback URLs and Google Pay merchant info ([#19](https://github.com/krishanjangid/nuvei-python/issues/19)) ([b92bbaf](https://github.com/krishanjangid/nuvei-python/commit/b92bbaf89cf15f9b80b47622e833eb4bbbf83fcd))
+* verify Control Panel event webhooks and document wallets ([#17](https://github.com/krishanjangid/nuvei-python/issues/17)) ([43b397d](https://github.com/krishanjangid/nuvei-python/commit/43b397df217d8fd5877fb7e55f7f549f2809d611))
+
 ## [1.1.0] - 2026-12-27
 
 ### Added

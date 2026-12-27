@@ -51,7 +51,7 @@ from .exceptions import (
     UnknownOutcomeError,
     ValidationError,
 )
-from .webhook import verify_event_webhook, verify_webhook, verify_webhook_generic
+from .webhook import verify_event_webhook, verify_webhook, verify_webhook_generic, verify_withdrawal_webhook
 
 __all__ = [
     # Clients
@@ -82,6 +82,7 @@ __all__ = [
     "verify_event_webhook",
     "verify_webhook",
     "verify_webhook_generic",
+    "verify_withdrawal_webhook",
     # Utilities
     "is_approved",
     "calculate_checksum",
@@ -91,7 +92,7 @@ __all__ = [
     "LOCALES",
 ]
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 if _TYPE_CHECKING:
     from .constants import COUNTRY_CODES, CURRENCIES, LOCALES
