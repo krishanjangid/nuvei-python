@@ -40,6 +40,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 ### Deprecated
 
 - `float` in a signed field gives a `DeprecationWarning` and will be rejected in 2.0.0. Use `str` or `Decimal`
+- These give a `DeprecationWarning` and will be removed in 2.0.0:
+  - `request_validation` and `auto_inject_ip`, which never did anything
+  - the `int` environment, which is the same as `test`, and `qa`, which is not a Nuvei environment
+  - `client.session_token`, which no request uses
+  - `COUNTRY_CODES`, `CURRENCIES` and `LOCALES`, which the SDK never used
 
 ### Changed
 

@@ -8,7 +8,7 @@ Quickstart::
         merchant_id="your_merchant_id",
         merchant_site_id="your_site_id",
         merchant_secret_key="your_secret_key",
-        environment="test",  # "prod", "test", "int"
+        environment="test",  # or "prod"
     )
 
     # Get session token
@@ -28,10 +28,12 @@ For async usage::
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING as _TYPE_CHECKING
+
 from .checksum import HashAlgorithm, calculate_checksum
 from .client import AsyncNuvei, Nuvei, is_approved
 from .config import Environment, ServerConfig
-from .constants import COUNTRY_CODES, CURRENCIES, LOCALES
+from .constants import deprecated_constant as _deprecated_constant
 from .exceptions import (
     APIError,
     AuthenticationError,
@@ -86,3 +88,10 @@ __all__ = [
 ]
 
 __version__ = "1.0.2"
+
+if _TYPE_CHECKING:
+    from .constants import COUNTRY_CODES, CURRENCIES, LOCALES
+else:
+
+    def __getattr__(name: str) -> frozenset[str]:
+        return _deprecated_constant(name, __name__, stacklevel=2)
