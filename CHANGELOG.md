@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.4.1](https://github.com/krishanjangid/nuvei-python/compare/v1.4.0...v1.4.1) (2026-12-27)
+
+
+### Documentation
+
+* add example scripts and link the example apps ([#33](https://github.com/krishanjangid/nuvei-python/issues/33)) ([8772d44](https://github.com/krishanjangid/nuvei-python/commit/8772d443305b4a6f35da39e65449be4430886ce3))
+
 ## [1.4.0](https://github.com/krishanjangid/nuvei-python/compare/v1.3.0...v1.4.0) (2026-12-27)
 
 
