@@ -33,6 +33,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   - objects and lists such as `apmData` and `planIds`, which were signed as Python text; their values are now joined in the order sent
   - `str` enum members, which were signed by name instead of value
 
+- Settle, refund and void with more than `notificationUrl` in `urlDetails` no longer fail with "Invalid checksum". Nuvei signs the success, failure, pending and notification URLs, in that order
+- `get_subscriptions_list` can filter by status, with `subscriptionStatuses`. The old name, `subscriptionStatus`, always failed, and now raises `ValidationError`
+- The README's test cards behave as described; two of them did not
 - `status: "ERROR"` raises `APIError` even when `errCode` is 0; it was returned as a success
 - `errCode` sent as text is converted to `int`
 - Invalid checksum, merchant ID and merchant site ID errors raise `AuthenticationError` on every call, not only `getSessionToken`
@@ -45,6 +48,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   - `request_validation` and `auto_inject_ip`, which never did anything
   - the `int` environment, which is the same as `test`, and `qa`, which is not a Nuvei environment
   - `client.session_token`, which no request uses
+  - `subscriptions.get_subscription_plans`, whose endpoint Nuvei no longer serves; use `get_plans_list`
   - `COUNTRY_CODES`, `CURRENCIES` and `LOCALES`, which the SDK never used
 
 ### Changed

@@ -49,11 +49,17 @@ class TestBuildChecksumString:
     def test_url_details_extraction(self):
         data = {
             "merchantId": "1",
-            "urlDetails": {"notificationUrl": "https://example.com/notify", "successUrl": "https://ok.com"},
+            "urlDetails": {
+                "backUrl": "B", "notificationUrl": "N", "pendingUrl": "P", "failureUrl": "F", "successUrl": "S",
+            },
         }
         fields = ["merchantId", "urlDetails", "secretKey"]
         result = build_checksum_string(data, fields, merchant_secret_key="k")
-        assert result == "1https://example.com/notifyk"
+        assert result == "1SFPNk"
+
+    def test_url_details_with_one_url(self):
+        data = {"urlDetails": {"successUrl": "S"}}
+        assert build_checksum_string(data, ["urlDetails", "secretKey"], merchant_secret_key="k") == "Sk"
 
     def test_billing_address_concatenation(self):
         data = {

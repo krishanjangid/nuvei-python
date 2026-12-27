@@ -10,7 +10,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 
 | Section | Done | Planned | Out of scope |
 |---|---|---|---|
-| REST 1.0 methods | 49 | 19 | 0 |
+| REST 1.0 methods | 50 | 18 | 0 |
 | REST 2.0 operations | 0 | 49 | 0 |
 | Guides | 9 | 292 | 222 |
 | Methods in the SDK that Nuvei's reference no longer lists | 5 | 0 | 0 |
@@ -23,11 +23,11 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/openOrder`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#openOrder) | done |  |
 | [`/ppp/api/v1/updateOrder`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#updateOrder) | done |  |
 | [`/ppp/api/v1/getSessionToken`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#getSessionToken) | done |  |
-| [`/ppp/api/v1/initPayment`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#initPayment) | done | Unverified: sent with a checksum the reference does not ask for |
+| [`/ppp/api/v1/initPayment`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#initPayment) | done |  |
 | [`/ppp/api/v1/payment`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#payment) | done |  |
-| [`/ppp/api/v1/settleTransaction`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#settleTransaction) | done | Unverified: descriptor fields and `urlDetails` in the checksum |
-| [`/ppp/api/v1/refundTransaction`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#refundTransaction) | done | Unverified: `urlDetails` in the checksum |
-| [`/ppp/api/v1/voidTransaction`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#voidTransaction) | done | Unverified: `urlDetails` in the checksum |
+| [`/ppp/api/v1/settleTransaction`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#settleTransaction) | done |  |
+| [`/ppp/api/v1/refundTransaction`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#refundTransaction) | done |  |
+| [`/ppp/api/v1/voidTransaction`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#voidTransaction) | done |  |
 | [`/ppp/api/v1/payout`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#payout) | done |  |
 | [`/ppp/api/v1/p2pPayment`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#p2pPayment) | done |  |
 | [`/ppp/api/v1/getTransactionDetails`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#getTransactionDetails) | done |  |
@@ -38,18 +38,18 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/getMcpRates`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#getMcpRates) | done |  |
 | [`/ppp/api/v1/getDccDetails`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#getDccDetails) | done |  |
 | [`/ppp/api/v1/authorize3d`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#authorize3d) | done |  |
-| [`/ppp/api/v1/verify3d`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#verify3d) | done | Unverified: sent without a checksum, as in the reference |
+| [`/ppp/api/v1/verify3d`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#verify3d) | done |  |
 | [`/ppp/api/v1/cardTokenization`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#cardTokenization) | done |  |
 | [`/ppp/api/v1/getMerchantPaymentMethods`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getMerchantPaymentMethods) | done |  |
 | [`/ppp/api/v1/createUser`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#createUser) | done |  |
 | [`/ppp/api/v1/updateUser`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#updateUser) | done |  |
 | [`/ppp/api/v1/getUserDetails`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getUserDetails) | done |  |
-| [`/ppp/api/v1/addUPOCreditCard`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCard) | done | Unverified: `billingAddress` order in the checksum |
+| [`/ppp/api/v1/addUPOCreditCard`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCard) | done |  |
 | [`/ppp/api/v1/addUPOCreditCardByToken`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCardByToken) | done | Unverified: `billingAddress` order in the checksum |
 | [`/ppp/api/v1/addUPOCreditCardByTempToken`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCardByTempToken) | done |  |
-| [`/ppp/api/v1/addUPOAPM`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOAPM) | done | Unverified: `billingAddress` order in the checksum |
-| [`/ppp/api/v1/editUPOCC`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editUPOCC) | done | Unverified: `billingAddress` order in the checksum |
-| [`/ppp/api/v1/editUPOAPM`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editUPOAPM) | done | Unverified: `billingAddress` order in the checksum |
+| [`/ppp/api/v1/addUPOAPM`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOAPM) | done |  |
+| [`/ppp/api/v1/editUPOCC`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editUPOCC) | done |  |
+| [`/ppp/api/v1/editUPOAPM`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editUPOAPM) | done |  |
 | [`/ppp/api/v1/deleteUPO`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#deleteUPO) | done |  |
 | [`/ppp/api/v1/getUserUPOs`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getUserUPOs) | done |  |
 | [`/ppp/api/v1/suspendUPO`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#suspendUPO) | done |  |
@@ -59,16 +59,16 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/fundAccount`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#fundAccount) | done |  |
 | [`/ppp/api/v1/getAccountDetails`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getAccountDetails) | done |  |
 | [`/ppp/api/v1/getDocumentUrl`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getDocumentUrl) | done |  |
-| [`/ppp/api/v1/registerGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#registerGooglePayDomains) | done | Unverified: how Nuvei joins `domainNames` in the checksum |
+| [`/ppp/api/v1/registerGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#registerGooglePayDomains) | done | Unverified: not run in the sandbox |
 | [`/ppp/api/v1/googlePayMerchantInfoJwt`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#googlePayMerchantInfoJwt) | planned | The reference does not state the HTTP method |
-| [`/ppp/api/v1/unregisterGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#unregisterGooglePayDomains) | done | Unverified: how Nuvei joins `domainNames` in the checksum |
+| [`/ppp/api/v1/unregisterGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#unregisterGooglePayDomains) | done |  |
 | [`/ppp/api/v1/getRegisteredGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getRegisteredGooglePayDomains) | done |  |
 | [`/ppp/api/v1/createPlan`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#createPlan) | done |  |
 | [`/ppp/api/v1/editPlan`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editPlan) | done |  |
-| [`/ppp/api/v1/getPlansList`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getPlansList) | done | Unverified: how Nuvei joins `planIds` in the checksum |
+| [`/ppp/api/v1/getPlansList`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getPlansList) | done |  |
 | [`/ppp/api/v1/createSubscription`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#createSubscription) | done |  |
 | [`/ppp/api/v1/editSubscription`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editSubscription) | done |  |
-| [`/ppp/api/v1/getSubscriptionsList`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getSubscriptionsList) | planned | Implemented, but filter names differ from the reference |
+| [`/ppp/api/v1/getSubscriptionsList`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getSubscriptionsList) | done |  |
 | [`/ppp/api/v1/cancelSubscription`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#cancelSubscription) | done |  |
 | [`/ppp/api/withdrawal/approveRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#approveRequest) | planned |  |
 | [`/ppp/api/withdrawal/cancelRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#cancelRequest) | planned |  |
@@ -675,11 +675,11 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 
 | Method | Status | Note |
 |---|---|---|
-| `dynamic3D` | done | Unverified: may no longer be served |
-| `getOrderDetails` | done | Unverified: may no longer be served |
-| `getSubscriptionPlans` | done | Unverified: may no longer be served |
-| `paymentAPM` | done | Unverified: may no longer be served |
-| `paymentCC` | done | Unverified: may no longer be served |
+| `dynamic3D` | done | Still served in the sandbox; no payment was made with it |
+| `getOrderDetails` | done | Works in the sandbox |
+| `getSubscriptionPlans` | done | Deprecated: the sandbox answers HTTP 404 |
+| `paymentAPM` | done | Still served in the sandbox; no payment was made with it |
+| `paymentCC` | done | Still served in the sandbox; no payment was made with it |
 
 ## Browser methods in the REST 1.0 reference
 

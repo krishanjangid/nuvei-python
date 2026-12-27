@@ -12,9 +12,11 @@ Nuvei subscriptions support two modes:
 
 from __future__ import annotations
 
+import warnings
 from typing import Any
 
 from .._endpoint import Endpoint, ResultT, Service
+from ..exceptions import ValidationError
 
 CREATE_PLAN_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "name", "initialAmount",
@@ -50,7 +52,7 @@ CANCEL_SUBSCRIPTION_CHECKSUM_FIELDS = [
 
 GET_SUBSCRIPTIONS_LIST_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "userTokenId", "planIds",
-    "subscriptionIds", "subscriptionStatus", "timeStamp", "secretKey",
+    "subscriptionIds", "subscriptionStatuses", "timeStamp", "secretKey",
 ]
 
 GET_SUBSCRIPTION_PLANS_CHECKSUM_FIELDS = [
@@ -140,15 +142,20 @@ class SubscriptionService(Service[ResultT]):
         """Retrieve a list of subscriptions (``/getSubscriptionsList``).
 
         Optional kwargs:
-            userTokenId, planIds, subscriptionIds, subscriptionStatus
+            userTokenId, planIds, subscriptionIds, subscriptionStatuses (all but the first are lists)
         """
+        if "subscriptionStatus" in kwargs:
+            # Nuvei ignores this name, so the caller would get subscriptions of every status.
+            raise ValidationError("Use subscriptionStatuses, a list, instead of subscriptionStatus")
         return self._send(GET_SUBSCRIPTIONS_LIST, kwargs)
 
     def get_subscription_plans(self, **kwargs: Any) -> ResultT:
-        """Retrieve subscription plans — legacy endpoint (``/getSubscriptionPlans``).
-
-        Prefer :meth:`get_plans_list` for new integrations.
-        """
+        """Deprecated: Nuvei no longer serves ``/getSubscriptionPlans``. Use :meth:`get_plans_list`."""
+        warnings.warn(
+            "Nuvei no longer serves getSubscriptionPlans; use get_plans_list. This method will be removed in 2.0.0",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         return self._send(GET_SUBSCRIPTION_PLANS, kwargs)
 
 
