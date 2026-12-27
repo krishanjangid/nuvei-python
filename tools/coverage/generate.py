@@ -28,11 +28,6 @@ PANEL = "out of scope: Control Panel screen with no API"
 REFERENCE = "out of scope: overview or reference text with nothing to implement"
 SETUP = "out of scope: manual account or device setup"
 
-# Implemented methods that still have a known defect or an open question.
-METHOD_NOTES = {
-    "addUPOCreditCardByToken": (DONE, "Unverified: `billingAddress` order in the checksum"),
-}
-
 UNLISTED_NOTES = {
     "getOrderDetails": (DONE, "Works in the sandbox"),
     "paymentCC": (DONE, "Still served in the sandbox; no payment was made with it"),
@@ -175,9 +170,7 @@ def implemented_operations() -> set[str]:
 
 
 def method_status(name: str, implemented: set[str]) -> tuple[str, str]:
-    if name not in implemented:
-        return METHOD_NOTES.get(name, (PLANNED, ""))
-    return METHOD_NOTES.get(name, (DONE, ""))
+    return (DONE if name in implemented else PLANNED), ""
 
 
 def page_status(page: str) -> tuple[str, str]:

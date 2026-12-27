@@ -45,7 +45,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/updateUser`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#updateUser) | done |  |
 | [`/ppp/api/v1/getUserDetails`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getUserDetails) | done |  |
 | [`/ppp/api/v1/addUPOCreditCard`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCard) | done |  |
-| [`/ppp/api/v1/addUPOCreditCardByToken`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCardByToken) | done | Unverified: `billingAddress` order in the checksum |
+| [`/ppp/api/v1/addUPOCreditCardByToken`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCardByToken) | done |  |
 | [`/ppp/api/v1/addUPOCreditCardByTempToken`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCardByTempToken) | done |  |
 | [`/ppp/api/v1/addUPOAPM`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOAPM) | done |  |
 | [`/ppp/api/v1/editUPOCC`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editUPOCC) | done |  |
