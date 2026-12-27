@@ -207,9 +207,7 @@ class _ClientBase:
             Any field in Nuvei's list, such as wd_open_amount, layout, successUrl or failUrl:
             https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier/withdrawal-guide/
         """
-        return self._hosted_page(
-            "withdrawal/withdraw.do", WITHDRAWAL_PAGE_URLS, fields, "timeStamp", "%Y%m%d%H%M%S"
-        )
+        return self._hosted_page("withdrawal/withdraw.do", WITHDRAWAL_PAGE_URLS, fields, "timeStamp", "%Y%m%d%H%M%S")
 
     def _hosted_page(
         self, path: str, url_names: dict[str, str], fields: dict[str, Any], time_field: str, time_format: str

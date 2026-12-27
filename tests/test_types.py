@@ -64,13 +64,16 @@ def test_requests_match_the_types(call, request_body):
     assert problems(request_body, type_name(endpoint, "Request")) == []
 
 
-@pytest.mark.parametrize(("value", "expected"), [
-    ({"currency": "USD", "amount": "1"}, []),
-    ({"currency": 1, "amount": "1"}, [".currency: int instead of str"]),
-    ({"currency": "USD", "amount": 1.5}, [".amount: float instead of Amount"]),
-    ({"currency": "USD", "amount": "1", "new": 1}, [".new: not in OpenOrderRequest (int)"]),
-    ({"currency": "USD", "amount": "1", "items": [{"nme": "x"}]}, [".items[].nme: not in Item (str)"]),
-])
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ({"currency": "USD", "amount": "1"}, []),
+        ({"currency": 1, "amount": "1"}, [".currency: int instead of str"]),
+        ({"currency": "USD", "amount": 1.5}, [".amount: float instead of Amount"]),
+        ({"currency": "USD", "amount": "1", "new": 1}, [".new: not in OpenOrderRequest (int)"]),
+        ({"currency": "USD", "amount": "1", "items": [{"nme": "x"}]}, [".items[].nme: not in Item (str)"]),
+    ],
+)
 def test_shape_checker_finds_mistakes(value, expected):
     assert problems(value, "OpenOrderRequest") == expected
     assert problems({}, "CancelSubscriptionRequest") == [".subscriptionId: missing"]

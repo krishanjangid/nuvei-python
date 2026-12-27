@@ -13,50 +13,108 @@ from typing import Any
 from .._endpoint import Endpoint, ResultT, Service
 
 UPO_SIMPLE_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "userTokenId", "clientRequestId",
-    "userPaymentOptionId", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "userTokenId",
+    "clientRequestId",
+    "userPaymentOptionId",
+    "timeStamp",
+    "secretKey",
 ]
 
 UPO_SESSION_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "timeStamp",
+    "secretKey",
 ]
 
 GET_UPOS_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "userTokenId", "clientRequestId",
-    "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "userTokenId",
+    "clientRequestId",
+    "timeStamp",
+    "secretKey",
 ]
 
 ADD_CREDIT_CARD_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "userTokenId", "clientRequestId",
-    "ccCardNumber", "ccExpMonth", "ccExpYear", "ccNameOnCard",
-    "billingAddress", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "userTokenId",
+    "clientRequestId",
+    "ccCardNumber",
+    "ccExpMonth",
+    "ccExpYear",
+    "ccNameOnCard",
+    "billingAddress",
+    "timeStamp",
+    "secretKey",
 ]
 
 ADD_CREDIT_CARD_BY_TOKEN_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "userTokenId", "clientRequestId",
-    "ccExpMonth", "ccExpYear", "ccNameOnCard", "ccToken",
-    "brand", "uniqueCC", "bin", "last4Digits",
-    "billingAddress", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "userTokenId",
+    "clientRequestId",
+    "ccExpMonth",
+    "ccExpYear",
+    "ccNameOnCard",
+    "ccToken",
+    "brand",
+    "uniqueCC",
+    "bin",
+    "last4Digits",
+    "billingAddress",
+    "timeStamp",
+    "secretKey",
 ]
 
 ADD_UPO_APM_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "userTokenId", "clientRequestId",
-    "paymentMethodName", "apmData", "billingAddress", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "userTokenId",
+    "clientRequestId",
+    "paymentMethodName",
+    "apmData",
+    "billingAddress",
+    "timeStamp",
+    "secretKey",
 ]
 
 EDIT_UPO_CC_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "userTokenId", "clientRequestId",
-    "userPaymentOptionId", "ccExpMonth", "ccExpYear", "ccNameOnCard",
-    "billingAddress", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "userTokenId",
+    "clientRequestId",
+    "userPaymentOptionId",
+    "ccExpMonth",
+    "ccExpYear",
+    "ccNameOnCard",
+    "billingAddress",
+    "timeStamp",
+    "secretKey",
 ]
 
 EDIT_UPO_APM_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "userTokenId", "clientRequestId",
-    "userPaymentOptionId", "apmData", "billingAddress", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "userTokenId",
+    "clientRequestId",
+    "userPaymentOptionId",
+    "apmData",
+    "billingAddress",
+    "timeStamp",
+    "secretKey",
 ]
 
 MERCHANT_PM_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "timeStamp",
+    "secretKey",
 ]
 
 ADD_UPO_CREDIT_CARD = Endpoint("addUPOCreditCard", ADD_CREDIT_CARD_CHECKSUM_FIELDS)

@@ -65,10 +65,12 @@ class ReasonCode:
     description: str
 
 
-REASON_CODES: Mapping[str, ReasonCode] = MappingProxyType({
-    code: ReasonCode(scheme, code, ReasonCategory(category), description)
-    for scheme, code, category, description in REASON_CODE_ROWS
-})
+REASON_CODES: Mapping[str, ReasonCode] = MappingProxyType(
+    {
+        code: ReasonCode(scheme, code, ReasonCategory(category), description)
+        for scheme, code, category, description in REASON_CODE_ROWS
+    }
+)
 
 
 def find_reason_code(reason: str | None) -> ReasonCode | None:

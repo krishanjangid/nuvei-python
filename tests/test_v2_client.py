@@ -81,10 +81,18 @@ def call(request):
 
 class TestConfiguration:
     @pytest.mark.parametrize("client", [NuveiV2, AsyncNuveiV2])
-    @pytest.mark.parametrize("options", [
-        {}, {"api_key": "a", "access_token": "b"}, {"api_key": ""}, {"api_key": "a", "environment": "nope"},
-        {"api_key": "a", "environment": Environment.QA}, {"api_key": "a", "max_retries": -1}, {"api_key": 5},
-    ])
+    @pytest.mark.parametrize(
+        "options",
+        [
+            {},
+            {"api_key": "a", "access_token": "b"},
+            {"api_key": ""},
+            {"api_key": "a", "environment": "nope"},
+            {"api_key": "a", "environment": Environment.QA},
+            {"api_key": "a", "max_retries": -1},
+            {"api_key": 5},
+        ],
+    )
     def test_invalid_options(self, client, options):
         with pytest.raises(ConfigurationError):
             client(**options)
@@ -141,7 +149,11 @@ class TestRequests:
     async def test_amounts_are_exact_json_numbers(self, call):
         server = Server(reply())
         body = {
-            "a": Decimal("10.10"), "b": Decimal("1E+3"), "c": 5, "d": [None, True, "\u20ac"], "e": (Decimal("0.1"),),
+            "a": Decimal("10.10"),
+            "b": Decimal("1E+3"),
+            "c": 5,
+            "d": [None, True, "\u20ac"],
+            "e": (Decimal("0.1"),),
         }
         await call(server, "payments.create", body)
         assert server.requests[0].content == rb'{"a":10.10,"b":1000,"c":5,"d":[null,true,"\u20ac"],"e":[0.1]}'
@@ -212,16 +224,19 @@ class TestResponses:
         body = failed(status, "8400.1000")
         assert await call(Server(reply(200, body)), "orders.get_status", raise_on_decline=True) == body
 
-    @pytest.mark.parametrize("http_status, code, expected", [
-        (400, "5000.1001", InvalidRequestError),
-        (200, "5000.1001", InvalidRequestError),
-        (401, "5300.1000", AuthenticationError),
-        (403, "7500.1000", AuthenticationError),
-        (200, "7400.1000", APIError),
-        (500, "7000.1000", ServerError),
-        (200, "5300.1003", StillProcessingError),
-        (400, "5300.1003", StillProcessingError),
-    ])
+    @pytest.mark.parametrize(
+        "http_status, code, expected",
+        [
+            (400, "5000.1001", InvalidRequestError),
+            (200, "5000.1001", InvalidRequestError),
+            (401, "5300.1000", AuthenticationError),
+            (403, "7500.1000", AuthenticationError),
+            (200, "7400.1000", APIError),
+            (500, "7000.1000", ServerError),
+            (200, "5300.1003", StillProcessingError),
+            (400, "5300.1003", StillProcessingError),
+        ],
+    )
     async def test_errors(self, call, http_status, code, expected):
         with pytest.raises(APIError) as caught:
             await call(Server(reply(http_status, failed("error", code))), "payments.create", {})
@@ -244,9 +259,15 @@ class TestResponses:
         with pytest.raises(InvalidRequestError):
             await call(Server(reply(200, failed("ERROR", "5100.3600"))), "disputes.upload_file", "entity", {})
 
-    @pytest.mark.parametrize("body", [
-        {}, {"result": None}, {"result": {"errors": []}}, {"result": {"errors": {"code": 5}}},
-    ])
+    @pytest.mark.parametrize(
+        "body",
+        [
+            {},
+            {"result": None},
+            {"result": {"errors": []}},
+            {"result": {"errors": {"code": 5}}},
+        ],
+    )
     async def test_an_error_in_an_unknown_format(self, call, body):
         with pytest.raises(APIError) as caught:
             await call(Server(reply(404, body)), "payments.create", {})
@@ -264,10 +285,17 @@ class TestResponses:
             await call(server, "payments.create", {})
         assert len(server.requests) == 1
 
-    @pytest.mark.parametrize("response, expected", [
-        (APPROVED, True), ({"result": {"status": "authorizedOnly"}}, True), ({"result": {"status": "pending"}}, False),
-        ({"result": "approved"}, False), ({}, False), (None, False),
-    ])
+    @pytest.mark.parametrize(
+        "response, expected",
+        [
+            (APPROVED, True),
+            ({"result": {"status": "authorizedOnly"}}, True),
+            ({"result": {"status": "pending"}}, False),
+            ({"result": "approved"}, False),
+            ({}, False),
+            (None, False),
+        ],
+    )
     def test_is_approved(self, response, expected):
         assert is_approved(response) is expected
 
@@ -289,12 +317,15 @@ class TestRetries:
         assert len({(r.headers["idempotency-key"], r.content) for r in server.requests}) == 1
         assert len(server.requests) == 3
 
-    @pytest.mark.parametrize("failure", [
-        lambda: httpx.ReadTimeout("slow"),
-        lambda: httpx.RemoteProtocolError("cut"),
-        lambda: reply(500, failed("error", "7000.1000")),
-        lambda: httpx.Response(503, text="busy"),
-    ])
+    @pytest.mark.parametrize(
+        "failure",
+        [
+            lambda: httpx.ReadTimeout("slow"),
+            lambda: httpx.RemoteProtocolError("cut"),
+            lambda: reply(500, failed("error", "7000.1000")),
+            lambda: httpx.Response(503, text="busy"),
+        ],
+    )
     async def test_a_payment_with_an_unknown_outcome_is_not_repeated(self, call, failure):
         server = Server(failure())
         with pytest.raises(NuveiError):
@@ -327,7 +358,10 @@ class TestRetries:
 async def test_nothing_secret_is_logged_or_raised(call, caplog):
     caplog.set_level(logging.DEBUG, logger="nuvei")
     server = Server(
-        reply(), reply(400, failed("error", "5000.1001")), httpx.ConnectError("down"), httpx.ReadTimeout("slow"),
+        reply(),
+        reply(400, failed("error", "5000.1001")),
+        httpx.ConnectError("down"),
+        httpx.ReadTimeout("slow"),
     )
     body = {"paymentOption": {"card": {"cardNumber": CARD, "cvv": "987"}}}
     messages = []
@@ -355,13 +389,19 @@ class TestExtraBody:
         )
         assert "newField" not in self.BODY["paymentOption"]["networkToken"]
 
-    @pytest.mark.parametrize("extra, message", [
-        ({"amount": 6}, r"extra_body\.amount is already set"),
-        ({"paymentOption": {"networkToken": {"token": CARD}}}, r"paymentOption\.networkToken\.token is already set"),
-        ({"paymentOption": None}, "is already set"),
-        ({"new": 1.5}, r"body\.new is a float"),
-        (["x"], "can only add fields to an object"),
-    ])
+    @pytest.mark.parametrize(
+        "extra, message",
+        [
+            ({"amount": 6}, r"extra_body\.amount is already set"),
+            (
+                {"paymentOption": {"networkToken": {"token": CARD}}},
+                r"paymentOption\.networkToken\.token is already set",
+            ),
+            ({"paymentOption": None}, "is already set"),
+            ({"new": 1.5}, r"body\.new is a float"),
+            (["x"], "can only add fields to an object"),
+        ],
+    )
     async def test_refused(self, call, extra, message):
         with pytest.raises(ValidationError, match=message) as caught:
             await call(Server(), "payments.create", self.BODY, keywords={"extra_body": extra})
@@ -378,17 +418,25 @@ async def test_default_urls(call):
     await call(server, "payments.create", {}, url_details={"webhookUrl": None})
     success = {"successUrl": "https://a.example/ok"}
     assert [json.loads(request.content) for request in server.requests] == [
-        {"urlDetails": {"webhookUrl": "https://a.example/dmn", **success}}, {"urlDetails": {**own, **success}},
-        {"urlDetails": {**own, **success}}, {},
+        {"urlDetails": {"webhookUrl": "https://a.example/dmn", **success}},
+        {"urlDetails": {**own, **success}},
+        {"urlDetails": {**own, **success}},
+        {},
     ]
     assert own == {"webhookUrl": "https://b.example/dmn"}
 
 
-@pytest.mark.parametrize(("urls", "message"), [
-    ({"notificationUrl": "https://a.example"}, "Unknown url_details field 'notificationUrl'; use one of webhookUrl"),
-    ({"webhookUrl": " "}, "webhookUrl must be a URL or None"),
-    ("https://a.example", "must be a dict"),
-])
+@pytest.mark.parametrize(
+    ("urls", "message"),
+    [
+        (
+            {"notificationUrl": "https://a.example"},
+            "Unknown url_details field 'notificationUrl'; use one of webhookUrl",
+        ),
+        ({"webhookUrl": " "}, "webhookUrl must be a URL or None"),
+        ("https://a.example", "must be a dict"),
+    ],
+)
 def test_url_mistakes_are_refused(urls, message):
     with pytest.raises(ConfigurationError, match=message):
         NuveiV2(api_key="key", environment="test", url_details=urls)

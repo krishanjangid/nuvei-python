@@ -179,16 +179,19 @@ class TestChargeback:
     def test_retrieval_request(self):
         assert chargeback(Type="Retrieval").is_retrieval
 
-    @pytest.mark.parametrize(("text", "expected"), [
-        ("Regular", StatusCategory.REGULAR),
-        ("cancelled", StatusCategory.CANCELLED),
-        ("Canceled", StatusCategory.CANCELLED),
-        ("Duplicate", StatusCategory.DUPLICATE),
-        ("RDR-Refund", StatusCategory.RDR_REFUND),
-        ("Soft_CB", StatusCategory.SOFT_CHARGEBACK),
-        ("Something new", None),
-        ("", None),
-    ])
+    @pytest.mark.parametrize(
+        ("text", "expected"),
+        [
+            ("Regular", StatusCategory.REGULAR),
+            ("cancelled", StatusCategory.CANCELLED),
+            ("Canceled", StatusCategory.CANCELLED),
+            ("Duplicate", StatusCategory.DUPLICATE),
+            ("RDR-Refund", StatusCategory.RDR_REFUND),
+            ("Soft_CB", StatusCategory.SOFT_CHARGEBACK),
+            ("Something new", None),
+            ("", None),
+        ],
+    )
     def test_status_category(self, text, expected):
         event = chargeback(ChargebackStatusCategory=text)
         assert event.status_category is expected
@@ -249,21 +252,33 @@ class TestOtherEvents:
 
 
 class TestMalformedEvents:
-    @pytest.mark.parametrize("raw", [
-        None, 5, b"", b"[]", b"null", b"\xff", "not json", b"{}",
-        b'{"EventType": null}', b'{"EventType": ["Chargeback"]}',
-        b'{"EventType": "Chargeback"}',
-        b'{"EventType": "Chargeback", "Chargeback": []}',
-        b'{"EventType": "Chargeback", "Chargeback": {}, "TransactionDetails": "x"}',
-        b'{"EventType": "Chargeback", "Chargeback": {"Amount": NaN}}',
-        b'{"EventType": "Chargeback", "Chargeback": {"Amount": "NaN"}}',
-        b'{"EventType": "Chargeback", "Chargeback": {"Amount": true}}',
-        b'{"EventType": "Chargeback", "Chargeback": {"Status": {}}}',
-        b'{"EventType": "Pre-Chargeback Alert"}',
-        b'{"EventType": "RDR External Alert"}',
-        b'{"EventType": "Dispute API Image Callback"}',
-        b"[" * 200_000,
-    ], ids=lambda raw: repr(raw)[:60])
+    @pytest.mark.parametrize(
+        "raw",
+        [
+            None,
+            5,
+            b"",
+            b"[]",
+            b"null",
+            b"\xff",
+            "not json",
+            b"{}",
+            b'{"EventType": null}',
+            b'{"EventType": ["Chargeback"]}',
+            b'{"EventType": "Chargeback"}',
+            b'{"EventType": "Chargeback", "Chargeback": []}',
+            b'{"EventType": "Chargeback", "Chargeback": {}, "TransactionDetails": "x"}',
+            b'{"EventType": "Chargeback", "Chargeback": {"Amount": NaN}}',
+            b'{"EventType": "Chargeback", "Chargeback": {"Amount": "NaN"}}',
+            b'{"EventType": "Chargeback", "Chargeback": {"Amount": true}}',
+            b'{"EventType": "Chargeback", "Chargeback": {"Status": {}}}',
+            b'{"EventType": "Pre-Chargeback Alert"}',
+            b'{"EventType": "RDR External Alert"}',
+            b'{"EventType": "Dispute API Image Callback"}',
+            b"[" * 200_000,
+        ],
+        ids=lambda raw: repr(raw)[:60],
+    )
     def test_is_a_validation_error(self, raw):
         with pytest.raises(ValidationError):
             parse_dispute_event(raw)
@@ -276,16 +291,19 @@ class TestMalformedEvents:
 
 
 class TestReasonCodes:
-    @pytest.mark.parametrize(("reason", "scheme", "category"), [
-        ("10.4", "Visa", ReasonCategory.FRAUD),
-        ("11.2 - Declined Authorization", "Visa", ReasonCategory.AUTHORIZATION),
-        ("4837", "Mastercard", ReasonCategory.FRAUD),
-        ("4853", "Mastercard", ReasonCategory.CONSUMER),
-        ("4521", "Amex", ReasonCategory.AUTHORIZATION),
-        ("4516", "Amex", ReasonCategory.RETRIEVAL_UNANSWERED),
-        ("6014", "Amex", ReasonCategory.RETRIEVAL),
-        ("b24", "Diners/Discover", ReasonCategory.PROCESSING),
-    ])
+    @pytest.mark.parametrize(
+        ("reason", "scheme", "category"),
+        [
+            ("10.4", "Visa", ReasonCategory.FRAUD),
+            ("11.2 - Declined Authorization", "Visa", ReasonCategory.AUTHORIZATION),
+            ("4837", "Mastercard", ReasonCategory.FRAUD),
+            ("4853", "Mastercard", ReasonCategory.CONSUMER),
+            ("4521", "Amex", ReasonCategory.AUTHORIZATION),
+            ("4516", "Amex", ReasonCategory.RETRIEVAL_UNANSWERED),
+            ("6014", "Amex", ReasonCategory.RETRIEVAL),
+            ("b24", "Diners/Discover", ReasonCategory.PROCESSING),
+        ],
+    )
     def test_lookup(self, reason, scheme, category):
         found = find_reason_code(reason)
         assert found is not None
@@ -323,10 +341,17 @@ def test_a_dispute_from_event_to_outcome():
             return httpx.Response(200, json={"file": uploaded, "result": {"status": "SUCCESS"}})
         return httpx.Response(200, json={"disputeEventId": "55333abc422"})
 
-    opened = deliver({**CHARGEBACK, "Chargeback": {
-        **CHARGEBACK["Chargeback"], "DisputeId": DISPUTE_ID, "ChargebackStatusCategory": "Regular",
-        "DisputeUnifiedStatusCode": "FC",
-    }})
+    opened = deliver(
+        {
+            **CHARGEBACK,
+            "Chargeback": {
+                **CHARGEBACK["Chargeback"],
+                "DisputeId": DISPUTE_ID,
+                "ChargebackStatusCategory": "Regular",
+                "DisputeUnifiedStatusCode": "FC",
+            },
+        }
+    )
     assert isinstance(opened, ChargebackEvent)
     assert opened.status_category is StatusCategory.REGULAR
     assert opened.reason_code is not None and opened.reason_code.category is ReasonCategory.FRAUD
@@ -341,26 +366,42 @@ def test_a_dispute_from_event_to_outcome():
         assert file.upload_correlation_id == upload["file"]["correlationId"]
         assert file.image_id is not None
 
-        answer = client.disputes.respond("entity", opened.dispute_id, "REJECT", {
-            "currency": opened.currency, "notes": "Delivered and signed for", "files": [file.image_id],
-        })
+        answer = client.disputes.respond(
+            "entity",
+            opened.dispute_id,
+            "REJECT",
+            {
+                "currency": opened.currency,
+                "notes": "Delivered and signed for",
+                "files": [file.image_id],
+            },
+        )
     assert answer["disputeEventId"] == "55333abc422"
     assert [request.method for request in requests] == ["POST", "POST"]
     assert requests[1].url.raw_path.endswith(
         b"/entities/entity/disputes/FRI3dJoEHQ%2Ff8gaGUi86So4F8AQiznNgxWZFLvDJVxhBU3tq0kzakLH6wWpM%2BLlc/REJECT"
     )
     assert json.loads(requests[1].content) == {
-        "currency": "EUR", "notes": "Delivered and signed for", "files": [IMAGE_CALLBACK["Callback"]["ImageId"]],
+        "currency": "EUR",
+        "notes": "Delivered and signed for",
+        "files": [IMAGE_CALLBACK["Callback"]["ImageId"]],
     }
 
     result = deliver(ACTION_CALLBACK)
     assert isinstance(result, DisputeActionResult)
     assert (result.dispute_id, result.result) == (opened.dispute_id, "Success")
 
-    closed = deliver({**CHARGEBACK, "Chargeback": {
-        **CHARGEBACK["Chargeback"], "DisputeId": DISPUTE_ID, "ChargebackStatusCategory": "cancelled",
-        "DisputeUnifiedStatusCode": "FC-CLSD-MF",
-    }})
+    closed = deliver(
+        {
+            **CHARGEBACK,
+            "Chargeback": {
+                **CHARGEBACK["Chargeback"],
+                "DisputeId": DISPUTE_ID,
+                "ChargebackStatusCategory": "cancelled",
+                "DisputeUnifiedStatusCode": "FC-CLSD-MF",
+            },
+        }
+    )
     assert closed.dispute_id == opened.dispute_id
     assert closed.status_category is StatusCategory.CANCELLED
     assert DISPUTE_STATUSES[closed.status_code] == "First Chargeback is closed in merchant favour"

@@ -38,6 +38,9 @@ class TestGetSessionToken:
 
     def test_checksum_field_order(self):
         assert SESSION_TOKEN_CHECKSUM_FIELDS == [
-            "merchantId", "merchantSiteId", "clientRequestId",
-            "timeStamp", "secretKey",
+            "merchantId",
+            "merchantSiteId",
+            "clientRequestId",
+            "timeStamp",
+            "secretKey",
         ]

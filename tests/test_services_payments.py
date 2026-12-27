@@ -8,15 +8,22 @@ from nuvei.services.payments import PAYMENT_CHECKSUM_FIELDS
 class TestPaymentChecksumFields:
     def test_field_order(self):
         assert PAYMENT_CHECKSUM_FIELDS == [
-            "merchantId", "merchantSiteId", "clientRequestId",
-            "amount", "currency", "timeStamp", "secretKey",
+            "merchantId",
+            "merchantSiteId",
+            "clientRequestId",
+            "amount",
+            "currency",
+            "timeStamp",
+            "secretKey",
         ]
 
 
 class TestPayment:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.payments.payment(
-            sessionToken="tok", amount="10.00", currency="USD",
+            sessionToken="tok",
+            amount="10.00",
+            currency="USD",
             paymentOption={"card": {}},
         )
         endpoint, _ = mock_request.call_args[0]
@@ -24,7 +31,9 @@ class TestPayment:
 
     def test_includes_checksum(self, client, mock_request):
         client.payments.payment(
-            sessionToken="tok", amount="10.00", currency="USD",
+            sessionToken="tok",
+            amount="10.00",
+            currency="USD",
             paymentOption={"card": {}},
         )
         _, data = mock_request.call_args[0]
@@ -32,10 +41,14 @@ class TestPayment:
 
     def test_passes_all_kwargs(self, client, mock_request):
         client.payments.payment(
-            sessionToken="tok", amount="10.00", currency="USD",
+            sessionToken="tok",
+            amount="10.00",
+            currency="USD",
             transactionType="Sale",
             paymentOption={"card": {"cardNumber": "4111111111111111"}},
-            userTokenId="user_1", isRebilling="0", fieldNuveiAddsLater={"nested": ["x"]},
+            userTokenId="user_1",
+            isRebilling="0",
+            fieldNuveiAddsLater={"nested": ["x"]},
         )
         _, data = mock_request.call_args[0]
         assert data["transactionType"] == "Sale"
@@ -47,7 +60,9 @@ class TestPayment:
 class TestPaymentCC:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.payments.payment_cc(
-            sessionToken="tok", amount="5.00", currency="EUR",
+            sessionToken="tok",
+            amount="5.00",
+            currency="EUR",
         )
         endpoint, _ = mock_request.call_args[0]
         assert endpoint == "paymentCC"
@@ -56,7 +71,9 @@ class TestPaymentCC:
 class TestPaymentAPM:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.payments.payment_apm(
-            sessionToken="tok", amount="5.00", currency="EUR",
+            sessionToken="tok",
+            amount="5.00",
+            currency="EUR",
             paymentMethod="apmgw_Neteller",
         )
         endpoint, _ = mock_request.call_args[0]
@@ -66,7 +83,9 @@ class TestPaymentAPM:
 class TestInitPayment:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.payments.init_payment(
-            sessionToken="tok", amount="10.00", currency="USD",
+            sessionToken="tok",
+            amount="10.00",
+            currency="USD",
             paymentOption={"card": {}},
         )
         endpoint, _ = mock_request.call_args[0]
@@ -74,7 +93,9 @@ class TestInitPayment:
 
     def test_includes_checksum(self, client, mock_request):
         client.payments.init_payment(
-            sessionToken="tok", amount="10.00", currency="USD",
+            sessionToken="tok",
+            amount="10.00",
+            currency="USD",
             paymentOption={"card": {}},
         )
         _, data = mock_request.call_args[0]
@@ -98,9 +119,12 @@ class TestGetPaymentStatus:
 class TestAccountCapture:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.payments.account_capture(
-            sessionToken="tok", userTokenId="u1",
+            sessionToken="tok",
+            userTokenId="u1",
             paymentMethod="apmgw_Neteller",
-            currencyCode="USD", countryCode="US", amount="100",
+            currencyCode="USD",
+            countryCode="US",
+            amount="100",
         )
         endpoint, _ = mock_request.call_args[0]
         assert endpoint == "accountCapture"
@@ -109,7 +133,8 @@ class TestAccountCapture:
 class TestGetMcpRates:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.payments.get_mcp_rates(
-            sessionToken="tok", fromCurrency="USD",
+            sessionToken="tok",
+            fromCurrency="USD",
         )
         endpoint, _ = mock_request.call_args[0]
         assert endpoint == "getMcpRates"
@@ -118,8 +143,10 @@ class TestGetMcpRates:
 class TestGetDccDetails:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.payments.get_dcc_details(
-            sessionToken="tok", clientUniqueId="cu",
-            originalAmount="100", originalCurrency="USD",
+            sessionToken="tok",
+            clientUniqueId="cu",
+            originalAmount="100",
+            originalCurrency="USD",
         )
         endpoint, _ = mock_request.call_args[0]
         assert endpoint == "getDccDetails"

@@ -73,9 +73,7 @@ def verify_webhook(
         # Nuvei sends spaces in productId as "+", which some frameworks leave undecoded.
         candidates.append([*values[:-1], product_id.replace("+", " ")])
 
-    is_valid = any(
-        _digest_matches(received, [merchant_secret_key, *candidate], algorithm) for candidate in candidates
-    )
+    is_valid = any(_digest_matches(received, [merchant_secret_key, *candidate], algorithm) for candidate in candidates)
     return _result(is_valid, received, "advanceResponseChecksum", raise_on_failure)
 
 

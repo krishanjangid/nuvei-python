@@ -91,10 +91,18 @@ def test_reading_a_webhook():
     assert get_status({"result": {"status": "updated"}}) == "updated"
 
 
-@pytest.mark.parametrize(("sent", "status"), [
-    ("AUTHORIZEDONLY", "authorizedOnly"), ("authorizedOnly", "authorizedOnly"), ("SUCCESS", "success"),
-    ("actionrequired", "actionRequired"), ("somethingNew", "somethingNew"), (None, ""), (5, ""),
-])
+@pytest.mark.parametrize(
+    ("sent", "status"),
+    [
+        ("AUTHORIZEDONLY", "authorizedOnly"),
+        ("authorizedOnly", "authorizedOnly"),
+        ("SUCCESS", "success"),
+        ("actionrequired", "actionRequired"),
+        ("somethingNew", "somethingNew"),
+        (None, ""),
+        (5, ""),
+    ],
+)
 def test_status_spelling(sent, status):
     assert get_status({"result": {"status": sent}}) == status
 

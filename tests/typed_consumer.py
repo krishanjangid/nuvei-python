@@ -41,7 +41,9 @@ def pay(client: Nuvei, token: str) -> str:
 
 def refund(client: Nuvei, payment: PaymentResponse) -> None:
     request: RefundTransactionRequest = {
-        "clientUniqueId": "refund-1", "amount": "10.00", "currency": "USD",
+        "clientUniqueId": "refund-1",
+        "amount": "10.00",
+        "currency": "USD",
         "relatedTransactionId": payment["transactionId"],
     }
     client.financial.refund_transaction(**request)

@@ -9,32 +9,68 @@ from typing import Any
 from .._endpoint import NOTIFICATION_URL, Endpoint, ResultT, Service
 
 SETTLE_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId", "clientUniqueId",
-    "amount", "currency", "relatedTransactionId", "authCode",
-    "descriptorMerchantName", "descriptorMerchantPhone", "comment",
-    "urlDetails", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "clientUniqueId",
+    "amount",
+    "currency",
+    "relatedTransactionId",
+    "authCode",
+    "descriptorMerchantName",
+    "descriptorMerchantPhone",
+    "comment",
+    "urlDetails",
+    "timeStamp",
+    "secretKey",
 ]
 
 REFUND_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId", "clientUniqueId",
-    "amount", "currency", "relatedTransactionId", "authCode",
-    "comment", "urlDetails", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "clientUniqueId",
+    "amount",
+    "currency",
+    "relatedTransactionId",
+    "authCode",
+    "comment",
+    "urlDetails",
+    "timeStamp",
+    "secretKey",
 ]
 
 VOID_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId", "clientUniqueId",
-    "amount", "currency", "relatedTransactionId", "authCode",
-    "comment", "urlDetails", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "clientUniqueId",
+    "amount",
+    "currency",
+    "relatedTransactionId",
+    "authCode",
+    "comment",
+    "urlDetails",
+    "timeStamp",
+    "secretKey",
 ]
 
 PAYOUT_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId",
-    "amount", "currency", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "amount",
+    "currency",
+    "timeStamp",
+    "secretKey",
 ]
 
 PAYOUT_STATUS_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId",
-    "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "timeStamp",
+    "secretKey",
 ]
 
 SETTLE_TRANSACTION = Endpoint("settleTransaction", SETTLE_CHECKSUM_FIELDS, urls=NOTIFICATION_URL)

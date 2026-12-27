@@ -206,11 +206,14 @@ class TestVerifySubscriptionWebhook:
     )
     CHECKSUM = hashlib.sha256((SIGNED + SECRET).encode()).hexdigest()
 
-    @pytest.mark.parametrize("body", [
-        f"{BODY}&responsechecksum={CHECKSUM}",
-        f"responsechecksum={CHECKSUM.upper()}&{BODY}",
-        f"{BODY}&responsechecksum={CHECKSUM}".encode(),
-    ])
+    @pytest.mark.parametrize(
+        "body",
+        [
+            f"{BODY}&responsechecksum={CHECKSUM}",
+            f"responsechecksum={CHECKSUM.upper()}&{BODY}",
+            f"{BODY}&responsechecksum={CHECKSUM}".encode(),
+        ],
+    )
     def test_valid(self, body):
         assert verify_subscription_webhook(body, SECRET) is True
         assert verify_subscription_webhook(body, "other") is False
@@ -220,13 +223,22 @@ class TestVerifySubscriptionWebhook:
         checksum = hashlib.md5((self.SIGNED + SECRET).encode()).hexdigest()
         assert verify_subscription_webhook(f"{self.BODY}&responsechecksum={checksum}", SECRET, algorithm="md5") is True
 
-    @pytest.mark.parametrize("body", [
-        f"{BODY.replace('ACTIVE', 'INACTIVE')}&responsechecksum={CHECKSUM}",
-        f"{BODY}&extra=1&responsechecksum={CHECKSUM}",
-        f"{BODY}&responsechecksum={CHECKSUM}&responsechecksum={CHECKSUM}",
-        f"{BODY}&checksum={CHECKSUM}",
-        BODY, "", b"\xff", "a=%FF&responsechecksum=" + CHECKSUM, None, 5, {"responsechecksum": CHECKSUM},
-    ])
+    @pytest.mark.parametrize(
+        "body",
+        [
+            f"{BODY.replace('ACTIVE', 'INACTIVE')}&responsechecksum={CHECKSUM}",
+            f"{BODY}&extra=1&responsechecksum={CHECKSUM}",
+            f"{BODY}&responsechecksum={CHECKSUM}&responsechecksum={CHECKSUM}",
+            f"{BODY}&checksum={CHECKSUM}",
+            BODY,
+            "",
+            b"\xff",
+            "a=%FF&responsechecksum=" + CHECKSUM,
+            None,
+            5,
+            {"responsechecksum": CHECKSUM},
+        ],
+    )
     def test_refused(self, body):
         assert verify_subscription_webhook(body, SECRET) is False
 
@@ -258,22 +270,36 @@ class TestVerifyWithdrawalWebhook:
     )
     CHECKSUM = hashlib.sha256((SIGNED + SECRET).encode()).hexdigest()
 
-    @pytest.mark.parametrize("body", [
-        f"{BODY}&checksum={CHECKSUM}", f"checksum={CHECKSUM.upper()}&{BODY}", f"{BODY}&checksum={CHECKSUM}".encode(),
-    ])
+    @pytest.mark.parametrize(
+        "body",
+        [
+            f"{BODY}&checksum={CHECKSUM}",
+            f"checksum={CHECKSUM.upper()}&{BODY}",
+            f"{BODY}&checksum={CHECKSUM}".encode(),
+        ],
+    )
     def test_valid(self, body):
         assert verify_withdrawal_webhook(body, SECRET) is True
         assert verify_withdrawal_webhook(body, "other") is False
 
-    @pytest.mark.parametrize("body", [
-        f"{BODY.replace('Approved', 'Declined')}&checksum={CHECKSUM}",
-        f"{BODY.replace('message=&', '')}&checksum={CHECKSUM}",
-        f"{BODY}&extra=1&checksum={CHECKSUM}",
-        f"amount=10.00&{BODY.replace('&amount=10.00', '')}&checksum={CHECKSUM}",
-        f"{BODY}&checksum={CHECKSUM}&checksum={CHECKSUM}",
-        BODY, "", b"\xff", "a=%FF&checksum=" + CHECKSUM, "a=\ud800&checksum=" + CHECKSUM,
-        None, 5, {"checksum": CHECKSUM},
-    ])
+    @pytest.mark.parametrize(
+        "body",
+        [
+            f"{BODY.replace('Approved', 'Declined')}&checksum={CHECKSUM}",
+            f"{BODY.replace('message=&', '')}&checksum={CHECKSUM}",
+            f"{BODY}&extra=1&checksum={CHECKSUM}",
+            f"amount=10.00&{BODY.replace('&amount=10.00', '')}&checksum={CHECKSUM}",
+            f"{BODY}&checksum={CHECKSUM}&checksum={CHECKSUM}",
+            BODY,
+            "",
+            b"\xff",
+            "a=%FF&checksum=" + CHECKSUM,
+            "a=\ud800&checksum=" + CHECKSUM,
+            None,
+            5,
+            {"checksum": CHECKSUM},
+        ],
+    )
     def test_refused(self, body):
         assert verify_withdrawal_webhook(body, SECRET) is False
 

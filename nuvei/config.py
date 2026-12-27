@@ -67,9 +67,7 @@ class ServerConfig:
 
     __slots__ = ("environment", "base_url")
 
-    def __init__(
-        self, environment: str | Environment = Environment.PRODUCTION, *, base_url: str | None = None
-    ) -> None:
+    def __init__(self, environment: str | Environment = Environment.PRODUCTION, *, base_url: str | None = None) -> None:
         try:
             self.environment = Environment(environment.lower())
         except (AttributeError, ValueError):

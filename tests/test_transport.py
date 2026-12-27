@@ -21,9 +21,21 @@ CREDENTIALS = ("mid", "sid", "secret", "test")
 
 # Written by hand so that a wrong flag in the SDK fails here.
 LOOKUPS = {
-    "getPaymentStatus", "getMcpRates", "getDccDetails", "getPayoutStatus", "getOrderDetails", "getCardDetails",
-    "getUserDetails", "getUserUPOs", "getMerchantPaymentMethods", "getPlansList", "getSubscriptionsList",
-    "getSubscriptionPlans", "getAccountDetails", "getTransactionDetails", "getRegisteredGooglePayDomains",
+    "getPaymentStatus",
+    "getMcpRates",
+    "getDccDetails",
+    "getPayoutStatus",
+    "getOrderDetails",
+    "getCardDetails",
+    "getUserDetails",
+    "getUserUPOs",
+    "getMerchantPaymentMethods",
+    "getPlansList",
+    "getSubscriptionsList",
+    "getSubscriptionPlans",
+    "getAccountDetails",
+    "getTransactionDetails",
+    "getRegisteredGooglePayDomains",
     "getClientInfo",
 }
 
@@ -164,8 +176,17 @@ def test_base_url_replaces_the_host(base_url):
 
 @pytest.mark.parametrize(
     "base_url",
-    ["http://secure.safecharge.com", "secure.safecharge.com", "ftp://x.com", "", "https://", "https://u:p@x.com",
-     "https://x.com?a=1", "http://[bad", 5],
+    [
+        "http://secure.safecharge.com",
+        "secure.safecharge.com",
+        "ftp://x.com",
+        "",
+        "https://",
+        "https://u:p@x.com",
+        "https://x.com?a=1",
+        "http://[bad",
+        5,
+    ],
 )
 def test_unsafe_base_url_is_rejected(base_url):
     with pytest.raises(ConfigurationError, match="base_url"):

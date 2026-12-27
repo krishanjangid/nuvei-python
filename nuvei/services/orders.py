@@ -7,13 +7,21 @@ from typing import Any
 from .._endpoint import ALL_URLS, Endpoint, ResultT, Service
 
 ORDER_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId",
-    "amount", "currency", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "amount",
+    "currency",
+    "timeStamp",
+    "secretKey",
 ]
 
 ORDER_DETAILS_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId",
-    "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "timeStamp",
+    "secretKey",
 ]
 
 OPEN_ORDER = Endpoint("openOrder", ORDER_CHECKSUM_FIELDS, urls=ALL_URLS)

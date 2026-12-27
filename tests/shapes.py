@@ -8,7 +8,11 @@ from typing import Any
 from nuvei import types
 
 SCALARS: dict[str, tuple[type, ...]] = {
-    "str": (str,), "int": (int,), "bool": (bool,), "Amount": (str, Decimal), "Any": (object,),
+    "str": (str,),
+    "int": (int,),
+    "bool": (bool,),
+    "Amount": (str, Decimal),
+    "Any": (object,),
     "dict[str, Any]": (dict,),
 }
 
