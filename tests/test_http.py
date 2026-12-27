@@ -5,7 +5,6 @@ from __future__ import annotations
 import hashlib
 import inspect
 import json
-from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -235,7 +234,7 @@ CIRCULAR: list[Any] = []
 CIRCULAR.append(CIRCULAR)
 
 
-@pytest.mark.parametrize("value", [Decimal("10.00"), CIRCULAR], ids=["type-error", "value-error"])
+@pytest.mark.parametrize("value", [object(), CIRCULAR], ids=["type-error", "value-error"])
 async def test_data_that_is_not_json_raises_validation_error(call, http, value):
     with pytest.raises(ValidationError):
         await call("users", "get_user_details", userTokenId="u1", extra=value)
