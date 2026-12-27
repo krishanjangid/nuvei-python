@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 ### Added
 
 - `InvalidResponseError`, a `TransportError` with `http_status` and `body_excerpt`
+- `payments.get_transaction_details`, `payments.p2p_payment`, `disputes.pre_dispute_decision`, and `google_pay` with `register_domains`, `unregister_domains` and `get_registered_domains`
 - `ConnectError` (not sent) and `UnknownOutcomeError` (may have been processed), both kinds of `TransportError`
 - `ServerError` for an HTTP 5xx without a Nuvei error; it is both an `UnknownOutcomeError` and an `APIError`
 - `SessionExpiredError` and `InvalidRequestError`, both kinds of `APIError`, and `APIError.http_status`

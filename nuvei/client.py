@@ -35,7 +35,9 @@ from .exceptions import (
 from .services.advanced_apm import AdvancedAPMService
 from .services.authentication import AuthenticationService
 from .services.card_operations import CardOperationsService
+from .services.disputes import DisputeService
 from .services.financial import FinancialService
+from .services.google_pay import GooglePayService
 from .services.orders import OrderService
 from .services.payments import PaymentService
 from .services.subscriptions import SubscriptionService
@@ -113,12 +115,23 @@ def _err_code(body: dict[str, Any]) -> int:
         return -1
 
 
+def _transaction_status(body: dict[str, Any]) -> str:
+    """Return the transaction status in upper case, or ``""``.
+
+    /p2pPayment calls it ``operationStatus``; /getTransactionDetails nests it and writes "Approved".
+    """
+    details = body.get("transactionDetails")
+    nested = details.get("transactionStatus") if isinstance(details, dict) else None
+    status = body.get("transactionStatus") or body.get("operationStatus") or nested
+    return status.upper() if isinstance(status, str) else ""
+
+
 def is_approved(response: dict[str, Any]) -> bool:
     """Return whether *response* reports an approved transaction.
 
-    Anything else, such as ``REDIRECT`` or ``PENDING``, is not a final decline.
+    ``False`` does not mean declined: the status can also be ``REDIRECT`` or ``PENDING``.
     """
-    return response.get("transactionStatus") == "APPROVED"
+    return _transaction_status(response) == "APPROVED"
 
 
 class _ClientBase:
@@ -297,10 +310,11 @@ class _ClientBase:
 
     def _check_decline(self, endpoint: Endpoint, body: dict[str, Any]) -> dict[str, Any]:
         """Raise ``DeclinedError`` if asked to. A lookup that finds a decline did not itself fail."""
-        status = body.get("transactionStatus")
+        status = _transaction_status(body)
         if self.raise_on_decline and not endpoint.read_only and status in ("DECLINED", "ERROR"):
             reason = body.get("gwErrorReason") or "no reason given"
-            raise DeclinedError(f"{endpoint.name}: transaction {status}: {reason}", response_body=body)
+            message = f"{endpoint.name}: transaction {status}: {reason}"
+            raise DeclinedError(message, transaction_status=status, response_body=body)
         return body
 
 
@@ -335,6 +349,8 @@ class Nuvei(_ClientBase):
         self.subscriptions = SubscriptionService(self)
         self.orders = OrderService(self)
         self.advanced_apm = AdvancedAPMService(self)
+        self.google_pay = GooglePayService(self)
+        self.disputes = DisputeService(self)
 
     # -- convenience shortcuts --
 
@@ -423,6 +439,8 @@ class AsyncNuvei(_ClientBase):
         self.subscriptions = SubscriptionService(self)
         self.orders = OrderService(self)
         self.advanced_apm = AdvancedAPMService(self)
+        self.google_pay = GooglePayService(self)
+        self.disputes = DisputeService(self)
 
     async def get_session_token(self, **kwargs: Any) -> dict[str, Any]:
         result = await self.authentication.get_session_token(**kwargs)

@@ -74,6 +74,7 @@ def build_checksum_string(
     For each field in *fields*, the value is taken from *data* first,
     then from *self_data* (merchant-level defaults), falling back to ``""``.
     The special key ``"secretKey"`` is resolved to *merchant_secret_key*.
+    ``"a.b"`` means the value of ``b`` inside ``a``.
     For ``"urlDetails"``, only the ``notificationUrl`` sub-field is used.
     For ``"billingAddress"``, sub-fields are concatenated in Nuvei's prescribed order.
     """
@@ -85,7 +86,10 @@ def build_checksum_string(
             parts.append(merchant_secret_key)
             continue
 
-        value = data.get(field, self_data.get(field, ""))
+        parent, _, child = field.partition(".")
+        value = data.get(parent, self_data.get(parent, ""))
+        if child:
+            value = value.get(child) if isinstance(value, dict) else None
 
         if field == "urlDetails" and isinstance(value, dict):
             value = value.get("notificationUrl", "")

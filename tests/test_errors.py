@@ -141,6 +141,13 @@ async def test_raise_on_decline(make_call, http, status):
     assert error.response_body == body
 
 
+async def test_raise_on_decline_reads_the_p2p_result(make_call, http):
+    http.post("p2pPayment.do").respond(json={"status": "SUCCESS", "errCode": 0, "operationStatus": "DECLINED"})
+
+    with pytest.raises(DeclinedError, match="no reason given"):
+        await make_call(raise_on_decline=True)("payments", "p2p_payment", **MONEY)
+
+
 @pytest.mark.parametrize("status", ["APPROVED", "PENDING", "REDIRECT", None])
 async def test_raise_on_decline_lets_other_results_through(make_call, http, status):
     body = {"status": "SUCCESS", "errCode": 0, "transactionStatus": status}
@@ -158,7 +165,15 @@ async def test_raise_on_decline_does_not_apply_to_lookups(make_call, http):
 
 @pytest.mark.parametrize(
     ("response", "approved"),
-    [({"transactionStatus": "APPROVED"}, True), ({"transactionStatus": "DECLINED"}, False), ({}, False)],
+    [
+        ({"transactionStatus": "APPROVED"}, True),
+        ({"operationStatus": "APPROVED"}, True),
+        ({"transactionDetails": {"transactionStatus": "Approved"}}, True),
+        ({"transactionStatus": "DECLINED"}, False),
+        ({"transactionStatus": "PENDING", "transactionDetails": {"transactionStatus": "Approved"}}, False),
+        ({"transactionDetails": None, "transactionStatus": 1}, False),
+        ({}, False),
+    ],
 )
 def test_is_approved(response, approved):
     assert is_approved(response) is approved

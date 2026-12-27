@@ -112,7 +112,7 @@ Access API endpoints through organized service namespaces:
 |---------|----------|-----------|
 | **Authentication** | `client.authentication` | `get_session_token` |
 | **Orders** | `client.orders` | `open_order`, `update_order`, `get_order_details` |
-| **Payments** | `client.payments` | `payment`, `payment_cc`, `payment_apm`, `init_payment`, `get_payment_status`, `account_capture`, `get_mcp_rates`, `get_dcc_details` |
+| **Payments** | `client.payments` | `payment`, `payment_cc`, `payment_apm`, `init_payment`, `get_payment_status`, `get_transaction_details`, `p2p_payment`, `account_capture`, `get_mcp_rates`, `get_dcc_details` |
 | **Financial** | `client.financial` | `settle_transaction`, `refund_transaction`, `void_transaction`, `payout`, `get_payout_status` |
 | **3D Secure** | `client.three_d_secure` | `authorize3d`, `verify3d`, `dynamic3d` |
 | **Card Operations** | `client.card_operations` | `card_tokenization`, `get_card_details` |
@@ -120,13 +120,14 @@ Access API endpoints through organized service namespaces:
 | **UPOs** | `client.user_payment_options` | `add_upo_credit_card`, `add_upo_credit_card_by_temp_token`, `add_upo_credit_card_by_token`, `add_upo_apm`, `edit_upo_cc`, `edit_upo_apm`, `get_user_upos`, `delete_upo`, `suspend_upo`, `enable_upo`, `get_merchant_payment_methods` |
 | **Subscriptions** | `client.subscriptions` | `create_plan`, `edit_plan`, `get_plans_list`, `create_subscription`, `edit_subscription`, `cancel_subscription`, `get_subscriptions_list`, `get_subscription_plans` |
 | **Advanced APM** | `client.advanced_apm` | `add_bank_account`, `enroll_account`, `fund_account`, `get_account_details`, `get_document_url` |
+| **Google Pay** | `client.google_pay` | `register_domains`, `unregister_domains`, `get_registered_domains` |
+| **Disputes** | `client.disputes` | `pre_dispute_decision` |
 
 ### Not Covered Yet
 
 The main gaps are below. [docs/coverage.md](https://github.com/krishanjangid/nuvei-python/blob/main/docs/coverage.md) lists every method and page in Nuvei's documentation with its status.
 
-- `getTransactionDetails`, `p2pPayment`, `preDisputeDecision`
-- Google Pay domain registration and `googlePayMerchantInfoJwt`
+- `googlePayMerchantInfoJwt`
 - The withdrawal API (`/ppp/api/withdrawal/`)
 - Verification of Control Panel event and withdrawal webhooks
 - REST 2.0
@@ -572,6 +573,18 @@ except APIError as e:
 ```
 
 > **Important**: Catch `UnknownOutcomeError` before `APIError`. An HTTP 5xx raises `ServerError`, which is both.
+
+To find out what happened, look the payment up by the `clientUniqueId` you sent:
+
+```python
+from nuvei import is_approved
+
+details = client.payments.get_transaction_details(clientUniqueId="order-1001")
+if is_approved(details):
+    ...  # the payment went through; do not send it again
+```
+
+If Nuvei has no such transaction, this raises `APIError` with `err_code` 9146. Soon after a timeout that can also mean the payment is still being processed, so check again before you charge the customer a second time.
 
 `SessionExpiredError` and `InvalidRequestError` are kinds of `APIError`. `ConnectError` and `UnknownOutcomeError` are kinds of `TransportError`. Every SDK exception is a `NuveiError`.
 
