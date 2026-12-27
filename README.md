@@ -120,14 +120,13 @@ Access API endpoints through organized service namespaces:
 | **UPOs** | `client.user_payment_options` | `add_upo_credit_card`, `add_upo_credit_card_by_temp_token`, `add_upo_credit_card_by_token`, `add_upo_apm`, `edit_upo_cc`, `edit_upo_apm`, `get_user_upos`, `delete_upo`, `suspend_upo`, `enable_upo`, `get_merchant_payment_methods` |
 | **Subscriptions** | `client.subscriptions` | `create_plan`, `edit_plan`, `get_plans_list`, `create_subscription`, `edit_subscription`, `cancel_subscription`, `get_subscriptions_list`, `get_subscription_plans` |
 | **Advanced APM** | `client.advanced_apm` | `add_bank_account`, `enroll_account`, `fund_account`, `get_account_details`, `get_document_url` |
-| **Google Pay** | `client.google_pay` | `register_domains`, `unregister_domains`, `get_registered_domains` |
+| **Google Pay** | `client.google_pay` | `register_domains`, `unregister_domains`, `get_registered_domains`, `get_merchant_info` |
 | **Disputes** | `client.disputes` | `pre_dispute_decision` |
 
 ### Not Covered Yet
 
 The main gaps are below. [docs/coverage.md](https://github.com/krishanjangid/nuvei-python/blob/main/docs/coverage.md) lists every method and page in Nuvei's documentation with its status.
 
-- `googlePayMerchantInfoJwt`
 - The withdrawal API (`/ppp/api/withdrawal/`)
 - Verification of withdrawal webhooks
 - REST 2.0
@@ -493,6 +492,16 @@ payment = client.payments.payment(**order, transactionType="Sale", paymentOption
 - **Saving the card**: add `userTokenId`, and Nuvei returns a `userPaymentOptionId`.
 - **Your own decryption**: send `cardNumber`, `expirationMonth`, `expirationYear`, `brand` and `last4Digits` in `card`, and put `cryptogram` and the optional `eciProvider` in `externalToken` instead of `mobileToken`. Apple Pay also needs `deviceDetails.deviceManufacturerIdentifier`.
 
+Google Pay needs `merchantInfo` in its `PaymentDataRequest`. If you registered your domains with Nuvei, get it for each payment and send it to your frontend with the session token:
+
+```python
+session_token = client.get_session_token()["sessionToken"]
+merchant_info = client.google_pay.get_merchant_info(
+    merchantOrigin="shop.example.com",  # a registered domain, without https://
+    sessionToken=session_token,
+)["merchantInfo"]
+```
+
 Treat the token as card data: don't log or store it. Nuvei's guides: [Apple Pay](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-rest-api/), [Google Pay](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-integration-3ds/).
 
 ### Additional Fields
@@ -592,6 +601,55 @@ client = Nuvei(
 - `max_retries` applies only to lookups such as `get_payment_status` and `get_user_upos`, after a failed connection, a timeout or an HTTP 5xx. Calls that move money or create something are never repeated, whatever you set.
 - `http_client` takes your own `httpx.Client` (or `httpx.AsyncClient`), for example to use a proxy. Its timeout applies unless you also pass `timeout`. You close it yourself.
 - `base_url` replaces the host, for example to reach a local mock server. It must use `https`, except on `localhost`.
+
+### Callback URLs
+
+Set the URLs once on the client, for example from your environment, and it sends them with every request that takes `urlDetails`:
+
+```python
+import os
+
+client = Nuvei(
+    ...,
+    url_details={
+        "notificationUrl": os.environ.get("NUVEI_WEBHOOK_URL"),  # None is skipped
+        "successUrl": "https://shop.example.com/success",
+        "failureUrl": "https://shop.example.com/failure",
+    },
+)
+```
+
+- The fields are `successUrl`, `failureUrl`, `pendingUrl`, `backUrl` and `notificationUrl`. Settle, refund, void, payout, `enroll_account` and `fund_account` send only `notificationUrl`.
+- `urlDetails` in a request replaces the same fields for that request.
+- If you set none, Nuvei uses the URL in your Control Panel. Webhooks for Control Panel events, such as chargebacks, are set up there and not in a request.
+- 3D Secure has its own URLs, `methodNotificationUrl` and `notificationURL`. Pass them with the payment, as in Flow 3.
+
+### Testing Webhooks Locally
+
+Nuvei can't reach `localhost`. To receive real sandbox webhooks, open a tunnel to the port your app runs on, with either of these:
+
+| Tool | Command | Setup |
+|------|---------|-------|
+| [Cloudflare Quick Tunnels](https://try.cloudflare.com/) | `cloudflared tunnel --url http://localhost:8000` | Install `cloudflared`. No account needed |
+| [ngrok](https://ngrok.com/) | `ngrok http 8000` | Install `ngrok` and add the authtoken from your account |
+
+Use the `https://` address it prints, plus the path of your webhook handler, as `notificationUrl`. Use tunnels only for testing, with sandbox keys.
+
+To test your handler without Nuvei, sign a webhook yourself with a made-up secret and post it as a form:
+
+```python
+from nuvei import calculate_checksum
+
+webhook = {  # in the order Nuvei signs them
+    "totalAmount": "49.99",
+    "currency": "USD",
+    "responseTimeStamp": "2026-12-27.12:00:00",
+    "PPP_TransactionID": "1001",
+    "Status": "APPROVED",
+    "productId": "NA",
+}
+webhook["advanceResponseChecksum"] = calculate_checksum(["test_secret", *webhook.values()])
+```
 
 ### Context Manager
 

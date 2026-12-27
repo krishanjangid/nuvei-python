@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .._endpoint import Endpoint, ResultT, Service
+from .._endpoint import ALL_URLS, Endpoint, ResultT, Service
 
 ORDER_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "clientRequestId",
@@ -16,7 +16,7 @@ ORDER_DETAILS_CHECKSUM_FIELDS = [
     "timeStamp", "secretKey",
 ]
 
-OPEN_ORDER = Endpoint("openOrder", ORDER_CHECKSUM_FIELDS)
+OPEN_ORDER = Endpoint("openOrder", ORDER_CHECKSUM_FIELDS, urls=ALL_URLS)
 UPDATE_ORDER = Endpoint("updateOrder", ORDER_CHECKSUM_FIELDS)
 GET_ORDER_DETAILS = Endpoint("getOrderDetails", ORDER_DETAILS_CHECKSUM_FIELDS, read_only=True)
 

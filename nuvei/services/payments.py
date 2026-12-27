@@ -6,19 +6,19 @@ from __future__ import annotations
 
 from typing import Any
 
-from .._endpoint import Endpoint, ResultT, Service
+from .._endpoint import ALL_URLS, Endpoint, ResultT, Service
 
 PAYMENT_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "clientRequestId",
     "amount", "currency", "timeStamp", "secretKey",
 ]
 
-PAYMENT = Endpoint("payment", PAYMENT_CHECKSUM_FIELDS)
+PAYMENT = Endpoint("payment", PAYMENT_CHECKSUM_FIELDS, urls=ALL_URLS)
 PAYMENT_CC = Endpoint("paymentCC", PAYMENT_CHECKSUM_FIELDS)
 PAYMENT_APM = Endpoint("paymentAPM", PAYMENT_CHECKSUM_FIELDS)
-INIT_PAYMENT = Endpoint("initPayment", PAYMENT_CHECKSUM_FIELDS)
+INIT_PAYMENT = Endpoint("initPayment", PAYMENT_CHECKSUM_FIELDS, urls=ALL_URLS)
 GET_PAYMENT_STATUS = Endpoint("getPaymentStatus", read_only=True)
-ACCOUNT_CAPTURE = Endpoint("accountCapture")
+ACCOUNT_CAPTURE = Endpoint("accountCapture", urls=ALL_URLS)
 GET_MCP_RATES = Endpoint("getMcpRates", read_only=True)
 GET_DCC_DETAILS = Endpoint("getDccDetails", read_only=True)
 
@@ -27,7 +27,7 @@ GET_TRANSACTION_DETAILS = Endpoint("getTransactionDetails", [
 ], read_only=True)
 P2P_PAYMENT = Endpoint("p2pPayment", [
     "merchantId", "merchantSiteId", "clientRequestId", "amount", "currency", "timeStamp", "secretKey",
-])
+], urls=ALL_URLS)
 
 
 class PaymentService(Service[ResultT]):

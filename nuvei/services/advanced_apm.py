@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from .._endpoint import Endpoint, ResultT, Service
+from .._endpoint import NOTIFICATION_URL, Endpoint, ResultT, Service
 
 ADD_BANK_ACCOUNT = Endpoint("addBankAccount")
-ENROLL_ACCOUNT = Endpoint("enrollAccount")
-FUND_ACCOUNT = Endpoint("fundAccount")
+ENROLL_ACCOUNT = Endpoint("enrollAccount", urls=NOTIFICATION_URL)
+FUND_ACCOUNT = Endpoint("fundAccount", urls=NOTIFICATION_URL)
 GET_ACCOUNT_DETAILS = Endpoint("getAccountDetails", read_only=True)
 GET_DOCUMENT_URL = Endpoint("getDocumentUrl")
 
