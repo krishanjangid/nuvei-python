@@ -1,5 +1,7 @@
 """**Beta.** Client for Nuvei's REST 2.0 API, which Nuvei also labels Beta. It can change in a minor release.
 
+Please report problems at https://github.com/krishanjangid/nuvei-python/issues
+
 Request and response types are in ``nuvei.v2.types``, one module per API.
 """
 

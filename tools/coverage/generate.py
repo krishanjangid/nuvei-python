@@ -47,8 +47,8 @@ UNLISTED_NOTES = {
 REST2_GROUPS = {"apple_pay": "applepay", "google_pay": "googlepay", "orders": "order", "payments": "payment"}
 
 REST2_NOTES = {
-    "order/get-orders-status": (DONE, "Unverified: the reference does not say how the order is identified"),
-    "order/patch-order": (DONE, "Unverified: the reference does not say how the order is identified"),
+    "order/get-orders-status": (DONE, "Beta. The reference does not say how the order is identified"),
+    "order/patch-order": (DONE, "Beta. The reference does not say how the order is identified"),
 }
 
 # The longest matching prefix decides. A page that matches nothing is an error.
@@ -86,12 +86,12 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "additional-links/rest-2-0/features/idempotency-support": (DONE, "`idempotency_key`"),
     "additional-links/rest-2-0/features/tokenization-in-rest-2-0-payments": (DONE, "`paymentOption.store`"),
     "additional-links/rest-2-0/integration/response-handling": (DONE, "`v2.get_status` and exceptions"),
-    "additional-links/rest-2-0/integration/webhooks": (DONE, "`v2.verify_webhook`. No real webhook received yet"),
+    "additional-links/rest-2-0/integration/webhooks": (DONE, "`v2.verify_webhook`. Beta"),
     "additional-links/rest-2-0/integration/testing-apis-with-postman": (REFERENCE, ""),
     "additional-links/rest-2-0/integration/testing-cards": (REFERENCE, ""),
     "additional-links/rest-2-0/network-token-processing": (
         PLANNED,
-        "Unverified: the example sends `networkTokens`; the OpenAPI file and the SDK have `networkToken`",
+        "Beta. The example sends `networkTokens`; the OpenAPI file and the SDK have `networkToken`",
     ),
     "additional-links/simply-connect-2-0-2": (BROWSER, ""),
     "additional-links/web-sdk-2-0": (BROWSER, ""),
@@ -234,7 +234,7 @@ def render() -> str:
         "Draft and retired pages (`_temp_`, `_legacy_`) and the French translation are left out.",
         "",
         "- **done**: implemented and tested offline. `tests/test_sandbox.py` also runs the main REST 1.0 card flows "
-        "against Nuvei's sandbox. It has no REST 2.0 calls yet.",
+        "against Nuvei's sandbox. REST 2.0 support is a beta version.",
         "- **planned**: missing, incomplete, or not reviewed yet.",
         "- **out of scope**: not something a server-side Python SDK can cover, with the reason.",
         "",

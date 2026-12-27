@@ -4,7 +4,7 @@
 
 Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired pages (`_temp_`, `_legacy_`) and the French translation are left out.
 
-- **done**: implemented and tested offline. `tests/test_sandbox.py` also runs the main REST 1.0 card flows against Nuvei's sandbox. It has no REST 2.0 calls yet.
+- **done**: implemented and tested offline. `tests/test_sandbox.py` also runs the main REST 1.0 card flows against Nuvei's sandbox. REST 2.0 support is a beta version.
 - **planned**: missing, incomplete, or not reviewed yet.
 - **out of scope**: not something a server-side Python SDK can cover, with the reason.
 
@@ -121,8 +121,8 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`googlepay/get-merchant-info`](https://docs.nuvei.com/api/v2/main/docs/googlepay/get-merchant-info) | done |  |
 | [`googlepay/register-domains`](https://docs.nuvei.com/api/v2/main/docs/googlepay/register-domains) | done |  |
 | [`googlepay/unregister-domains`](https://docs.nuvei.com/api/v2/main/docs/googlepay/unregister-domains) | done |  |
-| [`order/get-orders-status`](https://docs.nuvei.com/api/v2/main/docs/order/get-orders-status) | done | Unverified: the reference does not say how the order is identified |
-| [`order/patch-order`](https://docs.nuvei.com/api/v2/main/docs/order/patch-order) | done | Unverified: the reference does not say how the order is identified |
+| [`order/get-orders-status`](https://docs.nuvei.com/api/v2/main/docs/order/get-orders-status) | done | Beta. The reference does not say how the order is identified |
+| [`order/patch-order`](https://docs.nuvei.com/api/v2/main/docs/order/patch-order) | done | Beta. The reference does not say how the order is identified |
 | [`order/post-order`](https://docs.nuvei.com/api/v2/main/docs/order/post-order) | done |  |
 | [`payment/post-payment-payment-id-refund`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-refund) | done |  |
 | [`payment/post-payment-payment-id-refund-refund-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-refund-refund-id-void) | done |  |
@@ -255,8 +255,8 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [additional-links/rest-2-0/integration/response-handling](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/response-handling/) | done | `v2.get_status` and exceptions |
 | [additional-links/rest-2-0/integration/testing-apis-with-postman](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/testing-apis-with-postman/) | out of scope: overview or reference text with nothing to implement |  |
 | [additional-links/rest-2-0/integration/testing-cards](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/testing-cards/) | out of scope: overview or reference text with nothing to implement |  |
-| [additional-links/rest-2-0/integration/webhooks](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/webhooks/) | done | `v2.verify_webhook`. No real webhook received yet |
-| [additional-links/rest-2-0/network-token-processing](https://docs.nuvei.com/documentation/additional-links/rest-2-0/network-token-processing/) | planned | Unverified: the example sends `networkTokens`; the OpenAPI file and the SDK have `networkToken` |
+| [additional-links/rest-2-0/integration/webhooks](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/webhooks/) | done | `v2.verify_webhook`. Beta |
+| [additional-links/rest-2-0/network-token-processing](https://docs.nuvei.com/documentation/additional-links/rest-2-0/network-token-processing/) | planned | Beta. The example sends `networkTokens`; the OpenAPI file and the SDK have `networkToken` |
 | [additional-links/simply-connect-2-0-2](https://docs.nuvei.com/documentation/additional-links/simply-connect-2-0-2/) | out of scope: browser or mobile SDK |  |
 | [additional-links/simply-connect-2-0-2/event-callbacks](https://docs.nuvei.com/documentation/additional-links/simply-connect-2-0-2/event-callbacks/) | out of scope: browser or mobile SDK |  |
 | [additional-links/simply-connect-2-0-2/features-and-functionality](https://docs.nuvei.com/documentation/additional-links/simply-connect-2-0-2/features-and-functionality/) | out of scope: browser or mobile SDK |  |

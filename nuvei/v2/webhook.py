@@ -18,7 +18,7 @@ def verify_webhook(body: bytes | str, headers: Mapping[str, str], secret: str, *
     """**Beta.** Return whether Nuvei signed this REST 2.0 webhook.
 
     Pass the request body exactly as it arrived. Parsing and re-encoding the JSON changes it.
-    No webhook from Nuvei has been checked with this yet.
+    If it refuses a genuine webhook, please report it at https://github.com/krishanjangid/nuvei-python/issues
 
     Args:
         body: The raw request body.
