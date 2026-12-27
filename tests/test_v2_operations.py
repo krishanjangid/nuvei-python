@@ -19,7 +19,7 @@ URLS = {"webhookUrl": "https://a.example/dmn", "successUrl": "https://a.example/
 OPTIONS: dict[str, Any] = {"api_key": "key", "environment": "test", "url_details": URLS}
 METHODS = [
     (group, name)
-    for group, service in vars(NuveiV2(api_key="key")).items() if isinstance(service, Service)
+    for group, service in vars(NuveiV2(api_key="key", environment="test")).items() if isinstance(service, Service)
     for name, _ in inspect.getmembers(service, inspect.ismethod) if not name.startswith("_")
 ]
 
@@ -109,8 +109,8 @@ def test_every_operation_has_one_method():
 
 
 def test_both_clients_have_the_same_methods():
-    client = AsyncNuveiV2(api_key="key")
+    client = AsyncNuveiV2(api_key="key", environment="test")
     services = {group: service for group, service in vars(client).items() if isinstance(service, AsyncService)}
     for group, name in METHODS:
-        sync = getattr(getattr(NuveiV2(api_key="key"), group), name)
+        sync = getattr(getattr(NuveiV2(api_key="key", environment="test"), group), name)
         assert inspect.signature(getattr(services[group], name)) == inspect.signature(sync)

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import warnings
 from enum import Enum
+from typing import cast
 from urllib.parse import urlsplit
 
 from .exceptions import ConfigurationError
@@ -15,6 +17,9 @@ class Environment(str, Enum):
     QA = "qa"
 
 
+# Not None: an environment variable that is not set must not mean production.
+NOT_GIVEN = cast(Environment, object())
+
 _BASE_URLS: dict[str, str] = {
     Environment.PRODUCTION: "https://secure.safecharge.com",
     Environment.TEST: "https://ppp-test.nuvei.com",
@@ -25,6 +30,20 @@ _BASE_URLS: dict[str, str] = {
 API_PATH = "/ppp/api/v1"
 _WITHDRAWAL = "withdrawal/"
 _LOCAL_HOSTS = ("localhost", "127.0.0.1", "::1")
+
+
+def environment_or_default(environment: str | Environment) -> str | Environment:
+    """Return *environment*, or production with a warning if it was left out."""
+    if environment is not NOT_GIVEN:
+        return environment
+    # Level 4 is the line that creates the client: this function, the base class and the client class come first.
+    warnings.warn(
+        "No environment was given, so this client uses production. environment will be required in 2.0.0; "
+        "pass 'prod' or 'test'",
+        DeprecationWarning,
+        stacklevel=4,
+    )
+    return Environment.PRODUCTION
 
 
 def check_base_url(base_url: str) -> str:

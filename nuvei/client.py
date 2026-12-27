@@ -26,7 +26,7 @@ from ._transport import (
 )
 from ._urls import UrlDefaults, check_url_details, with_default_urls
 from .checksum import HashAlgorithm, build_checksum_string, calculate_checksum, json_ready
-from .config import Environment, ServerConfig
+from .config import NOT_GIVEN, Environment, ServerConfig, environment_or_default
 from .exceptions import (
     APIError,
     AuthenticationError,
@@ -54,6 +54,9 @@ from .services.users import UserService
 from .services.withdrawals import WithdrawalService
 
 _SOURCE_APPLICATION = "PYTHON_SDK"
+_SECRET_KEY_WARNING = (
+    "client.merchant_secret_key will be removed in 2.0.0. Keep the key yourself, and create a new client to change it"
+)
 
 # https://docs.nuvei.com/documentation/integration/response-handling
 _ERRORS_BY_CODE: dict[int, type[APIError]] = {
@@ -118,7 +121,7 @@ class _ClientBase:
         merchant_id: str,
         merchant_site_id: str,
         merchant_secret_key: str,
-        environment: str | Environment = Environment.PRODUCTION,
+        environment: str | Environment = NOT_GIVEN,
         *,
         algorithm: HashAlgorithm = "sha256",
         request_validation: bool | None = None,
@@ -137,8 +140,8 @@ class _ClientBase:
             _warn_deprecated("auto_inject_ip has never done anything")
         self.merchant_id = str(merchant_id)
         self.merchant_site_id = str(merchant_site_id)
-        self.merchant_secret_key = merchant_secret_key
-        self.server_config = ServerConfig(environment, base_url=base_url)
+        self._merchant_secret_key = merchant_secret_key
+        self.server_config = ServerConfig(environment_or_default(environment), base_url=base_url)
         if self.server_config.environment in (Environment.INTEGRATION, Environment.QA):
             _warn_deprecated(f"The {self.server_config.environment.value!r} environment is not a Nuvei environment")
         self.algorithm: HashAlgorithm = algorithm
@@ -152,6 +155,23 @@ class _ClientBase:
         self.raise_on_decline = raise_on_decline
         self._url_details = check_url_details(url_details, ALL_URLS)
         self._session_token: str | None = None
+
+    def __repr__(self) -> str:
+        return (
+            f"{type(self).__name__}(merchant_id={self.merchant_id!r}, merchant_site_id={self.merchant_site_id!r}, "
+            f"base_url={self.server_config.base_url!r})"
+        )
+
+    @property
+    def merchant_secret_key(self) -> str:
+        """Return the secret key. Deprecated: it will be private in 2.0.0."""
+        warnings.warn(_SECRET_KEY_WARNING, DeprecationWarning, stacklevel=2)
+        return self._merchant_secret_key
+
+    @merchant_secret_key.setter
+    def merchant_secret_key(self, value: str) -> None:
+        warnings.warn(_SECRET_KEY_WARNING, DeprecationWarning, stacklevel=2)
+        self._merchant_secret_key = value
 
     @property
     def session_token(self) -> str | None:
@@ -202,7 +222,7 @@ class _ClientBase:
             **fields,
         }
         action = f"{self.server_config.base_url}/ppp/{path}"
-        return sign_page(action, params, secret_key=self.merchant_secret_key, algorithm=self.algorithm)
+        return sign_page(action, params, secret_key=self._merchant_secret_key, algorithm=self.algorithm)
 
     # -- helpers exposed to service modules --
 
@@ -229,7 +249,7 @@ class _ClientBase:
         raw = build_checksum_string(
             data,
             checksum_fields,
-            merchant_secret_key=self.merchant_secret_key,
+            merchant_secret_key=self._merchant_secret_key,
             self_data={
                 "merchantId": self.merchant_id,
                 "merchantSiteId": self.merchant_site_id,
@@ -287,7 +307,11 @@ class _ClientBase:
             logger.error("Response from %s is not a JSON object", endpoint)
             raise invalid_response(response, endpoint)
         logger.debug("Response from %s: status=%s errCode=%s", endpoint, body.get("status"), body.get("errCode"))
-        return self._handle_response(body, endpoint, http_status=response.status_code)
+        self._handle_response(body, endpoint, http_status=response.status_code)
+        if not isinstance(body.get("status"), str) or not body["status"]:
+            logger.error("Response from %s has no status", endpoint)
+            raise invalid_response(response, endpoint, "did not say whether it succeeded")
+        return body
 
     @classmethod
     def _handle_response(

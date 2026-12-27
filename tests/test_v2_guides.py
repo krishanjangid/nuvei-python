@@ -110,7 +110,7 @@ def test_request_types_match_the_guide(page):
     found = set()
     for row in GUIDES[page]:
         group, name = row["call"].split(".")
-        method = getattr(getattr(NuveiV2(api_key="key"), group), name)
+        method = getattr(getattr(NuveiV2(api_key="key", environment="test"), group), name)
         body = getattr(sys.modules[method.__module__], method.__annotations__["body"])
         found |= set(differences(row["request"], body))
     assert found == DIFFERENCES.get(page.split("/")[-1], set())

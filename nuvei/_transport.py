@@ -32,9 +32,11 @@ def json_object(response: httpx.Response, **options: Any) -> dict[str, Any] | No
     return body if isinstance(body, dict) else None
 
 
-def invalid_response(response: httpx.Response, endpoint: str) -> InvalidResponseError:
+def invalid_response(
+    response: httpx.Response, endpoint: str, problem: str = "did not contain a JSON object"
+) -> InvalidResponseError:
     return InvalidResponseError(
-        f"HTTP {response.status_code} from {endpoint} did not contain a JSON object",
+        f"HTTP {response.status_code} from {endpoint} {problem}",
         http_status=response.status_code,
         body_excerpt=response.text[:_BODY_EXCERPT_LENGTH],
     )

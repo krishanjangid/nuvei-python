@@ -24,7 +24,7 @@ class Status(str, Enum):
 def send(service: str, method: str, **params: Any) -> dict[str, Any]:
     """Call the method and return the JSON body that reached the network."""
     with respx.mock(assert_all_called=False) as router, Nuvei("M", "S", "KEY", "test") as client:
-        route = router.post(url__startswith="https://ppp-test.nuvei.com/").respond(json={"errCode": 0})
+        route = router.post(url__startswith="https://ppp-test.nuvei.com/").respond(json={"status": "SUCCESS"})
         getattr(getattr(client, service), method)(**FIXED, **params)
         body: dict[str, Any] = json.loads(route.calls.last.request.content)
         return body
@@ -96,3 +96,13 @@ def test_error_names_the_field_and_not_the_value():
         send("user_payment_options", "add_upo_apm", apmData={"iban": b"DE89370400440532013000"})
     assert "apmData.iban" in str(caught.value)
     assert "DE89" not in str(caught.value)
+
+
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf"), Decimal("NaN"), Decimal("Infinity")])
+@pytest.mark.parametrize("params", [
+    lambda value: {"amount": value},
+    lambda value: {"items": [{"name": "shirt", "price": value}]},
+])
+def test_numbers_that_are_not_finite_are_refused(value, params):
+    with pytest.raises(ValidationError, match="must be a finite number"):
+        send("payments", "payment", sessionToken="tok", currency="USD", **params(value))
