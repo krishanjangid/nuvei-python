@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 - `InvalidResponseError`, a `TransportError` with `http_status` and `body_excerpt`
 - `ConfigurationError`, which is also a `ValueError`
+- Amounts and other request values can be `Decimal`; they are sent and signed as plain strings
 
 ### Fixed
 
@@ -21,8 +22,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - `verify_webhook` rejects a DMN that repeats a signed parameter with a different value
 - An unsupported `algorithm` or `secret_position` raises `ConfigurationError` instead of being accepted
 
+- The checksum covers the values that are sent. This changes the signature for these inputs, which were signed wrongly before:
+  - `0`, which was left out
+  - objects and lists such as `apmData` and `planIds`, which were signed as Python text; their values are now joined in the order sent
+  - `str` enum members, which were signed by name instead of value
+
+### Deprecated
+
+- `float` in a signed field gives a `DeprecationWarning` and will be rejected in 2.0.0. Use `str` or `Decimal`
+
 ### Changed
 
+- A `bool` in a signed field raises `ValidationError`, because it never matched what was sent. Pass `"true"` or `"false"`
 - Package metadata uses an SPDX licence expression, and the version is read from `nuvei/__init__.py` only
 - Python 3.14 is tested and listed as supported
 - Each endpoint is defined once and used by both clients. The `Async*Service` names remain as aliases of the shared classes

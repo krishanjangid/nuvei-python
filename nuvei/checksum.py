@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import hashlib
+import warnings
 from collections.abc import Sequence
+from decimal import Decimal
 from typing import Any, Literal
+
+from .exceptions import ValidationError
 
 HashAlgorithm = Literal["sha256", "md5"]
 
@@ -21,6 +25,41 @@ def calculate_checksum(
     """
     raw = "".join(str(v) for v in values)
     return hashlib.new(algorithm, raw.encode("utf-8")).hexdigest()
+
+
+def json_ready(value: Any, field: str = "") -> Any:
+    """Return *value* with every ``Decimal`` as a plain string, so it is signed exactly as it is sent."""
+    if isinstance(value, Decimal):
+        if not value.is_finite():
+            raise ValidationError(f"{field} must be a finite number")
+        return format(value, "f")
+    if isinstance(value, dict):
+        return {key: json_ready(item, str(key)) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_ready(item, field) for item in value]
+    return value
+
+
+def checksum_text(value: Any, field: str) -> str:
+    """Return the text *value* contributes to a checksum: nested values are joined in the order sent."""
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        return "".join(checksum_text(item, f"{field}.{key}") for key, item in value.items())
+    if isinstance(value, (list, tuple)):
+        return "".join(checksum_text(item, field) for item in value)
+    if isinstance(value, float):
+        warnings.warn(
+            f"{field} is a float; pass a str or Decimal. Floats will be rejected in 2.0.0",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return str(value)
+    if isinstance(value, (int, Decimal)) and not isinstance(value, bool):
+        return format(value, "d" if isinstance(value, int) else "f")
+    raise ValidationError(f"{field} is part of the checksum and cannot be a {type(value).__name__}; pass a string")
 
 
 def build_checksum_string(
@@ -55,8 +94,8 @@ def build_checksum_string(
                 "firstName", "lastName", "address", "phone", "zip",
                 "city", "countryCode", "state", "email", "county",
             ]
-            value = "".join(str(value.get(f, "")) for f in ba_fields)
+            value = {f: value.get(f) for f in ba_fields}
 
-        parts.append(str(value) if value else "")
+        parts.append(checksum_text(value, field))
 
     return "".join(parts)

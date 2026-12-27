@@ -30,9 +30,9 @@ SETUP = "out of scope: manual account or device setup"
 
 # Implemented methods that still have a known defect or an open question.
 METHOD_NOTES = {
-    "addUPOAPM": (PLANNED, "Implemented, but `apmData` is signed wrongly"),
-    "editUPOAPM": (PLANNED, "Implemented, but `apmData` is signed wrongly"),
-    "getPlansList": (PLANNED, "Implemented; the `planIds` filter is signed wrongly"),
+    "addUPOAPM": (DONE, "Unverified: `billingAddress` order in the checksum"),
+    "editUPOAPM": (DONE, "Unverified: `billingAddress` order in the checksum"),
+    "getPlansList": (DONE, "Unverified: how Nuvei joins `planIds` in the checksum"),
     "getSubscriptionsList": (PLANNED, "Implemented, but filter names differ from the reference"),
     "settleTransaction": (DONE, "Unverified: descriptor fields and `urlDetails` in the checksum"),
     "refundTransaction": (DONE, "Unverified: `urlDetails` in the checksum"),

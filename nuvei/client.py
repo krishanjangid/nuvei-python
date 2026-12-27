@@ -11,7 +11,7 @@ from typing import Any
 import httpx
 
 from ._endpoint import Endpoint
-from .checksum import HashAlgorithm, build_checksum_string, calculate_checksum
+from .checksum import HashAlgorithm, build_checksum_string, calculate_checksum, json_ready
 from .config import Environment, ServerConfig
 from .exceptions import APIError, AuthenticationError, InvalidResponseError, TransportError, ValidationError
 from .services.advanced_apm import AdvancedAPMService
@@ -127,9 +127,12 @@ class _ClientBase:
 
     def _prepare(self, endpoint: Endpoint, params: dict[str, Any]) -> dict[str, Any]:
         """Return the request body for *endpoint*: params, credentials and checksum."""
-        data = {**params}
-        if endpoint.checksum is not None:
-            return self._sign(data, endpoint.checksum)
+        try:
+            data: dict[str, Any] = json_ready(params)
+            if endpoint.checksum is not None:
+                return self._sign(data, endpoint.checksum)
+        except RecursionError as exc:
+            raise ValidationError("Request data is nested too deeply or refers to itself") from exc
         return self._inject_credentials(data) if endpoint.credentials else data
 
     def _cache_session_token(self, body: dict[str, Any]) -> None:

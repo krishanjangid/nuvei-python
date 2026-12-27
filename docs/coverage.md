@@ -10,7 +10,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 
 | Section | Done | Planned | Out of scope |
 |---|---|---|---|
-| REST 1.0 methods | 40 | 28 | 0 |
+| REST 1.0 methods | 43 | 25 | 0 |
 | REST 2.0 operations | 0 | 49 | 0 |
 | Guides | 9 | 292 | 222 |
 | Methods in the SDK that Nuvei's reference no longer lists | 5 | 0 | 0 |
@@ -47,9 +47,9 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/addUPOCreditCard`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCard) | done | Unverified: `billingAddress` order in the checksum |
 | [`/ppp/api/v1/addUPOCreditCardByToken`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCardByToken) | done | Unverified: `billingAddress` order in the checksum |
 | [`/ppp/api/v1/addUPOCreditCardByTempToken`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCardByTempToken) | done |  |
-| [`/ppp/api/v1/addUPOAPM`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOAPM) | planned | Implemented, but `apmData` is signed wrongly |
+| [`/ppp/api/v1/addUPOAPM`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOAPM) | done | Unverified: `billingAddress` order in the checksum |
 | [`/ppp/api/v1/editUPOCC`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editUPOCC) | done | Unverified: `billingAddress` order in the checksum |
-| [`/ppp/api/v1/editUPOAPM`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editUPOAPM) | planned | Implemented, but `apmData` is signed wrongly |
+| [`/ppp/api/v1/editUPOAPM`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editUPOAPM) | done | Unverified: `billingAddress` order in the checksum |
 | [`/ppp/api/v1/deleteUPO`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#deleteUPO) | done |  |
 | [`/ppp/api/v1/getUserUPOs`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getUserUPOs) | done |  |
 | [`/ppp/api/v1/suspendUPO`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#suspendUPO) | done |  |
@@ -65,7 +65,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/getRegisteredGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getRegisteredGooglePayDomains) | planned |  |
 | [`/ppp/api/v1/createPlan`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#createPlan) | done |  |
 | [`/ppp/api/v1/editPlan`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editPlan) | done |  |
-| [`/ppp/api/v1/getPlansList`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getPlansList) | planned | Implemented; the `planIds` filter is signed wrongly |
+| [`/ppp/api/v1/getPlansList`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getPlansList) | done | Unverified: how Nuvei joins `planIds` in the checksum |
 | [`/ppp/api/v1/createSubscription`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#createSubscription) | done |  |
 | [`/ppp/api/v1/editSubscription`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editSubscription) | done |  |
 | [`/ppp/api/v1/getSubscriptionsList`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getSubscriptionsList) | planned | Implemented, but filter names differ from the reference |
