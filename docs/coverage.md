@@ -5,16 +5,17 @@
 Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired pages (`_temp_`, `_legacy_`) and the French translation are left out.
 
 - **done**: implemented and tested offline. `tests/test_sandbox.py` also runs the main REST 1.0 card flows against Nuvei's sandbox. REST 2.0 support is a beta version.
+- **unverified**: implemented as documented and tested offline, with a point only the real service can confirm. See [open questions](rest2-open-questions.md).
 - **planned**: missing, incomplete, or not reviewed yet.
 - **out of scope**: not something a server-side Python SDK can cover, with the reason.
 
-| Section | Done | Planned | Out of scope |
-|---|---|---|---|
-| REST 1.0 methods | 68 | 0 | 0 |
-| REST 2.0 operations | 49 | 0 | 0 |
-| Guides | 37 | 90 | 396 |
-| Methods in the SDK that Nuvei's reference no longer lists | 5 | 0 | 0 |
-| Browser methods in the REST 1.0 reference | 0 | 0 | 52 |
+| Section | Done | Unverified | Planned | Out of scope |
+|---|---|---|---|---|
+| REST 1.0 methods | 68 | 0 | 0 | 0 |
+| REST 2.0 operations | 49 | 0 | 0 | 0 |
+| Guides | 37 | 3 | 87 | 396 |
+| Methods in the SDK that Nuvei's reference no longer lists | 5 | 0 | 0 | 0 |
+| Browser methods in the REST 1.0 reference | 0 | 0 | 0 | 52 |
 
 ## REST 1.0 methods
 
@@ -238,7 +239,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [additional-links/rest-2-0/features/card-flows-operations/merchant-initiated-transactions](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/merchant-initiated-transactions/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
 | [additional-links/rest-2-0/features/card-flows-operations/non-3d-secure](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/non-3d-secure/) | done | `payments.create` |
 | [additional-links/rest-2-0/features/card-flows-operations/zero-authorization](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/zero-authorization/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
-| [additional-links/rest-2-0/features/dispute-management](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/dispute-management/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/dispute-management](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/dispute-management/) | unverified | `v2` `disputes` and `parse_dispute_event` |
 | [additional-links/rest-2-0/features/financial-operations](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
 | [additional-links/rest-2-0/features/financial-operations/account-funding-transactions](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/account-funding-transactions/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
 | [additional-links/rest-2-0/features/financial-operations/auth-and-settle](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/auth-and-settle/) | done | `payments.settle` |
@@ -516,7 +517,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [features/financial-operations/p2p](https://docs.nuvei.com/documentation/features/financial-operations/p2p/) | planned | Not reviewed yet |
 | [features/financial-operations/partial-approval](https://docs.nuvei.com/documentation/features/financial-operations/partial-approval/) | planned | Not reviewed yet |
 | [features/financial-operations/payout](https://docs.nuvei.com/documentation/features/financial-operations/payout/) | done | `financial.payout`, `financial.get_payout_status` |
-| [features/financial-operations/pre-chargeback](https://docs.nuvei.com/documentation/features/financial-operations/pre-chargeback/) | planned | Not reviewed yet |
+| [features/financial-operations/pre-chargeback](https://docs.nuvei.com/documentation/features/financial-operations/pre-chargeback/) | unverified | `parse_dispute_event`, `disputes.pre_dispute_decision` |
 | [features/financial-operations/refund](https://docs.nuvei.com/documentation/features/financial-operations/refund/) | done | `financial.refund_transaction` |
 | [features/financial-operations/void](https://docs.nuvei.com/documentation/features/financial-operations/void/) | done | `financial.void_transaction` |
 | [features/network-tokenization](https://docs.nuvei.com/documentation/features/network-tokenization/) | planned | Not reviewed yet |
@@ -546,7 +547,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [integration/testing/testing-apms](https://docs.nuvei.com/documentation/integration/testing/testing-apms/) | out of scope: overview or reference text with nothing to implement |  |
 | [integration/testing/testing-cards](https://docs.nuvei.com/documentation/integration/testing/testing-cards/) | out of scope: overview or reference text with nothing to implement |  |
 | [integration/webhooks](https://docs.nuvei.com/documentation/integration/webhooks/) | planned | Webhook verification |
-| [integration/webhooks/control-panel](https://docs.nuvei.com/documentation/integration/webhooks/control-panel/) | done | `verify_event_webhook`. No real event received yet |
+| [integration/webhooks/control-panel](https://docs.nuvei.com/documentation/integration/webhooks/control-panel/) | unverified | `verify_event_webhook`, `parse_dispute_event` |
 | [integration/webhooks/payment-dmns_1321353](https://docs.nuvei.com/documentation/integration/webhooks/payment-dmns_1321353/) | done | `verify_webhook`. Checked with real sandbox deliveries |
 | [integration/webhooks/withdrawal-dmns](https://docs.nuvei.com/documentation/integration/webhooks/withdrawal-dmns/) | done | `verify_withdrawal_webhook` |
 | [latin-america-guides](https://docs.nuvei.com/documentation/latin-america-guides/) | out of scope: guide to local payment methods, not reviewed |  |
@@ -647,7 +648,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [security-docs/overview](https://docs.nuvei.com/documentation/security-docs/overview/) | out of scope: overview or reference text with nothing to implement |  |
 | [security-docs/risk-guide](https://docs.nuvei.com/documentation/security-docs/risk-guide/) | out of scope: overview or reference text with nothing to implement |  |
 | [security-docs/risk-guide/chargeback-programs](https://docs.nuvei.com/documentation/security-docs/risk-guide/chargeback-programs/) | out of scope: overview or reference text with nothing to implement |  |
-| [security-docs/risk-guide/chargebacks](https://docs.nuvei.com/documentation/security-docs/risk-guide/chargebacks/) | planned | Chargeback events and reason codes |
+| [security-docs/risk-guide/chargebacks](https://docs.nuvei.com/documentation/security-docs/risk-guide/chargebacks/) | done | `nuvei.disputes` |
 | [security-docs/risk-guide/credits-and-payouts](https://docs.nuvei.com/documentation/security-docs/risk-guide/credits-and-payouts/) | out of scope: overview or reference text with nothing to implement |  |
 | [security-docs/risk-guide/fraud-programs](https://docs.nuvei.com/documentation/security-docs/risk-guide/fraud-programs/) | out of scope: overview or reference text with nothing to implement |  |
 | [security-docs/risk-guide/nuvei-services](https://docs.nuvei.com/documentation/security-docs/risk-guide/nuvei-services/) | out of scope: overview or reference text with nothing to implement |  |

@@ -724,6 +724,8 @@ from nuvei import verify_event_webhook
 is_valid = verify_event_webhook(raw_body, headers.get("checksum"), merchant_secret_key="your_secret_key")
 ```
 
+To read a verified dispute event, use `parse_dispute_event`: see [Disputes](#disputes).
+
 `verify_webhook` was checked with real sandbox deliveries for a sale, an auth, a settle, a refund, a void and a decline. `verify_event_webhook` was checked with the example Nuvei publishes, not with a real event.
 
 Withdrawal DMNs sign every field in the order sent, so pass the raw form body here too:
@@ -751,6 +753,46 @@ verify_webhook_generic(
     secret_position="prefix",  # or "suffix"
 )
 ```
+
+---
+
+## Disputes
+
+`nuvei.disputes` turns Nuvei's dispute events into typed objects and looks up reason codes. Turn the events on in the Control Panel, under Events Configuration.
+
+```python
+from nuvei import verify_event_webhook
+from nuvei.disputes import AlertEvent, ChargebackEvent, ReasonCategory, parse_dispute_event
+
+def handle_event(raw_body, headers):
+    if not verify_event_webhook(raw_body, headers.get("checksum"), merchant_secret_key="your_secret_key"):
+        return 401
+    event = parse_dispute_event(raw_body)
+    if isinstance(event, ChargebackEvent):
+        print(event.transaction_id, event.amount, event.currency, event.status_category, event.due_date)
+        if event.reason_code and event.reason_code.category is ReasonCategory.FRAUD:
+            print("Fraud:", event.reason_code.description)
+    elif isinstance(event, AlertEvent) and event.is_external:
+        print("Answer within 48 hours:", event.ethoca_id)
+    return 200
+```
+
+| Step | Event | What to do |
+|------|-------|------------|
+| 1. Alert, before a chargeback | `AlertEvent` | Payment made through Nuvei: answer in the Control Panel, or let an automatic refund rule do it. Made elsewhere (`is_external`): refund it there, then call `client.disputes.pre_dispute_decision` within 48 hours |
+| 1. Visa RDR case | `RdrEvent` | Nothing. Your RDR rules already decided it |
+| 2. Retrieval request | `ChargebackEvent` with `is_retrieval` | Send the documents in the Control Panel. Amex, Diners and Discover only |
+| 3. Chargeback | `ChargebackEvent` | Accept or contest it before `due_date`, in the Control Panel or with REST 2.0 as below |
+| 4. Response | `DisputeFileResult`, `DisputeActionResult` | Results of the REST 2.0 calls |
+| 5. Outcome | `ChargebackEvent` again | Read `status_category` and `status_code` |
+
+- **Contesting with REST 2.0** covers Visa and Mastercard payments that Nuvei acquired. Call `disputes.upload_file` with a PDF of up to 2 MB, wait for `DisputeFileResult`, then call `disputes.respond(entity_id, event.dispute_id, "REJECT", {"files": [result.image_id], ...})`. The other actions are `"ACCEPT"` and `"PARTIAL"`. These calls are on `NuveiV2`, which is a beta version.
+- **Answering an alert** — `ALERT_DECISIONS[event.alert_type]` lists the decisions Ethoca accepts and the refund indicators allowed with each. Check `result.status` in the answer: Nuvei reports a refused decision there, with `status` still `SUCCESS`, so nothing is raised.
+- **Status category** says who has the money, not whether the case is closed. `Regular`: taken from you, whether the case is open or lost. `cancelled`: back with you, because you contested it or won; it can still change. `Duplicate`: taken again, because you lost after contesting. For the exact stage use `status_code`, such as `FC-CLSD-MF`. Nuvei also sends `RDR-Refund` and `Soft_CB`. `status_category` is `None` when Nuvei sends nothing or a new value; the original is in `event.raw`.
+- **Reason codes** — `find_reason_code("4837")` returns the card scheme, category and description. `DISPUTE_STATUSES` describes each `status_code`.
+- `event.raw` holds the masked card number and the customer's email, so don't log it.
+
+Nuvei's guides leave a few points unclear. They are listed in [open questions](https://github.com/krishanjangid/nuvei-python/blob/main/docs/rest2-open-questions.md).
 
 ---
 
