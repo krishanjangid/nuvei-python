@@ -10,7 +10,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 
 | Section | Done | Planned | Out of scope |
 |---|---|---|---|
-| REST 1.0 methods | 50 | 18 | 0 |
+| REST 1.0 methods | 51 | 17 | 0 |
 | REST 2.0 operations | 49 | 0 | 0 |
 | Guides | 28 | 271 | 224 |
 | Methods in the SDK that Nuvei's reference no longer lists | 5 | 0 | 0 |
@@ -60,7 +60,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/getAccountDetails`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getAccountDetails) | done |  |
 | [`/ppp/api/v1/getDocumentUrl`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getDocumentUrl) | done |  |
 | [`/ppp/api/v1/registerGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#registerGooglePayDomains) | done | Unverified: not run in the sandbox |
-| [`/ppp/api/v1/googlePayMerchantInfoJwt`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#googlePayMerchantInfoJwt) | planned | The reference does not state the HTTP method |
+| [`/ppp/api/v1/googlePayMerchantInfoJwt`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#googlePayMerchantInfoJwt) | done | `google_pay.get_merchant_info`. Works in the sandbox, as a GET |
 | [`/ppp/api/v1/unregisterGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#unregisterGooglePayDomains) | done |  |
 | [`/ppp/api/v1/getRegisteredGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getRegisteredGooglePayDomains) | done |  |
 | [`/ppp/api/v1/createPlan`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#createPlan) | done |  |

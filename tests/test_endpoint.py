@@ -15,7 +15,7 @@ SERVICES = Path(nuvei.__file__).parent / "services"
 def test_each_endpoint_is_defined_once():
     source = "".join(path.read_text(encoding="utf-8") for path in SERVICES.glob("*.py"))
     names = Counter(re.findall(r'Endpoint\(\s*"(\w+)"', source))
-    assert len(names) == 55
+    assert len(names) == 56
     assert [name for name, count in names.items() if count > 1] == []
 
 

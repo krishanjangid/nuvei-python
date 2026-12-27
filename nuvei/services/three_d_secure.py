@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .._endpoint import Endpoint, ResultT, Service
+from .._endpoint import ALL_URLS, Endpoint, ResultT, Service
 
 AUTHORIZE3D_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "clientRequestId",
@@ -16,7 +16,7 @@ DYNAMIC3D_CHECKSUM_FIELDS = [
     "amount", "currency", "timeStamp", "secretKey",
 ]
 
-AUTHORIZE3D = Endpoint("authorize3d", AUTHORIZE3D_CHECKSUM_FIELDS)
+AUTHORIZE3D = Endpoint("authorize3d", AUTHORIZE3D_CHECKSUM_FIELDS, urls=ALL_URLS)
 VERIFY3D = Endpoint("verify3d")
 DYNAMIC3D = Endpoint("dynamic3D", DYNAMIC3D_CHECKSUM_FIELDS)
 

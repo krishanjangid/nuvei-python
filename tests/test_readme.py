@@ -10,8 +10,7 @@ from typing import Any
 import pytest
 import respx
 
-from nuvei import Nuvei
-from nuvei.v2 import verify_webhook
+from nuvei import Nuvei, v2, verify_webhook
 
 README = (Path(__file__).parent.parent / "README.md").read_text(encoding="utf-8")
 FLOW = README.split("### Flow 3:")[1].split("### Flow 4:")[0]
@@ -102,8 +101,8 @@ def test_rest2_webhook_example(monkeypatch, capsys):
 def test_rest2_signing_example():
     namespace: dict[str, Any] = {}
     exec(REST2_SIGNING, namespace)
-    assert verify_webhook(namespace["body"], namespace["headers"], "test_secret")
-    assert not verify_webhook(namespace["body"], namespace["headers"], "other")
+    assert v2.verify_webhook(namespace["body"], namespace["headers"], "test_secret")
+    assert not v2.verify_webhook(namespace["body"], namespace["headers"], "other")
 
 
 @respx.mock
@@ -131,3 +130,11 @@ def test_wallet_with_3d_secure(http, namespace):
     exec(flow, namespace)
 
     assert [r["paymentOption"]["card"]["externalToken"] for r in sent(route)] == [wallet["externalToken"]] * 2
+
+
+def test_local_webhook_example():
+    namespace: dict[str, Any] = {}
+    section = README.split("### Testing Webhooks Locally")[1]
+    exec(re.findall(r"```python\n(.*?)```", section, re.DOTALL)[0], namespace)
+
+    assert verify_webhook(namespace["webhook"], "test_secret")
