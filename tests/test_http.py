@@ -172,6 +172,11 @@ async def test_google_pay_domain_not_registered(call, http):
         (200, b""),
         (200, b"\xff\xfe\x00"),
         (302, b"<html>moved</html>"),
+        (200, b'{"errCode": 0, "transactionStatus": "APPROVED"}'),
+        (200, b'{"status": null, "transactionId": "1"}'),
+        (200, b'{"status": ""}'),
+        (200, b'{"status": 0}'),
+        (200, b"{}"),
     ],
 )
 async def test_unusable_body_raises_invalid_response(call, http, status, content):

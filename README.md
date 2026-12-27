@@ -845,6 +845,8 @@ client = Nuvei(..., algorithm="md5")
 | `prod` | `https://secure.safecharge.com` |
 | `test` | `https://ppp-test.nuvei.com` |
 
+Always pass `environment`. Leaving it out still means production, with a `DeprecationWarning`; version 2.0.0 will require it. `None`, for example from an environment variable that isn't set, raises `ConfigurationError`.
+
 The `int` and `qa` environments are deprecated.
 
 ### Timeouts, Proxies and Retries
@@ -935,7 +937,7 @@ except ConnectError:
     # The request was not sent. It is safe to try again.
     ...
 except UnknownOutcomeError:
-    # Timeout, dropped connection, HTTP 5xx or a non-JSON answer.
+    # Timeout, dropped connection, HTTP 5xx, or an answer that is not JSON or has no status.
     # Nuvei may have processed the payment. Check before sending it again.
     ...
 except AuthenticationError as e:

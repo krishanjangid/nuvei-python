@@ -8,6 +8,7 @@ import warnings
 import pytest
 
 from nuvei import AsyncNuvei, Nuvei
+from nuvei.v2 import AsyncNuveiV2, NuveiV2
 
 CREDENTIALS = ("mid", "sid", "secret")
 
@@ -25,7 +26,7 @@ CREDENTIALS = ("mid", "sid", "secret")
 )
 def test_deprecated_client_options(client_class, options, message):
     with pytest.warns(DeprecationWarning, match=message) as caught:
-        client = client_class(*CREDENTIALS, **options)
+        client = client_class(*CREDENTIALS, **{"environment": "test", **options})
     assert [warning.filename for warning in caught] == [__file__]
     for name in options.keys() - {"environment"}:
         assert getattr(client, name) is options[name]
@@ -37,6 +38,26 @@ def test_ordinary_client_does_not_warn(environment):
         warnings.simplefilter("error")
         client = Nuvei(*CREDENTIALS, environment)
     assert (client.request_validation, client.auto_inject_ip) == (True, False)
+
+
+@pytest.mark.parametrize("create", [
+    lambda: Nuvei(*CREDENTIALS), lambda: AsyncNuvei(*CREDENTIALS),
+    lambda: NuveiV2(api_key="key"), lambda: AsyncNuveiV2(api_key="key"),
+])
+def test_leaving_out_the_environment_warns(create):
+    with pytest.warns(DeprecationWarning, match="this client uses production") as caught:
+        client = create()
+    assert [warning.filename for warning in caught] == [__file__]
+    assert "secure.safecharge.com" in repr(client) or "api.nuvei.com" in repr(client)
+
+
+def test_secret_key_warns():
+    client = Nuvei(*CREDENTIALS, "test")
+    with pytest.warns(DeprecationWarning, match="merchant_secret_key") as caught:
+        assert client.merchant_secret_key == "secret"
+        client.merchant_secret_key = "new-secret"
+        assert client.merchant_secret_key == "new-secret"
+    assert [warning.filename for warning in caught] == [__file__] * 3
 
 
 def test_session_token_warns():

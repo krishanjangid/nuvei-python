@@ -23,7 +23,7 @@ from .._transport import (
     transport_error,
 )
 from .._urls import UrlDefaults, check_url_details, with_default_urls
-from ..config import Environment, check_base_url
+from ..config import NOT_GIVEN, Environment, check_base_url, environment_or_default
 from ..exceptions import (
     APIError,
     AuthenticationError,
@@ -144,7 +144,7 @@ class _ClientBase:
         url_details: UrlDefaults | None,
     ) -> None:
         self._credentials = _credentials(api_key, access_token)
-        self.base_url = _base_url(environment, base_url)
+        self.base_url = _base_url(environment_or_default(environment), base_url)
         self.timeout = DEFAULT_TIMEOUT if timeout is None else timeout
         self._timeout_was_given = timeout is not None
         self.max_retries = check_max_retries(max_retries)
@@ -268,7 +268,7 @@ class NuveiV2(_ClientBase):
         *,
         api_key: str | None = None,
         access_token: str | None = None,
-        environment: str | Environment = Environment.PRODUCTION,
+        environment: str | Environment = NOT_GIVEN,
         base_url: str | None = None,
         timeout: float | httpx.Timeout | None = None,
         max_retries: int = 0,
@@ -334,7 +334,7 @@ class AsyncNuveiV2(_ClientBase):
         *,
         api_key: str | None = None,
         access_token: str | None = None,
-        environment: str | Environment = Environment.PRODUCTION,
+        environment: str | Environment = NOT_GIVEN,
         base_url: str | None = None,
         timeout: float | httpx.Timeout | None = None,
         max_retries: int = 0,

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from nuvei import Nuvei
+from nuvei import AsyncNuvei, Nuvei
 from nuvei.exceptions import APIError, AuthenticationError
 
 
@@ -97,3 +97,11 @@ class TestContextManager:
             environment="test",
         ) as client:
             assert client.merchant_id == "m"
+
+
+@pytest.mark.parametrize("client_class", [Nuvei, AsyncNuvei])
+def test_repr_hides_the_secret_key(client_class):
+    client = client_class("mid", "sid", "k-secret", "test")
+    assert repr(client) == (
+        f"{client_class.__name__}(merchant_id='mid', merchant_site_id='sid', base_url='https://ppp-test.nuvei.com')"
+    )

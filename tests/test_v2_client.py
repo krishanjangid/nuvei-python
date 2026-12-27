@@ -70,10 +70,10 @@ def call(request):
         options = {"api_key": "key", **options}
         if request.param == "sync":
             with httpx.Client(transport=httpx.MockTransport(server)) as http:
-                client = NuveiV2(http_client=http, **options)
+                client = NuveiV2(http_client=http, **{"environment": "prod", **options})
                 return getattr(getattr(client, group), method)(*args, **(keywords or {}))
         async with httpx.AsyncClient(transport=httpx.MockTransport(server)) as http:
-            async_client = AsyncNuveiV2(http_client=http, **options)
+            async_client = AsyncNuveiV2(http_client=http, **{"environment": "prod", **options})
             return await getattr(getattr(async_client, group), method)(*args, **(keywords or {}))
 
     return run
@@ -97,7 +97,7 @@ class TestConfiguration:
         assert "hush" not in str(caught.value)
 
     def test_repr_hides_the_secret(self):
-        assert repr(NuveiV2(api_key="hush")) == "NuveiV2(base_url='https://api.nuvei.com')"
+        assert repr(NuveiV2(api_key="hush", environment="prod")) == "NuveiV2(base_url='https://api.nuvei.com')"
 
     async def test_access_token(self, call):
         server = Server(reply())
@@ -117,22 +117,22 @@ class TestConfiguration:
         assert [request.extensions["timeout"]["read"] for request in server.requests] == [7, 5]
 
     async def test_closed_client(self):
-        client = NuveiV2(api_key="key")
+        client = NuveiV2(api_key="key", environment="test")
         client.close()
         with pytest.raises(NuveiError, match="closed"):
             client.payments.create({})
-        async with AsyncNuveiV2(api_key="key") as async_client:
+        async with AsyncNuveiV2(api_key="key", environment="test") as async_client:
             pass
         with pytest.raises(NuveiError, match="closed"):
             await async_client.payments.create({})
 
     async def test_a_given_http_client_stays_open(self):
         with httpx.Client() as http:
-            with NuveiV2(api_key="key", http_client=http):
+            with NuveiV2(api_key="key", environment="test", http_client=http):
                 pass
             assert not http.is_closed
         async with httpx.AsyncClient() as async_http:
-            async with AsyncNuveiV2(api_key="key", http_client=async_http):
+            async with AsyncNuveiV2(api_key="key", environment="test", http_client=async_http):
                 pass
             assert not async_http.is_closed
 
@@ -391,7 +391,7 @@ async def test_default_urls(call):
 ])
 def test_url_mistakes_are_refused(urls, message):
     with pytest.raises(ConfigurationError, match=message):
-        NuveiV2(api_key="key", url_details=urls)
+        NuveiV2(api_key="key", environment="test", url_details=urls)
 
 
 def test_url_fields_are_the_same_in_every_api():

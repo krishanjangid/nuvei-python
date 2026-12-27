@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import warnings
 from collections.abc import Sequence
 from decimal import Decimal
@@ -29,6 +30,8 @@ def calculate_checksum(
 
 def json_ready(value: Any, field: str = "") -> Any:
     """Return *value* with every ``Decimal`` as a plain string, so it is signed exactly as it is sent."""
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValidationError(f"{field} must be a finite number")
     if isinstance(value, Decimal):
         if not value.is_finite():
             raise ValidationError(f"{field} must be a finite number")
