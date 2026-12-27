@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import asyncio
-import logging
-import random
 import time
 import uuid
 import warnings
@@ -15,21 +13,27 @@ from typing import Any
 import httpx
 
 from ._endpoint import Endpoint
+from ._transport import (
+    DEFAULT_TIMEOUT,
+    check_max_retries,
+    invalid_response,
+    is_temporary,
+    json_object,
+    logger,
+    retry_delay,
+    transport_error,
+)
 from .checksum import HashAlgorithm, build_checksum_string, calculate_checksum, json_ready
 from .config import Environment, ServerConfig
 from .exceptions import (
     APIError,
     AuthenticationError,
-    ConfigurationError,
-    ConnectError,
     DeclinedError,
     InvalidRequestError,
-    InvalidResponseError,
     NuveiError,
     ServerError,
     SessionExpiredError,
     TransportError,
-    UnknownOutcomeError,
     ValidationError,
 )
 from .services.advanced_apm import AdvancedAPMService
@@ -46,8 +50,6 @@ from .services.user_payment_options import UserPaymentOptionService
 from .services.users import UserService
 
 _SOURCE_APPLICATION = "PYTHON_SDK"
-_BODY_EXCERPT_LENGTH = 500
-_DEFAULT_TIMEOUT = 30.0
 
 # https://docs.nuvei.com/documentation/integration/response-handling
 _ERRORS_BY_CODE: dict[int, type[APIError]] = {
@@ -62,10 +64,6 @@ _ERRORS_BY_CODE: dict[int, type[APIError]] = {
     1066: InvalidRequestError,
 }
 
-_NOT_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout, httpx.ProxyError, httpx.UnsupportedProtocol)
-
-logger = logging.getLogger("nuvei")
-
 
 def _timestamp() -> str:
     """Return current UTC time in ``YYYYMMDDHHmmss`` format."""
@@ -76,36 +74,9 @@ def _uuid() -> str:
     return str(uuid.uuid4())
 
 
-def _json_object(response: httpx.Response) -> dict[str, Any] | None:
-    """Return the response body if it is a JSON object, otherwise *None*."""
-    try:
-        body = response.json()
-    except (ValueError, RecursionError):
-        return None
-    return body if isinstance(body, dict) else None
-
-
-def _invalid_response(response: httpx.Response, endpoint: str) -> InvalidResponseError:
-    return InvalidResponseError(
-        f"HTTP {response.status_code} from {endpoint} did not contain a JSON object",
-        http_status=response.status_code,
-        body_excerpt=response.text[:_BODY_EXCERPT_LENGTH],
-    )
-
-
 def _warn_deprecated(problem: str) -> None:
     # Level 4 is the line that creates the client: this function, _ClientBase and the client class come first.
     warnings.warn(f"{problem} and will be removed in 2.0.0", DeprecationWarning, stacklevel=4)
-
-
-def _is_temporary(error: TransportError) -> bool:
-    """Return whether a lookup that failed with *error* is worth sending again."""
-    status = getattr(error, "http_status", None)
-    return status is None or status >= 500
-
-
-def _retry_delay(attempt: int) -> float:
-    return random.uniform(0.5, 1.0) * 2.0 ** min(attempt, 3)
 
 
 def _err_code(body: dict[str, Any]) -> int:
@@ -154,8 +125,6 @@ class _ClientBase:
         base_url: str | None = None,
         max_retries: int = 0,
     ) -> None:
-        if isinstance(max_retries, bool) or not isinstance(max_retries, int) or max_retries < 0:
-            raise ConfigurationError("max_retries must be 0 or a positive whole number")
         if request_validation is not None:
             _warn_deprecated("request_validation has never done anything")
         if auto_inject_ip is not None:
@@ -168,9 +137,9 @@ class _ClientBase:
             _warn_deprecated(f"The {self.server_config.environment.value!r} environment is not a Nuvei environment")
         self.algorithm: HashAlgorithm = algorithm
         self.request_validation = request_validation is not False
-        self.timeout = _DEFAULT_TIMEOUT if timeout is None else timeout
+        self.timeout = DEFAULT_TIMEOUT if timeout is None else timeout
         self._timeout_was_given = timeout is not None
-        self.max_retries = max_retries
+        self.max_retries = check_max_retries(max_retries)
         self.auto_inject_ip = bool(auto_inject_ip)
         self.source_application = source_application or _SOURCE_APPLICATION
         self.web_master_id = web_master_id or ""
@@ -251,26 +220,19 @@ class _ClientBase:
     def _http_status_error(cls, response: httpx.Response, endpoint: str) -> NuveiError:
         status = response.status_code
         logger.error("HTTP %s from %s", status, endpoint)
-        body = _json_object(response)
+        body = json_object(response)
         if body is None and response.content:
-            return _invalid_response(response, endpoint)
+            return invalid_response(response, endpoint)
         if body is not None and body.get("status") == "ERROR":
             return cls._api_error(body, endpoint, http_status=status)
         error = ServerError if status >= 500 else APIError
         return error(f"HTTP {status} from {endpoint}", response_body=body, http_status=status)
 
-    @staticmethod
-    def _transport_error(exc: httpx.HTTPError, endpoint: str) -> TransportError:
-        logger.error("Transport error calling %s: %s", endpoint, exc)
-        if isinstance(exc, _NOT_SENT):
-            return ConnectError(f"Could not connect to call {endpoint}: {exc}")
-        return UnknownOutcomeError(f"No usable response from {endpoint}: {exc}")
-
     def _read_body(self, response: httpx.Response, endpoint: str) -> dict[str, Any]:
-        body = _json_object(response)
+        body = json_object(response)
         if body is None:
             logger.error("Response from %s is not a JSON object", endpoint)
-            raise _invalid_response(response, endpoint)
+            raise invalid_response(response, endpoint)
         logger.debug("Response from %s: status=%s errCode=%s", endpoint, body.get("status"), body.get("errCode"))
         return self._handle_response(body, endpoint, http_status=response.status_code)
 
@@ -302,9 +264,9 @@ class _ClientBase:
 
         Only lookups are repeated. A call that moves money or creates something never is.
         """
-        if not endpoint.read_only or attempt >= self.max_retries or not _is_temporary(error):
+        if not endpoint.read_only or attempt >= self.max_retries or not is_temporary(error):
             return None
-        delay = _retry_delay(attempt)
+        delay = retry_delay(attempt)
         logger.warning("Retrying %s in %.1fs (%s)", endpoint.name, delay, type(error).__name__)
         return delay
 
@@ -389,7 +351,7 @@ class Nuvei(_ClientBase):
         except httpx.HTTPStatusError as exc:
             raise self._http_status_error(exc.response, endpoint) from exc
         except httpx.HTTPError as exc:
-            raise self._transport_error(exc, endpoint) from exc
+            raise transport_error(exc, endpoint) from exc
         return self._read_body(resp, endpoint)
 
     def close(self) -> None:
@@ -474,7 +436,7 @@ class AsyncNuvei(_ClientBase):
         except httpx.HTTPStatusError as exc:
             raise self._http_status_error(exc.response, endpoint) from exc
         except httpx.HTTPError as exc:
-            raise self._transport_error(exc, endpoint) from exc
+            raise transport_error(exc, endpoint) from exc
         return self._read_body(resp, endpoint)
 
     async def close(self) -> None:

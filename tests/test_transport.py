@@ -12,7 +12,7 @@ import pytest
 import respx
 
 from nuvei import AsyncNuvei, ConfigurationError, ConnectError, Nuvei, NuveiError, TransportError, UnknownOutcomeError
-from nuvei.client import _retry_delay
+from nuvei._transport import retry_delay
 
 from .test_http import ENDPOINTS
 
@@ -92,7 +92,7 @@ async def test_an_answer_that_will_not_change_is_not_repeated(make_call, http, r
 
 @pytest.mark.parametrize(("attempt", "low", "high"), [(0, 0.5, 1), (1, 1, 2), (3, 4, 8), (5000, 4, 8)])
 def test_retry_delay_grows_to_a_limit(attempt, low, high):
-    assert all(low <= _retry_delay(attempt) <= high for _ in range(50))
+    assert all(low <= retry_delay(attempt) <= high for _ in range(50))
 
 
 @pytest.mark.parametrize("value", [-1, 1.5, "2", True, None])
