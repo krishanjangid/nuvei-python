@@ -27,6 +27,8 @@ PLUGIN = "out of scope: e-commerce plugin"
 PANEL = "out of scope: Control Panel screen with no API"
 REFERENCE = "out of scope: overview or reference text with nothing to implement"
 SETUP = "out of scope: manual account or device setup"
+PARTNER = "out of scope: a separate Nuvei API for partners and reporting"
+LOCAL_METHOD = "out of scope: guide to local payment methods, not reviewed"
 
 # Implemented methods that still have a known defect or an open question.
 METHOD_NOTES = {
@@ -65,11 +67,11 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "additional-links/simply-connect-2-0-2": (BROWSER, ""),
     "additional-links/web-sdk-2-0": (BROWSER, ""),
     "alternative-payment-methods-apms": (REFERENCE, ""),
-    "apms-overview": (PLANNED, "APM payments and payouts"),
+    "apms-overview": (LOCAL_METHOD, ""),
     "apms-overview/account-details-capture": (DONE, "`payments.account_capture`"),
     "apms-overview/handling-in-process-webview": (BROWSER, ""),
     "apms-overview/introduction-to-apms": (REFERENCE, ""),
-    "asia-pacific-guides": (PLANNED, "APM payments and payouts"),
+    "asia-pacific-guides": (LOCAL_METHOD, ""),
     "control-panel": (PANEL, ""),
     "control-panel-docs": (PANEL, ""),
     "digital-wallets": (PLANNED, "Wallet payments"),
@@ -88,7 +90,7 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "digital-wallets/google-pay/google-pay-integration/google-pay-android": (BROWSER, ""),
     "digital-wallets/google-pay/google-pay-integration/google-pay-guide-checkout-sdk": (BROWSER, ""),
     "digital-wallets/google-pay/google-pay-integration/google-pay-guide-web-sdk": (BROWSER, ""),
-    "europe-guides": (PLANNED, "APM payments and payouts"),
+    "europe-guides": (LOCAL_METHOD, ""),
     "features": (PLANNED, "Not reviewed yet"),
     "features/3d-secure": (PLANNED, "3D Secure variants"),
     "features/3d-secure/3ds-explained": (REFERENCE, ""),
@@ -103,7 +105,7 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "features/financial-operations/payout": (DONE, "`financial.payout`, `financial.get_payout_status`"),
     "features/financial-operations/refund": (DONE, "`financial.refund_transaction`"),
     "features/financial-operations/void": (DONE, "`financial.void_transaction`"),
-    "global-guides": (PLANNED, "APM payments and payouts"),
+    "global-guides": (LOCAL_METHOD, ""),
     "home": (REFERENCE, ""),
     "integration": (REFERENCE, ""),
     "integration/payment-facilitators": (PLANNED, "Not reviewed yet"),
@@ -112,22 +114,22 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "integration/webhooks/control-panel": (DONE, "`verify_event_webhook`. No real event received yet"),
     "integration/webhooks/payment-dmns": (DONE, "`verify_webhook`. Checked with real sandbox deliveries"),
     "integration/webhooks/withdrawal-dmns": (DONE, "`verify_withdrawal_webhook`"),
-    "latin-america-guides": (PLANNED, "APM payments and payouts"),
+    "latin-america-guides": (LOCAL_METHOD, ""),
     "marketplaces-stub": (PLANNED, "Not reviewed yet"),
-    "middle-east-africa-guides": (PLANNED, "APM payments and payouts"),
+    "middle-east-africa-guides": (LOCAL_METHOD, ""),
     "online-payments": (REFERENCE, ""),
     "online-payments-docs": (REFERENCE, ""),
     "partner-tools": (REFERENCE, ""),
     "partner-tools-docs": (REFERENCE, ""),
     "partner-tools-docs/partner-features": (PLANNED, "Not reviewed yet"),
-    "partner-tools-docs/partner-onboarding": (PLANNED, "Separate AppLink API; scope to be confirmed"),
-    "partner-tools-docs/reporting": (PLANNED, "Separate Merchant Dashboard API; scope to be confirmed"),
+    "partner-tools-docs/partner-onboarding": (PARTNER, ""),
+    "partner-tools-docs/reporting": (PARTNER, ""),
     "plugins": (PLUGIN, ""),
     "plugins-docs": (PLUGIN, ""),
     "security": (REFERENCE, ""),
     "security-docs": (REFERENCE, ""),
     "security-docs/risk-guide/chargebacks": (PLANNED, "Chargeback events and reason codes"),
-    "us-and-canada-guides": (PLANNED, "APM payments and payouts"),
+    "us-and-canada-guides": (LOCAL_METHOD, ""),
     "us-and-canada-guides/playplus-guide-2/playplus-guide-web-sdk": (BROWSER, ""),
 }
 

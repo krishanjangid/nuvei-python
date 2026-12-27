@@ -587,6 +587,8 @@ is_valid = verify_withdrawal_webhook(raw_body, merchant_secret_key="your_secret_
 
 Nuvei can wait for your answer to a new request: `action=APPROVE`, `action=DECLINE` or `action=POSTPONE`. `APPROVE` pays the customer, so verify first. See Nuvei's [guide](https://docs.nuvei.com/documentation/integration/webhooks/withdrawal-dmns/).
 
+Nuvei sets the address for these DMNs on your account, so ask its integration team to change it. A `notificationUrl` in the request is ignored, and so is the client's `url_details`.
+
 For custom DMN types with different field orderings:
 
 ```python
