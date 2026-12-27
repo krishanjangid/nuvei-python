@@ -228,7 +228,7 @@ class _ClientBase:
 
 
 class NuveiV2(_ClientBase):
-    """Synchronous REST 2.0 client. Nuvei labels this API Beta, so it can change.
+    """**Beta.** Synchronous REST 2.0 client. Nuvei labels this API Beta too, so it can change in a minor release.
 
     Usage::
 
@@ -301,7 +301,7 @@ class NuveiV2(_ClientBase):
 
 
 class AsyncNuveiV2(_ClientBase):
-    """Asynchronous REST 2.0 client. Same methods as :class:`NuveiV2`, awaited."""
+    """**Beta.** Asynchronous REST 2.0 client. Same methods as :class:`NuveiV2`, awaited."""
 
     def __init__(
         self,

@@ -469,7 +469,10 @@ status = client.financial.get_payout_status(
 
 ## REST 2.0 (Beta)
 
-`nuvei.v2` is a separate client for Nuvei's REST 2.0 API. Nuvei labels that API Beta, so a new version of its specification can change this module. Its tests run offline, not against Nuvei's sandbox, so test your flows there before going live.
+`nuvei.v2` is a separate client for Nuvei's REST 2.0 API. 
+> **Beta**: Nuvei labels this API Beta, and so do we. `NuveiV2` and `AsyncNuveiV2` can change in a minor release.
+>
+> Every operation has an offline test. No payment has been recorded in Nuvei's sandbox yet, so test your flows there before going live.
 
 ```python
 from decimal import Decimal
