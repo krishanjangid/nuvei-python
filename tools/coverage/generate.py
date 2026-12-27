@@ -31,8 +31,6 @@ SETUP = "out of scope: manual account or device setup"
 # Implemented methods that still have a known defect or an open question.
 METHOD_NOTES = {
     "addUPOCreditCardByToken": (DONE, "Unverified: `billingAddress` order in the checksum"),
-    "registerGooglePayDomains": (DONE, "`google_pay.register_domains`. Works in the sandbox"),
-    "googlePayMerchantInfoJwt": (DONE, "`google_pay.get_merchant_info`. Works in the sandbox, as a GET"),
 }
 
 UNLISTED_NOTES = {

@@ -59,8 +59,8 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/fundAccount`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#fundAccount) | done |  |
 | [`/ppp/api/v1/getAccountDetails`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getAccountDetails) | done |  |
 | [`/ppp/api/v1/getDocumentUrl`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getDocumentUrl) | done |  |
-| [`/ppp/api/v1/registerGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#registerGooglePayDomains) | done | `google_pay.register_domains`. Works in the sandbox |
-| [`/ppp/api/v1/googlePayMerchantInfoJwt`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#googlePayMerchantInfoJwt) | done | `google_pay.get_merchant_info`. Works in the sandbox, as a GET |
+| [`/ppp/api/v1/registerGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#registerGooglePayDomains) | done |  |
+| [`/ppp/api/v1/googlePayMerchantInfoJwt`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#googlePayMerchantInfoJwt) | done |  |
 | [`/ppp/api/v1/unregisterGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#unregisterGooglePayDomains) | done |  |
 | [`/ppp/api/v1/getRegisteredGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getRegisteredGooglePayDomains) | done |  |
 | [`/ppp/api/v1/createPlan`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#createPlan) | done |  |
