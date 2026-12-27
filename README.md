@@ -9,7 +9,7 @@
 [![License](https://img.shields.io/pypi/l/nuvei)](https://github.com/krishanjangid/nuvei-python/blob/main/LICENSE)
 [![GitHub Follows](https://img.shields.io/github/followers/krishanjangid?label=Github%20Follows)](https://github.com/krishanjangid)
 
-A lightweight Python wrapper for the **Nuvei REST API v1.0** — authentication, payments, 3D Secure, financial operations, subscriptions, user & payment option management, all in one package.
+A lightweight Python SDK for the **Nuvei REST API v1.0** and **v2.0 (Beta)** — payments, 3D Secure, Apple Pay and Google Pay, refunds, payouts, withdrawals, subscriptions, saved payment methods and webhooks, all in one package.
 
 **Requires Python 3.9+**
 
@@ -26,7 +26,7 @@ A lightweight Python wrapper for the **Nuvei REST API v1.0** — authentication,
 
 ## Features
 
-- **REST API v1.0** — authentication, payments, financial operations, 3D Secure, card operations, subscriptions, user & UPO management, advanced APM. See [Service Modules](#service-modules) for the list and [Not Covered Yet](#not-covered-yet) for the gaps
+- **REST API v1.0** — authentication, payments, financial operations, 3D Secure, card operations, subscriptions, user & UPO management, advanced APM, withdrawals, and links to Nuvei's hosted payment page. See [Service Modules](#service-modules)
 - **REST API v2.0 (Beta)** — a separate client in `nuvei.v2` with all 49 published operations. See [REST 2.0](#rest-20-beta)
 - **Sync and async clients** — powered by `httpx`
 - **Automatic checksum calculation** — SHA-256 (default) or MD5
