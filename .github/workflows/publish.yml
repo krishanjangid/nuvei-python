@@ -41,6 +41,9 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Check that the tag matches the version
+        run: grep -qxF "__version__ = \"${GITHUB_REF_NAME#v}\"" nuvei/__init__.py
+
       - name: Build release distributions
         run: |
           python -m pip install build
