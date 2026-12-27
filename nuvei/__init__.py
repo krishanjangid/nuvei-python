@@ -1,4 +1,4 @@
-"""Nuvei REST API v1.0 SDK for Python.
+"""Nuvei REST API v1.0 SDK for Python. The REST API v2.0 (Beta) client is in ``nuvei.v2``.
 
 Quickstart::
 
