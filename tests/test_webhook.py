@@ -9,7 +9,7 @@ from urllib.parse import parse_qs
 import pytest
 
 from nuvei.exceptions import ChecksumError, ConfigurationError
-from nuvei.webhook import verify_webhook, verify_webhook_generic
+from nuvei.webhook import verify_event_webhook, verify_webhook, verify_webhook_generic
 
 # Worked example published by Nuvei, including the digest:
 # https://docs.nuvei.com/documentation/integration/webhooks/payment-dmns
@@ -153,3 +153,51 @@ class TestVerifyWebhookGeneric:
     def test_unknown_secret_position(self):
         with pytest.raises(ConfigurationError, match="sufix"):
             verify_webhook_generic(self.PARAMS, "key", ["a"], secret_position="sufix", raise_on_failure=False)
+
+
+class TestVerifyEventWebhook:
+    # Nuvei's worked example, with the page's curly quotes and long dash typed as plain characters:
+    # https://docs.nuvei.com/documentation/integration/webhooks/control-panel
+    SECRET = "DlgOtMNE0DhcJelIQLzc1PN0zcEqugkplNRTeYorjRDgAX0aM4rab7BT9OVF2iuY"
+    DIGEST = "2729122933fb1f3296c590a630520a96443ab01fdc35c9885aab3855fa0677c6"
+    BODY = (
+        b'{"ClientId":151999723,"ClientName": "Test Client","EventType":"Chargeback",'
+        b'"EventDateUTC":"2022-05-18T08:21:23.3749665Z","EventCorrelationId":"0bd473cb-093b-4540-971b-6f0773be755b",'
+        b'"Chargeback":{"Date":"09/04/2018 10:37:17","StatusCategory":"Regular","Type":"Chargeback","Status":null,'
+        b'"Amount":10.25,"Currency":"eur","ChargebackReason":"10.4 - Other Fraud-Card Absent Environment",'
+        b'"ReasonMessage":"Other Fraud-Card Absent Environment","DisputeDueDate":null},'
+        b'"TransactionDetails":{"TransactionId":382511946222,"TransactionDate":"09/01/2018 10:37:17",'
+        b'"ClientUniqueId":null,"AcquirerName":"Demo Bank","MaskedCardNumber":"1***********1234",'
+        b'"Arn":"05295314304000000000456"}}'
+    )
+
+    def test_nuvei_published_example(self):
+        assert verify_event_webhook(self.BODY, self.DIGEST, self.SECRET) is True
+        assert verify_event_webhook(self.BODY.decode(), f" {self.DIGEST.upper()} ", self.SECRET) is True
+
+    def test_changed_body_or_secret(self):
+        assert verify_event_webhook(self.BODY.replace(b"10.25", b"10.26"), self.DIGEST, self.SECRET) is False
+        assert verify_event_webhook(self.BODY.replace(b": ", b":"), self.DIGEST, self.SECRET) is False
+        assert verify_event_webhook(self.BODY, self.DIGEST, "other") is False
+
+    @pytest.mark.parametrize("checksum", [None, "", "é" * 64, DIGEST[:-1], DIGEST + "0", DIGEST.encode(), [DIGEST], 0])
+    def test_malformed_checksum(self, checksum):
+        assert verify_event_webhook(self.BODY, checksum, self.SECRET) is False
+
+    @pytest.mark.parametrize("body", [None, {}, [], 5, "\ud800", b""])
+    def test_malformed_body(self, body):
+        assert verify_event_webhook(body, self.DIGEST, self.SECRET) is False
+
+
+@pytest.mark.parametrize("secret", ["", "  ", None])
+def test_empty_secret_is_refused(secret):
+    """Anyone could sign a webhook for a server whose secret is missing."""
+    forged = hashlib.sha256(b"115USD2020-11-13.13:22:343453459APPROVEDYour Product").hexdigest()
+    calls = [
+        lambda: verify_webhook({**DMN, "advanceResponseChecksum": forged}, secret, raise_on_failure=False),
+        lambda: verify_webhook_generic({"cs": "0" * 64}, secret, [], checksum_param="cs", raise_on_failure=False),
+        lambda: verify_event_webhook(b"{}", hashlib.sha256(b"{}").hexdigest(), secret),
+    ]
+    for call in calls:
+        with pytest.raises(ConfigurationError, match="empty"):
+            call()

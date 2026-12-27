@@ -35,12 +35,13 @@ class TestPayment:
             sessionToken="tok", amount="10.00", currency="USD",
             transactionType="Sale",
             paymentOption={"card": {"cardNumber": "4111111111111111"}},
-            userTokenId="user_1", isRebilling="0",
+            userTokenId="user_1", isRebilling="0", fieldNuveiAddsLater={"nested": ["x"]},
         )
         _, data = mock_request.call_args[0]
         assert data["transactionType"] == "Sale"
         assert data["userTokenId"] == "user_1"
         assert data["isRebilling"] == "0"
+        assert data["fieldNuveiAddsLater"] == {"nested": ["x"]}
 
 
 class TestPaymentCC:
