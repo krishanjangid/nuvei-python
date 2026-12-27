@@ -10,7 +10,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 
 | Section | Done | Planned | Out of scope |
 |---|---|---|---|
-| REST 1.0 methods | 43 | 25 | 0 |
+| REST 1.0 methods | 49 | 19 | 0 |
 | REST 2.0 operations | 0 | 49 | 0 |
 | Guides | 9 | 292 | 222 |
 | Methods in the SDK that Nuvei's reference no longer lists | 5 | 0 | 0 |
@@ -29,8 +29,8 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/refundTransaction`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#refundTransaction) | done | Unverified: `urlDetails` in the checksum |
 | [`/ppp/api/v1/voidTransaction`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#voidTransaction) | done | Unverified: `urlDetails` in the checksum |
 | [`/ppp/api/v1/payout`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#payout) | done |  |
-| [`/ppp/api/v1/p2pPayment`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#p2pPayment) | planned |  |
-| [`/ppp/api/v1/getTransactionDetails`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#getTransactionDetails) | planned |  |
+| [`/ppp/api/v1/p2pPayment`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#p2pPayment) | done |  |
+| [`/ppp/api/v1/getTransactionDetails`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#getTransactionDetails) | done |  |
 | [`/ppp/api/v1/getPaymentStatus`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#getPaymentStatus) | done |  |
 | [`/ppp/api/v1/getPayoutStatus`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#getPayoutStatus) | done |  |
 | [`/ppp/api/v1/accountCapture`](https://docs.nuvei.com/api/main/indexMain_v1_0.html?json#accountCapture) | done |  |
@@ -59,10 +59,10 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/fundAccount`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#fundAccount) | done |  |
 | [`/ppp/api/v1/getAccountDetails`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getAccountDetails) | done |  |
 | [`/ppp/api/v1/getDocumentUrl`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getDocumentUrl) | done |  |
-| [`/ppp/api/v1/registerGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#registerGooglePayDomains) | planned |  |
-| [`/ppp/api/v1/googlePayMerchantInfoJwt`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#googlePayMerchantInfoJwt) | planned |  |
-| [`/ppp/api/v1/unregisterGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#unregisterGooglePayDomains) | planned |  |
-| [`/ppp/api/v1/getRegisteredGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getRegisteredGooglePayDomains) | planned |  |
+| [`/ppp/api/v1/registerGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#registerGooglePayDomains) | done | Unverified: how Nuvei joins `domainNames` in the checksum |
+| [`/ppp/api/v1/googlePayMerchantInfoJwt`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#googlePayMerchantInfoJwt) | planned | The reference does not state the HTTP method |
+| [`/ppp/api/v1/unregisterGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#unregisterGooglePayDomains) | done | Unverified: how Nuvei joins `domainNames` in the checksum |
+| [`/ppp/api/v1/getRegisteredGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getRegisteredGooglePayDomains) | done |  |
 | [`/ppp/api/v1/createPlan`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#createPlan) | done |  |
 | [`/ppp/api/v1/editPlan`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editPlan) | done |  |
 | [`/ppp/api/v1/getPlansList`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getPlansList) | done | Unverified: how Nuvei joins `planIds` in the checksum |
@@ -87,7 +87,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/withdrawal/getNetDeposits`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getNetDeposits) | planned |  |
 | [`/ppp/api/withdrawal/updateNetDepositValue`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#updateNetDepositValue) | planned |  |
 | [`/ppp/api/withdrawal/getUserPaymentMethodNetDeposits`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getUserPaymentMethodNetDeposits) | planned |  |
-| [`/ppp/api/v1/preDisputeDecision`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#preDisputeDecision) | planned |  |
+| [`/ppp/api/v1/preDisputeDecision`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#preDisputeDecision) | done |  |
 
 ## REST 2.0 operations
 

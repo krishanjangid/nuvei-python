@@ -22,6 +22,13 @@ ACCOUNT_CAPTURE = Endpoint("accountCapture")
 GET_MCP_RATES = Endpoint("getMcpRates", read_only=True)
 GET_DCC_DETAILS = Endpoint("getDccDetails", read_only=True)
 
+GET_TRANSACTION_DETAILS = Endpoint("getTransactionDetails", [
+    "merchantId", "merchantSiteId", "transactionId", "clientUniqueId", "timeStamp", "secretKey",
+], read_only=True)
+P2P_PAYMENT = Endpoint("p2pPayment", [
+    "merchantId", "merchantSiteId", "clientRequestId", "amount", "currency", "timeStamp", "secretKey",
+])
+
 
 class PaymentService(Service[ResultT]):
     """Payment operations."""
@@ -69,6 +76,28 @@ class PaymentService(Service[ResultT]):
             session_token: The session token from ``openOrder`` or ``getSessionToken``.
         """
         return self._send(GET_PAYMENT_STATUS, {"sessionToken": session_token})
+
+    def get_transaction_details(self, **kwargs: Any) -> ResultT:
+        """Look up a card transaction (``/getTransactionDetails``).
+
+        Use it to find out what happened after ``UnknownOutcomeError``. The status is
+        in ``transactionDetails.transactionStatus``; ``is_approved`` reads it. If several
+        transactions share a ``clientUniqueId``, Nuvei returns only the latest.
+
+        Required kwargs (one of):
+            transactionId, clientUniqueId
+        """
+        return self._send(GET_TRANSACTION_DETAILS, kwargs)
+
+    def p2p_payment(self, **kwargs: Any) -> ResultT:
+        """Send money from one person to another (``/p2pPayment``).
+
+        The overall result is in ``operationStatus``; ``is_approved`` reads it.
+
+        Required kwargs:
+            sessionToken, amount, currency, senderDetails, recipientDetails
+        """
+        return self._send(P2P_PAYMENT, kwargs)
 
     def account_capture(self, **kwargs: Any) -> ResultT:
         """Capture APM account details for future use (``/accountCapture``).

@@ -48,6 +48,8 @@ ENDPOINTS: list[tuple[str, str, dict[str, Any], str]] = [
     ("payments", "payment_apm", MONEY, "paymentAPM"),
     ("payments", "init_payment", MONEY, "initPayment"),
     ("payments", "get_payment_status", {"session_token": "tok"}, "getPaymentStatus"),
+    ("payments", "get_transaction_details", {"transactionId": "t1", "clientUniqueId": "cu"}, "getTransactionDetails"),
+    ("payments", "p2p_payment", MONEY, "p2pPayment"),
     ("payments", "account_capture", {"sessionToken": "tok"}, "accountCapture"),
     ("payments", "get_mcp_rates", {"sessionToken": "tok"}, "getMcpRates"),
     ("payments", "get_dcc_details", {"sessionToken": "tok"}, "getDccDetails"),
@@ -99,6 +101,13 @@ ENDPOINTS: list[tuple[str, str, dict[str, Any], str]] = [
     ("advanced_apm", "fund_account", {"sessionToken": "tok"}, "fundAccount"),
     ("advanced_apm", "get_account_details", {"sessionToken": "tok"}, "getAccountDetails"),
     ("advanced_apm", "get_document_url", {"sessionToken": "tok"}, "getDocumentUrl"),
+    ("google_pay", "register_domains",
+     {"domainNames": ["a.example.com"], "agreedToGooglePayTermsAndConditions": "true"}, "registerGooglePayDomains"),
+    ("google_pay", "unregister_domains", {"domainNames": ["a.example.com"]}, "unregisterGooglePayDomains"),
+    ("google_pay", "get_registered_domains", {}, "getRegisteredGooglePayDomains"),
+    ("disputes", "pre_dispute_decision",
+     {"alertDetails": {"correlationId": "c1"}, "decisionDetails": {"decisionDescription": "previously_refunded"}},
+     "preDisputeDecision"),
 ]
 
 
@@ -113,8 +122,8 @@ async def test_request_contract(call, http, service, method, params, endpoint):
     if documented is None:
         assert ("checksum" in sent) == (endpoint in SIGNED_BUT_UNDOCUMENTED)
         return
-    values = {**sent, "merchantSecretKey": SECRET}
-    text = "".join(values.get(field, "") for field in documented["fields"])
+    values = {**sent, **sent.get("decisionDetails", {}), "merchantSecretKey": SECRET}
+    text = "".join("".join(values.get(field, "")) for field in documented["fields"])
     assert sent["checksum"] == hashlib.sha256(text.encode()).hexdigest()
     assert (sent["merchantId"], sent["merchantSiteId"]) == ("mid", "sid")
 

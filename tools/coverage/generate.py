@@ -40,6 +40,9 @@ METHOD_NOTES = {
     "addUPOCreditCard": (DONE, "Unverified: `billingAddress` order in the checksum"),
     "addUPOCreditCardByToken": (DONE, "Unverified: `billingAddress` order in the checksum"),
     "editUPOCC": (DONE, "Unverified: `billingAddress` order in the checksum"),
+    "registerGooglePayDomains": (DONE, "Unverified: how Nuvei joins `domainNames` in the checksum"),
+    "unregisterGooglePayDomains": (DONE, "Unverified: how Nuvei joins `domainNames` in the checksum"),
+    "googlePayMerchantInfoJwt": (PLANNED, "The reference does not state the HTTP method"),
     "initPayment": (DONE, "Unverified: sent with a checksum the reference does not ask for"),
     "verify3d": (DONE, "Unverified: sent without a checksum, as in the reference"),
 }
@@ -124,7 +127,7 @@ def implemented_endpoints() -> set[str]:
 
 def method_status(name: str, implemented: set[str]) -> tuple[str, str]:
     if name not in implemented:
-        return PLANNED, ""
+        return METHOD_NOTES.get(name, (PLANNED, ""))
     return METHOD_NOTES.get(name, (DONE, ""))
 
 

@@ -68,10 +68,10 @@ class DeclinedError(NuveiError):
     ``transaction_status`` is ``"DECLINED"`` or ``"ERROR"``.
     """
 
-    def __init__(self, message: str, *, response_body: dict[str, Any]) -> None:
+    def __init__(self, message: str, *, transaction_status: str, response_body: dict[str, Any]) -> None:
         super().__init__(message, details=response_body)
         self.response_body = response_body
-        self.transaction_status: str = response_body["transactionStatus"]
+        self.transaction_status = transaction_status
         self.gw_error_code = response_body.get("gwErrorCode")
         self.gw_error_reason = response_body.get("gwErrorReason")
 

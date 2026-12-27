@@ -23,7 +23,7 @@ CREDENTIALS = ("mid", "sid", "secret", "test")
 LOOKUPS = {
     "getPaymentStatus", "getMcpRates", "getDccDetails", "getPayoutStatus", "getOrderDetails", "getCardDetails",
     "getUserDetails", "getUserUPOs", "getMerchantPaymentMethods", "getPlansList", "getSubscriptionsList",
-    "getSubscriptionPlans", "getAccountDetails",
+    "getSubscriptionPlans", "getAccountDetails", "getTransactionDetails", "getRegisteredGooglePayDomains",
 }
 
 
