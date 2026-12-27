@@ -88,7 +88,7 @@ __all__ = [
     "LOCALES",
 ]
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 if _TYPE_CHECKING:
     from .constants import COUNTRY_CODES, CURRENCIES, LOCALES
