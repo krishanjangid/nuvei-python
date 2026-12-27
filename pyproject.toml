@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "nuvei"
 dynamic = ["version"]
-description = "Nuvei REST API v1.0 SDK for Python — payment processing, 3D Secure, subscriptions, and more."
+description = "Nuvei REST API 1.0 and 2.0 SDK for Python — payment processing, 3D Secure, subscriptions, and more."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

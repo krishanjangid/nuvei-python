@@ -131,7 +131,8 @@ The main gaps are below. [docs/coverage.md](https://github.com/krishanjangid/nuv
 - `googlePayMerchantInfoJwt`
 - The withdrawal API (`/ppp/api/withdrawal/`)
 - Verification of Control Panel event and withdrawal webhooks
-- REST 2.0 webhooks
+- REST 2.0 webhooks. `verify_webhook` checks REST 1.0 ones only
+- The REST 2.0 `/network-tokens` calls and `GET /buyers`, which are missing from Nuvei's published specification
 
 `payment_cc`, `payment_apm`, `dynamic3d` and `get_order_details` call endpoints that Nuvei's current reference no longer lists. The sandbox still serves them. It no longer serves `get_subscription_plans`, which is deprecated; use `get_plans_list`.
 
@@ -468,7 +469,7 @@ status = client.financial.get_payout_status(
 
 ## REST 2.0 (Beta)
 
-`nuvei.v2` is a separate client for Nuvei's REST 2.0 API. Nuvei labels that API Beta, so a new version of its specification can change this module. The SDK's REST 2.0 client has not been run against Nuvei's sandbox yet; test your flows there before going live.
+`nuvei.v2` is a separate client for Nuvei's REST 2.0 API. Nuvei labels that API Beta, so a new version of its specification can change this module. Its tests run offline, not against Nuvei's sandbox, so test your flows there before going live.
 
 ```python
 from decimal import Decimal
@@ -501,9 +502,10 @@ if is_approved(payment):
 
 `AsyncNuveiV2` has the same methods, awaited. The groups are `payments`, `accounts`, `orders`, `data`, `disputes`, `currency`, `balances`, `apple_pay`, `google_pay`, `paypal` and `paze`. Request and response types are in `nuvei.v2.types`.
 
-- **Authentication** — pass `api_key`, or `access_token` for a bearer token. Nuvei accepts only an API key for balances and for updating or reading an order.
+- **Authentication** — pass `api_key`, or `access_token` for a bearer token. REST 1.0 credentials don't work here: get the API key and entity ID from [REST 2.0 API Credentials](https://docs.nuvei.com/documentation/control-panel-docs/settings/rest-2-0-api-credentials/) in Nuvei's Control Panel. Nuvei accepts only an API key for balances and for updating or reading an order.
 - **Amounts** — REST 2.0 sends amounts as JSON numbers. Pass `Decimal` or `int`; a `float` raises `ValidationError`. Amounts in responses are `Decimal` or `int`.
 - **Idempotency** — payments, account captures and `orders.create` send an idempotency key, generated if you don't pass one. Nuvei returns the original response for the same key within fifteen minutes. After an `UnknownOutcomeError`, resend the same request with the key in `error.idempotency_key` inside that time.
+- **Dates** — `data.get_transactions` needs full UTC times such as `"2026-12-01T00:00:00Z"`. Nuvei rejects a plain date.
 - **Retries** — `max_retries` repeats lookups. It repeats a payment only when the connection failed before anything was sent.
 - **Saved cards** — if you leave out `paymentOption.store`, Nuvei saves the card for the buyer and requires `buyerDetails.buyerId`. The example uses `"none"`, so nothing is saved.
 - **Approvals** — `is_approved` is also true for an approved `Auth`, which Nuvei reports as `authorizedOnly`. It still has to be settled.
