@@ -4,14 +4,26 @@ from __future__ import annotations
 
 import logging
 import uuid
+from collections.abc import Sequence
 from datetime import datetime, timezone
 from typing import Any
 
 import httpx
 
+from ._endpoint import Endpoint
 from .checksum import HashAlgorithm, build_checksum_string, calculate_checksum
 from .config import Environment, ServerConfig
 from .exceptions import APIError, AuthenticationError, InvalidResponseError, TransportError, ValidationError
+from .services.advanced_apm import AdvancedAPMService
+from .services.authentication import AuthenticationService
+from .services.card_operations import CardOperationsService
+from .services.financial import FinancialService
+from .services.orders import OrderService
+from .services.payments import PaymentService
+from .services.subscriptions import SubscriptionService
+from .services.three_d_secure import ThreeDSecureService
+from .services.user_payment_options import UserPaymentOptionService
+from .services.users import UserService
 
 _SOURCE_APPLICATION = "PYTHON_SDK"
 _BODY_EXCERPT_LENGTH = 500
@@ -97,7 +109,7 @@ class _ClientBase:
     def _sign(
         self,
         data: dict[str, Any],
-        checksum_fields: list[str],
+        checksum_fields: Sequence[str],
     ) -> dict[str, Any]:
         """Inject credentials and compute + attach checksum."""
         data = self._inject_credentials(data)
@@ -112,6 +124,13 @@ class _ClientBase:
         )
         data["checksum"] = calculate_checksum([raw], algorithm=self.algorithm)
         return data
+
+    def _prepare(self, endpoint: Endpoint, params: dict[str, Any]) -> dict[str, Any]:
+        """Return the request body for *endpoint*: params, credentials and checksum."""
+        data = {**params}
+        if endpoint.checksum is not None:
+            return self._sign(data, endpoint.checksum)
+        return self._inject_credentials(data) if endpoint.credentials else data
 
     def _cache_session_token(self, body: dict[str, Any]) -> None:
         """Cache the session token from a successful response."""
@@ -189,17 +208,6 @@ class Nuvei(_ClientBase):
         super().__init__(*args, **kwargs)
         self._http = httpx.Client(timeout=self.timeout)
 
-        from .services.advanced_apm import AdvancedAPMService
-        from .services.authentication import AuthenticationService
-        from .services.card_operations import CardOperationsService
-        from .services.financial import FinancialService
-        from .services.orders import OrderService
-        from .services.payments import PaymentService
-        from .services.subscriptions import SubscriptionService
-        from .services.three_d_secure import ThreeDSecureService
-        from .services.user_payment_options import UserPaymentOptionService
-        from .services.users import UserService
-
         self.authentication = AuthenticationService(self)
         self.payments = PaymentService(self)
         self.financial = FinancialService(self)
@@ -222,6 +230,9 @@ class Nuvei(_ClientBase):
         return self.orders.open_order(**kwargs)
 
     # -- low-level request --
+
+    def _send(self, endpoint: Endpoint, params: dict[str, Any]) -> dict[str, Any]:
+        return self.request(endpoint.name, self._prepare(endpoint, params))
 
     def request(self, endpoint: str, data: dict[str, Any]) -> dict[str, Any]:
         """POST *data* as JSON to the given *endpoint* and return the parsed response."""
@@ -271,27 +282,16 @@ class AsyncNuvei(_ClientBase):
         super().__init__(*args, **kwargs)
         self._http = httpx.AsyncClient(timeout=self.timeout)
 
-        from .services.advanced_apm import AsyncAdvancedAPMService
-        from .services.authentication import AsyncAuthenticationService
-        from .services.card_operations import AsyncCardOperationsService
-        from .services.financial import AsyncFinancialService
-        from .services.orders import AsyncOrderService
-        from .services.payments import AsyncPaymentService
-        from .services.subscriptions import AsyncSubscriptionService
-        from .services.three_d_secure import AsyncThreeDSecureService
-        from .services.user_payment_options import AsyncUserPaymentOptionService
-        from .services.users import AsyncUserService
-
-        self.authentication = AsyncAuthenticationService(self)
-        self.payments = AsyncPaymentService(self)
-        self.financial = AsyncFinancialService(self)
-        self.three_d_secure = AsyncThreeDSecureService(self)
-        self.card_operations = AsyncCardOperationsService(self)
-        self.users = AsyncUserService(self)
-        self.user_payment_options = AsyncUserPaymentOptionService(self)
-        self.subscriptions = AsyncSubscriptionService(self)
-        self.orders = AsyncOrderService(self)
-        self.advanced_apm = AsyncAdvancedAPMService(self)
+        self.authentication = AuthenticationService(self)
+        self.payments = PaymentService(self)
+        self.financial = FinancialService(self)
+        self.three_d_secure = ThreeDSecureService(self)
+        self.card_operations = CardOperationsService(self)
+        self.users = UserService(self)
+        self.user_payment_options = UserPaymentOptionService(self)
+        self.subscriptions = SubscriptionService(self)
+        self.orders = OrderService(self)
+        self.advanced_apm = AdvancedAPMService(self)
 
     async def get_session_token(self, **kwargs: Any) -> dict[str, Any]:
         result = await self.authentication.get_session_token(**kwargs)
@@ -300,6 +300,9 @@ class AsyncNuvei(_ClientBase):
 
     async def open_order(self, **kwargs: Any) -> dict[str, Any]:
         return await self.orders.open_order(**kwargs)
+
+    async def _send(self, endpoint: Endpoint, params: dict[str, Any]) -> dict[str, Any]:
+        return await self.request(endpoint.name, self._prepare(endpoint, params))
 
     async def request(self, endpoint: str, data: dict[str, Any]) -> dict[str, Any]:
         url = self.server_config.endpoint(endpoint)

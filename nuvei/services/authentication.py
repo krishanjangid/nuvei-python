@@ -2,23 +2,21 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-if TYPE_CHECKING:
-    from ..client import AsyncNuvei, Nuvei
+from .._endpoint import Endpoint, ResultT, Service
 
 SESSION_TOKEN_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "clientRequestId", "timeStamp", "secretKey",
 ]
 
+GET_SESSION_TOKEN = Endpoint("getSessionToken", SESSION_TOKEN_CHECKSUM_FIELDS)
 
-class AuthenticationService:
-    """Synchronous authentication operations."""
 
-    def __init__(self, client: Nuvei) -> None:
-        self._client = client
+class AuthenticationService(Service[ResultT]):
+    """Authentication operations."""
 
-    def get_session_token(self, **kwargs: Any) -> dict[str, Any]:
+    def get_session_token(self, **kwargs: Any) -> ResultT:
         """Obtain a ``sessionToken`` (valid for 10 minutes).
 
         All keyword arguments are merged into the request body, allowing you
@@ -26,18 +24,7 @@ class AuthenticationService:
 
         Returns the full API response dict which includes ``sessionToken``.
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, SESSION_TOKEN_CHECKSUM_FIELDS)
-        return self._client.request("getSessionToken", data)
+        return self._send(GET_SESSION_TOKEN, kwargs)
 
 
-class AsyncAuthenticationService:
-    """Asynchronous authentication operations."""
-
-    def __init__(self, client: AsyncNuvei) -> None:
-        self._client = client
-
-    async def get_session_token(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, SESSION_TOKEN_CHECKSUM_FIELDS)
-        return await self._client.request("getSessionToken", data)
+AsyncAuthenticationService = AuthenticationService

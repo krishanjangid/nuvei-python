@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-if TYPE_CHECKING:
-    from ..client import AsyncNuvei, Nuvei
+from .._endpoint import Endpoint, ResultT, Service
 
 AUTHORIZE3D_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "clientRequestId",
@@ -17,9 +16,13 @@ DYNAMIC3D_CHECKSUM_FIELDS = [
     "amount", "currency", "timeStamp", "secretKey",
 ]
 
+AUTHORIZE3D = Endpoint("authorize3d", AUTHORIZE3D_CHECKSUM_FIELDS)
+VERIFY3D = Endpoint("verify3d")
+DYNAMIC3D = Endpoint("dynamic3D", DYNAMIC3D_CHECKSUM_FIELDS)
 
-class ThreeDSecureService:
-    """Synchronous 3D Secure operations.
+
+class ThreeDSecureService(Service[ResultT]):
+    """3D Secure operations.
 
     These endpoints authenticate the cardholder without taking a payment:
         1. ``initPayment`` → check if the card supports 3DS
@@ -35,10 +38,7 @@ class ThreeDSecureService:
     ``paymentOption.card.threeD.methodNotificationUrl`` in the ``initPayment`` call.
     """
 
-    def __init__(self, client: Nuvei) -> None:
-        self._client = client
-
-    def authorize3d(self, **kwargs: Any) -> dict[str, Any]:
+    def authorize3d(self, **kwargs: Any) -> ResultT:
         """Authenticate the cardholder without taking a payment (``/authorize3d``).
 
         Called before any challenge. If ``transactionStatus`` is ``REDIRECT``,
@@ -48,22 +48,18 @@ class ThreeDSecureService:
             sessionToken, amount, currency, paymentOption (with ``card.threeD``),
             relatedTransactionId (from ``initPayment``), billingAddress, deviceDetails
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, AUTHORIZE3D_CHECKSUM_FIELDS)
-        return self._client.request("authorize3d", data)
+        return self._send(AUTHORIZE3D, kwargs)
 
-    def verify3d(self, **kwargs: Any) -> dict[str, Any]:
+    def verify3d(self, **kwargs: Any) -> ResultT:
         """Fetch the authentication result after a challenge (``/verify3d``).
 
         Required kwargs:
             sessionToken, amount, currency, paymentOption,
             relatedTransactionId (from ``authorize3d``), billingAddress, deviceDetails
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return self._client.request("verify3d", data)
+        return self._send(VERIFY3D, kwargs)
 
-    def dynamic3d(self, **kwargs: Any) -> dict[str, Any]:
+    def dynamic3d(self, **kwargs: Any) -> ResultT:
         """Legacy Dynamic 3D endpoint (``/dynamic3D``).
 
         Required kwargs:
@@ -71,28 +67,7 @@ class ThreeDSecureService:
         Optional:
             isDynamic3D, dynamic3DMode
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, DYNAMIC3D_CHECKSUM_FIELDS)
-        return self._client.request("dynamic3D", data)
+        return self._send(DYNAMIC3D, kwargs)
 
 
-class AsyncThreeDSecureService:
-    """Asynchronous 3D Secure operations."""
-
-    def __init__(self, client: AsyncNuvei) -> None:
-        self._client = client
-
-    async def authorize3d(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, AUTHORIZE3D_CHECKSUM_FIELDS)
-        return await self._client.request("authorize3d", data)
-
-    async def verify3d(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return await self._client.request("verify3d", data)
-
-    async def dynamic3d(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, DYNAMIC3D_CHECKSUM_FIELDS)
-        return await self._client.request("dynamic3D", data)
+AsyncThreeDSecureService = ThreeDSecureService

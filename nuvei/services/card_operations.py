@@ -2,23 +2,22 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-if TYPE_CHECKING:
-    from ..client import AsyncNuvei, Nuvei
+from .._endpoint import Endpoint, ResultT, Service
 
 CARD_TOKENIZATION_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "clientRequestId", "timeStamp", "secretKey",
 ]
 
+CARD_TOKENIZATION = Endpoint("cardTokenization", credentials=False)
+GET_CARD_DETAILS = Endpoint("getCardDetails")
 
-class CardOperationsService:
-    """Synchronous card operation endpoints."""
 
-    def __init__(self, client: Nuvei) -> None:
-        self._client = client
+class CardOperationsService(Service[ResultT]):
+    """Card operation endpoints."""
 
-    def card_tokenization(self, **kwargs: Any) -> dict[str, Any]:
+    def card_tokenization(self, **kwargs: Any) -> ResultT:
         """Tokenize a credit card (``/cardTokenization``).
 
         Stores card details and returns a temporary token that can be used
@@ -28,10 +27,9 @@ class CardOperationsService:
             sessionToken, cardData (object with cardNumber, cardHolderName,
             expirationMonth, expirationYear, CVV)
         """
-        data: dict[str, Any] = {**kwargs}
-        return self._client.request("cardTokenization", data)
+        return self._send(CARD_TOKENIZATION, kwargs)
 
-    def get_card_details(self, **kwargs: Any) -> dict[str, Any]:
+    def get_card_details(self, **kwargs: Any) -> ResultT:
         """Retrieve card details by BIN (``/getCardDetails``).
 
         Returns card brand, type (credit/debit), issuing country, and whether
@@ -40,22 +38,7 @@ class CardOperationsService:
         Required kwargs:
             sessionToken, cardNumber (first 6-8 digits, i.e. BIN)
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return self._client.request("getCardDetails", data)
+        return self._send(GET_CARD_DETAILS, kwargs)
 
 
-class AsyncCardOperationsService:
-    """Asynchronous card operation endpoints."""
-
-    def __init__(self, client: AsyncNuvei) -> None:
-        self._client = client
-
-    async def card_tokenization(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        return await self._client.request("cardTokenization", data)
-
-    async def get_card_details(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._inject_credentials(data)
-        return await self._client.request("getCardDetails", data)
+AsyncCardOperationsService = CardOperationsService

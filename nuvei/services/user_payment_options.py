@@ -8,10 +8,9 @@ Endpoints: ``/addUPOCreditCard``, ``/addUPOCreditCardByTempToken``,
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-if TYPE_CHECKING:
-    from ..client import AsyncNuvei, Nuvei
+from .._endpoint import Endpoint, ResultT, Service
 
 UPO_SIMPLE_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "userTokenId", "clientRequestId",
@@ -60,14 +59,23 @@ MERCHANT_PM_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "clientRequestId", "timeStamp", "secretKey",
 ]
 
+ADD_UPO_CREDIT_CARD = Endpoint("addUPOCreditCard", ADD_CREDIT_CARD_CHECKSUM_FIELDS)
+ADD_UPO_CREDIT_CARD_BY_TEMP_TOKEN = Endpoint("addUPOCreditCardByTempToken", UPO_SESSION_CHECKSUM_FIELDS)
+ADD_UPO_CREDIT_CARD_BY_TOKEN = Endpoint("addUPOCreditCardByToken", ADD_CREDIT_CARD_BY_TOKEN_CHECKSUM_FIELDS)
+ADD_UPO_APM = Endpoint("addUPOAPM", ADD_UPO_APM_CHECKSUM_FIELDS)
+EDIT_UPO_CC = Endpoint("editUPOCC", EDIT_UPO_CC_CHECKSUM_FIELDS)
+EDIT_UPO_APM = Endpoint("editUPOAPM", EDIT_UPO_APM_CHECKSUM_FIELDS)
+GET_USER_UPOS = Endpoint("getUserUPOs", GET_UPOS_CHECKSUM_FIELDS)
+DELETE_UPO = Endpoint("deleteUPO", UPO_SIMPLE_CHECKSUM_FIELDS)
+SUSPEND_UPO = Endpoint("suspendUPO", UPO_SIMPLE_CHECKSUM_FIELDS)
+ENABLE_UPO = Endpoint("enableUPO", UPO_SIMPLE_CHECKSUM_FIELDS)
+GET_MERCHANT_PAYMENT_METHODS = Endpoint("getMerchantPaymentMethods", MERCHANT_PM_CHECKSUM_FIELDS)
 
-class UserPaymentOptionService:
-    """Synchronous UPO management."""
 
-    def __init__(self, client: Nuvei) -> None:
-        self._client = client
+class UserPaymentOptionService(Service[ResultT]):
+    """UPO management."""
 
-    def add_upo_credit_card(self, **kwargs: Any) -> dict[str, Any]:
+    def add_upo_credit_card(self, **kwargs: Any) -> ResultT:
         """Add a credit card as a User Payment Option (``/addUPOCreditCard``).
 
         Required kwargs:
@@ -75,21 +83,17 @@ class UserPaymentOptionService:
         Optional:
             billingAddress (object), userPaymentOptionId
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, ADD_CREDIT_CARD_CHECKSUM_FIELDS)
-        return self._client.request("addUPOCreditCard", data)
+        return self._send(ADD_UPO_CREDIT_CARD, kwargs)
 
-    def add_upo_credit_card_by_temp_token(self, **kwargs: Any) -> dict[str, Any]:
+    def add_upo_credit_card_by_temp_token(self, **kwargs: Any) -> ResultT:
         """Add a credit card UPO using a temporary token (``/addUPOCreditCardByTempToken``).
 
         Required kwargs:
             sessionToken, userTokenId, ccTempToken
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, UPO_SESSION_CHECKSUM_FIELDS)
-        return self._client.request("addUPOCreditCardByTempToken", data)
+        return self._send(ADD_UPO_CREDIT_CARD_BY_TEMP_TOKEN, kwargs)
 
-    def add_upo_credit_card_by_token(self, **kwargs: Any) -> dict[str, Any]:
+    def add_upo_credit_card_by_token(self, **kwargs: Any) -> ResultT:
         """Add a credit card UPO by permanent token (``/addUPOCreditCardByToken``).
 
         Required kwargs:
@@ -98,11 +102,9 @@ class UserPaymentOptionService:
         Optional:
             billingAddress
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, ADD_CREDIT_CARD_BY_TOKEN_CHECKSUM_FIELDS)
-        return self._client.request("addUPOCreditCardByToken", data)
+        return self._send(ADD_UPO_CREDIT_CARD_BY_TOKEN, kwargs)
 
-    def add_upo_apm(self, **kwargs: Any) -> dict[str, Any]:
+    def add_upo_apm(self, **kwargs: Any) -> ResultT:
         """Add an Alternative Payment Method as a UPO (``/addUPOAPM``).
 
         Required kwargs:
@@ -110,11 +112,9 @@ class UserPaymentOptionService:
         Optional:
             billingAddress
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, ADD_UPO_APM_CHECKSUM_FIELDS)
-        return self._client.request("addUPOAPM", data)
+        return self._send(ADD_UPO_APM, kwargs)
 
-    def edit_upo_cc(self, **kwargs: Any) -> dict[str, Any]:
+    def edit_upo_cc(self, **kwargs: Any) -> ResultT:
         """Edit an existing credit card UPO (``/editUPOCC``).
 
         Required kwargs:
@@ -122,11 +122,9 @@ class UserPaymentOptionService:
         Optional:
             billingAddress
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, EDIT_UPO_CC_CHECKSUM_FIELDS)
-        return self._client.request("editUPOCC", data)
+        return self._send(EDIT_UPO_CC, kwargs)
 
-    def edit_upo_apm(self, **kwargs: Any) -> dict[str, Any]:
+    def edit_upo_apm(self, **kwargs: Any) -> ResultT:
         """Edit an existing APM UPO (``/editUPOAPM``).
 
         Required kwargs:
@@ -134,118 +132,47 @@ class UserPaymentOptionService:
         Optional:
             billingAddress
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, EDIT_UPO_APM_CHECKSUM_FIELDS)
-        return self._client.request("editUPOAPM", data)
+        return self._send(EDIT_UPO_APM, kwargs)
 
-    def get_user_upos(self, **kwargs: Any) -> dict[str, Any]:
+    def get_user_upos(self, **kwargs: Any) -> ResultT:
         """Retrieve all UPOs for a user (``/getUserUPOs``).
 
         Required kwargs:
             userTokenId
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, GET_UPOS_CHECKSUM_FIELDS)
-        return self._client.request("getUserUPOs", data)
+        return self._send(GET_USER_UPOS, kwargs)
 
-    def delete_upo(self, **kwargs: Any) -> dict[str, Any]:
+    def delete_upo(self, **kwargs: Any) -> ResultT:
         """Permanently delete a UPO (``/deleteUPO``).
 
         Required kwargs:
             userTokenId, userPaymentOptionId
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, UPO_SIMPLE_CHECKSUM_FIELDS)
-        return self._client.request("deleteUPO", data)
+        return self._send(DELETE_UPO, kwargs)
 
-    def suspend_upo(self, **kwargs: Any) -> dict[str, Any]:
+    def suspend_upo(self, **kwargs: Any) -> ResultT:
         """Temporarily suspend a UPO (``/suspendUPO``).
 
         Required kwargs:
             userTokenId, userPaymentOptionId
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, UPO_SIMPLE_CHECKSUM_FIELDS)
-        return self._client.request("suspendUPO", data)
+        return self._send(SUSPEND_UPO, kwargs)
 
-    def enable_upo(self, **kwargs: Any) -> dict[str, Any]:
+    def enable_upo(self, **kwargs: Any) -> ResultT:
         """Re-enable a previously suspended UPO (``/enableUPO``).
 
         Required kwargs:
             userTokenId, userPaymentOptionId
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, UPO_SIMPLE_CHECKSUM_FIELDS)
-        return self._client.request("enableUPO", data)
+        return self._send(ENABLE_UPO, kwargs)
 
-    def get_merchant_payment_methods(self, **kwargs: Any) -> dict[str, Any]:
+    def get_merchant_payment_methods(self, **kwargs: Any) -> ResultT:
         """List all payment methods available for the merchant (``/getMerchantPaymentMethods``).
 
         Optional kwargs:
             sessionToken, currencyCode, countryCode, languageCode
         """
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, MERCHANT_PM_CHECKSUM_FIELDS)
-        return self._client.request("getMerchantPaymentMethods", data)
+        return self._send(GET_MERCHANT_PAYMENT_METHODS, kwargs)
 
 
-class AsyncUserPaymentOptionService:
-    """Asynchronous UPO management."""
-
-    def __init__(self, client: AsyncNuvei) -> None:
-        self._client = client
-
-    async def add_upo_credit_card(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, ADD_CREDIT_CARD_CHECKSUM_FIELDS)
-        return await self._client.request("addUPOCreditCard", data)
-
-    async def add_upo_credit_card_by_temp_token(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, UPO_SESSION_CHECKSUM_FIELDS)
-        return await self._client.request("addUPOCreditCardByTempToken", data)
-
-    async def add_upo_credit_card_by_token(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, ADD_CREDIT_CARD_BY_TOKEN_CHECKSUM_FIELDS)
-        return await self._client.request("addUPOCreditCardByToken", data)
-
-    async def add_upo_apm(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, ADD_UPO_APM_CHECKSUM_FIELDS)
-        return await self._client.request("addUPOAPM", data)
-
-    async def edit_upo_cc(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, EDIT_UPO_CC_CHECKSUM_FIELDS)
-        return await self._client.request("editUPOCC", data)
-
-    async def edit_upo_apm(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, EDIT_UPO_APM_CHECKSUM_FIELDS)
-        return await self._client.request("editUPOAPM", data)
-
-    async def get_user_upos(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, GET_UPOS_CHECKSUM_FIELDS)
-        return await self._client.request("getUserUPOs", data)
-
-    async def delete_upo(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, UPO_SIMPLE_CHECKSUM_FIELDS)
-        return await self._client.request("deleteUPO", data)
-
-    async def suspend_upo(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, UPO_SIMPLE_CHECKSUM_FIELDS)
-        return await self._client.request("suspendUPO", data)
-
-    async def enable_upo(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, UPO_SIMPLE_CHECKSUM_FIELDS)
-        return await self._client.request("enableUPO", data)
-
-    async def get_merchant_payment_methods(self, **kwargs: Any) -> dict[str, Any]:
-        data: dict[str, Any] = {**kwargs}
-        data = self._client._sign(data, MERCHANT_PM_CHECKSUM_FIELDS)
-        return await self._client.request("getMerchantPaymentMethods", data)
+AsyncUserPaymentOptionService = UserPaymentOptionService
