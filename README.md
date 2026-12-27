@@ -129,7 +129,7 @@ The main gaps are below. [docs/coverage.md](https://github.com/krishanjangid/nuv
 
 - `googlePayMerchantInfoJwt`
 - The withdrawal API (`/ppp/api/withdrawal/`)
-- Verification of Control Panel event and withdrawal webhooks
+- Verification of withdrawal webhooks
 - REST 2.0
 
 `payment_cc`, `payment_apm`, `dynamic3d` and `get_order_details` call endpoints that Nuvei's current reference no longer lists. The sandbox still serves them. It no longer serves `get_subscription_plans`, which is deprecated; use `get_plans_list`.
@@ -463,11 +463,57 @@ status = client.financial.get_payout_status(
 )
 ```
 
+### Flow 9: Apple Pay and Google Pay
+
+Send the encrypted token from the wallet in `externalToken`, in place of the card number.
+
+```python
+card = {
+    "cardHolderName": "Jane Smith",
+    "externalToken": {
+        "externalTokenProvider": "GooglePay",  # or "ApplePay"
+        "mobileToken": mobile_token,  # the string from your frontend
+    },
+}
+order = {
+    "sessionToken": session_token,
+    "amount": "49.99",
+    "currency": "USD",
+    "clientUniqueId": "order-1001",
+    "billingAddress": {"country": "US", "email": "jane@example.com"},
+    "deviceDetails": {"ipAddress": "203.0.113.10"},
+}
+payment = client.payments.payment(**order, transactionType="Sale", paymentOption={"card": card})
+```
+
+- **Google Pay**: `mobileToken` is `JSON.stringify(paymentData.paymentMethodData)`. Send the whole object, not only the token inside it.
+- **Apple Pay**: `mobileToken` is the token Nuvei's `sc_api_applepay.min.js` returns. Turn it into a JSON string if it arrives as an object.
+- **Session token**: use one for all the calls of a payment. If Nuvei issued your Google Pay `merchantInfo`, use the session token it was issued for.
+- **3D Secure**: Flow 3 works with this `card` too. Send `externalToken` again at every step.
+- **Saving the card**: add `userTokenId`, and Nuvei returns a `userPaymentOptionId`.
+- **Your own decryption**: send `cardNumber`, `expirationMonth`, `expirationYear`, `brand` and `last4Digits` in `card`, and put `cryptogram` and the optional `eciProvider` in `externalToken` instead of `mobileToken`. Apple Pay also needs `deviceDetails.deviceManufacturerIdentifier`.
+
+Treat the token as card data: don't log or store it. Nuvei's guides: [Apple Pay](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-rest-api/), [Google Pay](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-integration-3ds/).
+
+### Additional Fields
+
+Methods send every keyword argument you pass, so you can use any field in Nuvei's reference, including ones this README doesn't mention:
+
+```python
+client.payments.payment(
+    ...,
+    customData="campaign-42",
+    dynamicDescriptor={"merchantName": "My Shop", "merchantPhone": "5551234567"},
+)
+```
+
+The SDK doesn't check field names, so a misspelled one goes to Nuvei as it is. It always calculates `checksum` itself. It fills in `merchantId`, `merchantSiteId`, `clientRequestId` and `timeStamp` unless you pass them.
+
 ---
 
 ## Webhook (DMN) Verification
 
-Nuvei sends Direct Merchant Notifications (DMN) to your server after transaction events. Always verify the checksum.
+Nuvei sends Direct Merchant Notifications (DMN) to your server after transaction events. Always verify the checksum. An empty secret key raises `ConfigurationError`, because anyone could sign for it.
 
 ```python
 from nuvei import verify_webhook
@@ -486,6 +532,16 @@ def handle_nuvei_webhook(params: dict):
 ```
 
 `params` can hold plain strings or the one-item lists `urllib.parse.parse_qs` returns. Nuvei also sends `PPP_TransactionID` as `PPP_TransactionId`, so look it up case-insensitively in your handler.
+
+Control Panel events, such as chargebacks, are JSON and carry their checksum in a header. Verify the raw body before you parse it:
+
+```python
+from nuvei import verify_event_webhook
+
+is_valid = verify_event_webhook(raw_body, headers.get("checksum"), merchant_secret_key="your_secret_key")
+```
+
+`verify_webhook` was checked with real sandbox deliveries for a sale, an auth, a settle, a refund, a void and a decline. `verify_event_webhook` was checked with the example Nuvei publishes, not with a real event.
 
 For custom DMN types with different field orderings:
 

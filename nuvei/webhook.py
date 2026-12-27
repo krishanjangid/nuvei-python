@@ -61,8 +61,9 @@ def verify_webhook(
 
     Raises:
         ChecksumError: If verification fails and *raise_on_failure* is *True*.
-        ConfigurationError: If *algorithm* is not supported.
+        ConfigurationError: If *algorithm* is not supported or the secret key is empty.
     """
+    _require_secret(merchant_secret_key)
     received = _received_digest(params, "advanceResponseChecksum", ignore_case=True)
     values = [_single_value(params, field, ignore_case=True) for field in _DMN_CHECKSUM_FIELDS]
     candidates = [values]
@@ -104,8 +105,9 @@ def verify_webhook_generic(
 
     Raises:
         ChecksumError: If verification fails and *raise_on_failure* is *True*.
-        ConfigurationError: If *algorithm* or *secret_position* is not supported.
+        ConfigurationError: If *algorithm* or *secret_position* is not supported, or the secret key is empty.
     """
+    _require_secret(merchant_secret_key)
     if secret_position not in ("prefix", "suffix"):
         raise ConfigurationError(f"Unknown secret_position {secret_position!r}; use 'prefix' or 'suffix'")
 
@@ -113,6 +115,39 @@ def verify_webhook_generic(
     values: list[str | None] = [_single_value(params, field) for field in checksum_fields]
     parts = [merchant_secret_key, *values] if secret_position == "prefix" else [*values, merchant_secret_key]
     return _result(_digest_matches(received, parts, algorithm), received, checksum_param, raise_on_failure)
+
+
+def verify_event_webhook(body: bytes | str, checksum: str | None, merchant_secret_key: str) -> bool:
+    """Verify a Control Panel event DMN, such as a chargeback, against its ``checksum`` header.
+
+    Pass the request body exactly as it arrived. Parsing and re-encoding the JSON changes it.
+
+    Args:
+        body: The raw request body.
+        checksum: The value of the ``checksum`` request header.
+        merchant_secret_key: Your merchant secret key.
+
+    Returns:
+        *True* if the checksum is valid, and *False* for anything else Nuvei did not sign.
+
+    Raises:
+        ConfigurationError: If the secret key is empty.
+    """
+    _require_secret(merchant_secret_key)
+    # Nuvei's text says to join the values, but its published digest is of the secret plus the whole JSON body.
+    try:
+        content = body.encode("utf-8") if isinstance(body, str) else body
+        computed = hashlib.sha256(merchant_secret_key.encode("utf-8") + content).hexdigest()
+        received = checksum.strip().lower().encode("ascii") if isinstance(checksum, str) else b""
+    except (TypeError, ValueError):
+        return False
+    return hmac.compare_digest(computed.encode("ascii"), received)
+
+
+def _require_secret(merchant_secret_key: str) -> None:
+    # Anyone can compute a checksum made with an empty secret.
+    if not isinstance(merchant_secret_key, str) or not merchant_secret_key.strip():
+        raise ConfigurationError("merchant_secret_key is empty")
 
 
 def _single_value(params: Mapping[str, Any], name: str, *, ignore_case: bool = False) -> str | None:
