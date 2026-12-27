@@ -26,7 +26,7 @@ A lightweight Python wrapper for the **Nuvei REST API v1.0** — authentication,
 
 ## Features
 
-- **Full API v1.0 coverage** — authentication, payments, financial operations, 3D Secure, card operations, subscriptions, user & UPO management, advanced APM
+- **Most of the REST API v1.0** — authentication, payments, financial operations, 3D Secure, card operations, subscriptions, user & UPO management, advanced APM. See [Service Modules](#service-modules) for the list and [Not Covered Yet](#not-covered-yet) for the gaps
 - **Sync and async clients** — powered by `httpx`
 - **Automatic checksum calculation** — SHA-256 (default) or MD5
 - **Webhook/DMN verification** — validate `advanceResponseChecksum` on incoming notifications
@@ -121,6 +121,16 @@ Access API endpoints through organized service namespaces:
 | **Subscriptions** | `client.subscriptions` | `create_plan`, `edit_plan`, `get_plans_list`, `create_subscription`, `edit_subscription`, `cancel_subscription`, `get_subscriptions_list`, `get_subscription_plans` |
 | **Advanced APM** | `client.advanced_apm` | `add_bank_account`, `enroll_account`, `fund_account`, `get_account_details`, `get_document_url` |
 
+### Not Covered Yet
+
+- `getTransactionDetails`, `p2pPayment`, `preDisputeDecision`
+- Google Pay domain registration and `googlePayMerchantInfoJwt`
+- The withdrawal API (`/ppp/api/withdrawal/`)
+- Verification of Control Panel event and withdrawal webhooks
+- REST 2.0
+
+`payment_cc`, `payment_apm`, `dynamic3d`, `get_order_details` and `get_subscription_plans` call endpoints that Nuvei's current reference no longer lists.
+
 ---
 
 ## Integration Flows
@@ -196,68 +206,103 @@ settle = client.financial.settle_transaction(
 )
 ```
 
-### Flow 3: Payment with 3D Secure (3DS 2.0)
+### Flow 3: Payment with 3D Secure
 
-Full 3DS flow for liability-shifted payments.
+Nuvei documents two separate 3D Secure flows. Use the payment flow unless you only need the authentication result.
+
+**Payment flow** ([Nuvei guide](https://docs.nuvei.com/documentation/accept-payment/server-to-server/rest-1-0)): `/payment` runs the authentication. If the issuer asks for a challenge, you send a second `/payment` after it.
 
 ```python
-# Step 1: Open order
-order = client.open_order(amount="50.00", currency="USD")
+card = {
+    "cardNumber": "4000027891380961",  # test card that triggers a challenge
+    "cardHolderName": "CL-BRW1",
+    "expirationMonth": "12",
+    "expirationYear": "2030",
+    "CVV": "217",
+}
+order = {
+    "sessionToken": client.get_session_token()["sessionToken"],
+    "amount": "200.00",
+    "currency": "USD",
+    "billingAddress": {
+        "firstName": "John", "lastName": "Smith", "country": "US", "email": "john@example.com",
+    },
+    "deviceDetails": {"ipAddress": "203.0.113.10"},
+}
 
-# Step 2: Init payment — check 3DS support
+# Step 1: Check whether the card supports 3DS
 init = client.payments.init_payment(
     sessionToken=order["sessionToken"],
-    amount="50.00",
-    currency="USD",
+    amount=order["amount"],
+    currency=order["currency"],
+    deviceDetails=order["deviceDetails"],
     paymentOption={
-        "card": {
-            "cardNumber": "4000027891380961",  # 3DS test card
-            "cardHolderName": "CL-BRW1",
-            "expirationMonth": "12",
-            "expirationYear": "2028",
-            "CVV": "217",
-            "threeD": {
-                "methodNotificationUrl": "https://your-site.com/3ds-notify",
-            },
-        }
+        "card": {**card, "threeD": {"methodNotificationUrl": "https://your-site.com/3ds-method"}},
     },
 )
+init_three_d = init["paymentOption"]["card"]["threeD"]
+# If init_three_d["v2supported"] is "false", send the payment without a threeD block.
 
-# Step 3: Handle 3DS fingerprinting (client-side iframe)
-# Render the threeD data from init["paymentOption"]["card"]["threeD"]
+# Step 2: If init_three_d has a methodUrl, load it in a hidden iframe (fingerprinting)
 
-# Step 4: Authorize 3D (after challenge completion)
-auth3d = client.three_d_secure.authorize3d(
-    sessionToken=order["sessionToken"],
-    amount="50.00",
-    currency="USD",
-    paymentOption={
-        "card": {
-            "threeD": {
-                # Include challenge result data here
-            }
-        }
+# Step 3: Send the payment with the threeD block
+three_d = {
+    "methodCompletionInd": "U",  # "Y" or "N" if you ran fingerprinting
+    "version": init_three_d["version"],
+    "notificationURL": "https://your-site.com/3ds-challenge",
+    "merchantURL": "https://your-site.com",
+    "platformType": "02",
+    "v2AdditionalParams": {"challengeWindowSize": "05"},
+    "browserDetails": {  # collect these from the customer's browser
+        "acceptHeader": "text/html,application/xhtml+xml",
+        "ip": "203.0.113.10",
+        "javaEnabled": "TRUE",
+        "javaScriptEnabled": "TRUE",
+        "language": "EN",
+        "colorDepth": "48",
+        "screenHeight": "400",
+        "screenWidth": "600",
+        "timeZone": "0",
+        "userAgent": "Mozilla/5.0",
     },
-    relatedTransactionId=init["transactionId"],
-)
-
-# Step 5: Final payment with liability shift
+}
 payment = client.payments.payment(
-    sessionToken=order["sessionToken"],
-    amount="50.00",
-    currency="USD",
+    **order,
     transactionType="Sale",
-    relatedTransactionId=auth3d["transactionId"],
-    paymentOption={
-        "card": {
-            "cardNumber": "4000027891380961",
-            "cardHolderName": "CL-BRW1",
-            "expirationMonth": "12",
-            "expirationYear": "2028",
-            "CVV": "217",
-        }
-    },
+    relatedTransactionId=init["transactionId"],
+    paymentOption={"card": {**card, "threeD": three_d}},
 )
+
+# Step 4: On REDIRECT, send the customer to the challenge at threeD["acsUrl"] with threeD["cReq"].
+# When it succeeds, complete the payment without the threeD block.
+if payment["transactionStatus"] == "REDIRECT":
+    payment = client.payments.payment(
+        **order,
+        transactionType="Sale",
+        relatedTransactionId=payment["transactionId"],
+        paymentOption={"card": card},
+    )
+```
+
+**Authentication-only flow** ([Nuvei guide](https://docs.nuvei.com/documentation/features/3d-secure/3ds-implementations/3ds-mpi-only-rest)): use this to get the `eci` and `cavv` values and pay through another provider. Steps 1 and 2 are the same as above.
+
+```python
+auth = client.three_d_secure.authorize3d(
+    **order,
+    relatedTransactionId=init["transactionId"],
+    paymentOption={"card": {**card, "threeD": three_d}},
+)
+
+# On REDIRECT, run the challenge. When it succeeds, fetch the result.
+if auth["transactionStatus"] == "REDIRECT":
+    auth = client.three_d_secure.verify3d(
+        **order,
+        relatedTransactionId=auth["transactionId"],
+        paymentOption={"card": card},
+    )
+
+result = auth["paymentOption"]["card"]["threeD"]
+print(result["eci"], result["cavv"])
 ```
 
 ### Flow 4: Returning Customer (CIT / MIT with UPO)
@@ -350,10 +395,9 @@ sub = client.subscriptions.create_subscription(
     endAfter={"day": "0", "month": "12", "year": "0"},
 )
 
-# Step 3: List active subscriptions
+# Step 3: List the user's subscriptions
 subs = client.subscriptions.get_subscriptions_list(
     userTokenId="customer_12345",
-    subscriptionStatus="ACTIVE",
 )
 
 # Step 4: Cancel when needed
@@ -489,7 +533,7 @@ with Nuvei(...) as client:
 The SDK raises specific exceptions for different failure modes:
 
 ```python
-from nuvei import APIError, AuthenticationError, TransportError, ChecksumError
+from nuvei import APIError, AuthenticationError, InvalidResponseError, TransportError
 
 try:
     result = client.payments.payment(...)
@@ -500,10 +544,15 @@ except APIError as e:
     # Nuvei API returned an error
     print(f"API error {e.err_code}: {e.reason}")
     print(e.response_body)  # full response dict
+except InvalidResponseError as e:
+    # The answer was not JSON, e.g. a gateway error page
+    print(f"HTTP {e.http_status}: {e.body_excerpt}")
 except TransportError as e:
     # Network / HTTP-level errors
     print(f"Network error: {e}")
 ```
+
+> **Important**: After a `TransportError` on a call that moves money, the outcome is unknown. Nuvei may have processed it, so check the transaction before sending it again.
 
 ### Response Handling
 
