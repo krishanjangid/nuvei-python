@@ -9,7 +9,9 @@
 [![License](https://img.shields.io/pypi/l/nuvei)](https://github.com/krishanjangid/nuvei-python/blob/main/LICENSE)
 [![GitHub Follows](https://img.shields.io/github/followers/krishanjangid?label=Github%20Follows)](https://github.com/krishanjangid)
 
-A lightweight Python SDK for the **Nuvei REST API v1.0** and **v2.0 (Beta)** — payments, 3D Secure, Apple Pay and Google Pay, refunds, payouts, withdrawals, subscriptions, saved payment methods and webhooks, all in one package.
+An unofficial Python SDK for the **Nuvei REST API v1.0** and **v2.0 (Beta)** — payments, 3D Secure, Apple Pay and Google Pay, refunds, payouts, withdrawals, subscriptions, saved payment methods and webhooks, all in one package.
+
+> This is a community project. It is not made, endorsed or supported by Nuvei. For problems with this package, [open an issue](https://github.com/krishanjangid/nuvei-python/issues). For questions about your Nuvei account, contact Nuvei.
 
 **Requires Python 3.9+**
 
