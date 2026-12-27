@@ -27,68 +27,210 @@ def _amounts(parent: str) -> list[str]:
 
 
 _USER_DETAILS = _within(
-    "userDetails", "firstName", "lastName", "address", "phone", "zip", "city", "countryCode", "state", "email",
+    "userDetails",
+    "firstName",
+    "lastName",
+    "address",
+    "phone",
+    "zip",
+    "city",
+    "countryCode",
+    "state",
+    "email",
 )
 _DEVICE_DETAILS = _within("deviceDetails", "deviceType", "deviceName", "deviceOS", "browser", "ipAddress")
 _ORDER_FILTERS = _signed(
-    "userTokenId", "userId", "wdOrderId", "wdRequestId", "gwTrxId", "apmTrxId", "merchantWDOrderId",
-    "merchantUniqueId", *_dates("dateRange"), "statusList", *_dates("requestDateRange"),
-    *_amounts("requestAmountRange"), *_amounts("orderAmountRange"), *_dates("userRegistrationDateRange"),
-    "requestStatusList", "requestPaymentMethod", *_within("numOfPMsRange", "from", "to"),
-    *_within("netDepositRange", "from", "to"), "countryIsoList", "sortField", "sortOrder", "paymentMethodsList",
-    "firstResult", "maxResults", "operatorName", *_within("wdRequestOrderCountRange", "from", "to"),
-    "merchantSiteIds", *_dates("executionTimeRange"),
+    "userTokenId",
+    "userId",
+    "wdOrderId",
+    "wdRequestId",
+    "gwTrxId",
+    "apmTrxId",
+    "merchantWDOrderId",
+    "merchantUniqueId",
+    *_dates("dateRange"),
+    "statusList",
+    *_dates("requestDateRange"),
+    *_amounts("requestAmountRange"),
+    *_amounts("orderAmountRange"),
+    *_dates("userRegistrationDateRange"),
+    "requestStatusList",
+    "requestPaymentMethod",
+    *_within("numOfPMsRange", "from", "to"),
+    *_within("netDepositRange", "from", "to"),
+    "countryIsoList",
+    "sortField",
+    "sortOrder",
+    "paymentMethodsList",
+    "firstResult",
+    "maxResults",
+    "operatorName",
+    *_within("wdRequestOrderCountRange", "from", "to"),
+    "merchantSiteIds",
+    *_dates("executionTimeRange"),
 )
 
-SUBMIT_REQUEST = Endpoint("withdrawal/submitRequest", _signed(
-    "userTokenId", "userId", "userPMId", *_USER_DETAILS, "amount", "currency", "merchantWDRequestId",
-    "merchantUniqueId", "userAccountId", "customSiteName", *[f"customField{n}" for n in range(1, 16)],
-    "successUrl", "failUrl", *_DEVICE_DETAILS,
-))
-APPROVE_REQUEST = Endpoint("withdrawal/approveRequest", _signed(
-    "wdRequestId", "merchantWDRequestId", "userAccountId", "operatorName", "comment", "successUrl", "failUrl",
-))
-CANCEL_REQUEST = Endpoint("withdrawal/cancelRequest", _signed(
-    "userTokenId", "wdRequestId", "merchantWDRequestId", "userAccountId",
-))
-DECLINE_REQUEST = Endpoint("withdrawal/declineRequest", _signed(
-    "wdRequestId", "merchantWDRequestId", "userAccountId", "operatorName", "comment",
-))
-SEAL_REQUEST = Endpoint("withdrawal/sealRequest", _signed(
-    "wdRequestId", "merchantWDRequestId", "userAccountId", "operatorName", "comment",
-))
-GET_REQUESTS = Endpoint("withdrawal/getRequests", _signed(
-    "wdRequestOrderCount", "userTokenId", "userId", "wdRequestId", "merchantWDRequestId", "merchantUniqueId",
-    *_dates("dateRange"), "statusList", "stateList", "paymentMethodsList", "countryIsoList",
-    *_amounts("amountRange"), *_dates("userRegistrationDateRange"), "sortField", "sortOrder", "firstResult",
-    "maxResults", "operatorName", *_within("wdRequestOrderCountRange", "from", "to"), "merchantSiteIds",
-), read_only=True)
+SUBMIT_REQUEST = Endpoint(
+    "withdrawal/submitRequest",
+    _signed(
+        "userTokenId",
+        "userId",
+        "userPMId",
+        *_USER_DETAILS,
+        "amount",
+        "currency",
+        "merchantWDRequestId",
+        "merchantUniqueId",
+        "userAccountId",
+        "customSiteName",
+        *[f"customField{n}" for n in range(1, 16)],
+        "successUrl",
+        "failUrl",
+        *_DEVICE_DETAILS,
+    ),
+)
+APPROVE_REQUEST = Endpoint(
+    "withdrawal/approveRequest",
+    _signed(
+        "wdRequestId",
+        "merchantWDRequestId",
+        "userAccountId",
+        "operatorName",
+        "comment",
+        "successUrl",
+        "failUrl",
+    ),
+)
+CANCEL_REQUEST = Endpoint(
+    "withdrawal/cancelRequest",
+    _signed(
+        "userTokenId",
+        "wdRequestId",
+        "merchantWDRequestId",
+        "userAccountId",
+    ),
+)
+DECLINE_REQUEST = Endpoint(
+    "withdrawal/declineRequest",
+    _signed(
+        "wdRequestId",
+        "merchantWDRequestId",
+        "userAccountId",
+        "operatorName",
+        "comment",
+    ),
+)
+SEAL_REQUEST = Endpoint(
+    "withdrawal/sealRequest",
+    _signed(
+        "wdRequestId",
+        "merchantWDRequestId",
+        "userAccountId",
+        "operatorName",
+        "comment",
+    ),
+)
+GET_REQUESTS = Endpoint(
+    "withdrawal/getRequests",
+    _signed(
+        "wdRequestOrderCount",
+        "userTokenId",
+        "userId",
+        "wdRequestId",
+        "merchantWDRequestId",
+        "merchantUniqueId",
+        *_dates("dateRange"),
+        "statusList",
+        "stateList",
+        "paymentMethodsList",
+        "countryIsoList",
+        *_amounts("amountRange"),
+        *_dates("userRegistrationDateRange"),
+        "sortField",
+        "sortOrder",
+        "firstResult",
+        "maxResults",
+        "operatorName",
+        *_within("wdRequestOrderCountRange", "from", "to"),
+        "merchantSiteIds",
+    ),
+    read_only=True,
+)
 GET_CANDIDATES_FOR_REFUND = Endpoint("withdrawal/getCandidatesForRefund", _signed("wdRequestId"), read_only=True)
 
-PLACE_ORDER = Endpoint("withdrawal/placeWithdrawalOrder", _signed(
-    "wdRequestId", "merchantWDRequestId", "merchantWDOrderId", "merchantUniqueId", "userPMId", "amount", "currency",
-    "settlementType", "gwRelatedTransactionId", "userAccountId", "operatorName", "comment", "successUrl", "failUrl",
-))
-SETTLE_ORDER = Endpoint("withdrawal/settleWithdrawalOrder", _signed(
-    "wdOrderId", "merchantWDOrderId", "userAccountId", "triggerAutoSeal", "operatorName", "comment",
-))
+PLACE_ORDER = Endpoint(
+    "withdrawal/placeWithdrawalOrder",
+    _signed(
+        "wdRequestId",
+        "merchantWDRequestId",
+        "merchantWDOrderId",
+        "merchantUniqueId",
+        "userPMId",
+        "amount",
+        "currency",
+        "settlementType",
+        "gwRelatedTransactionId",
+        "userAccountId",
+        "operatorName",
+        "comment",
+        "successUrl",
+        "failUrl",
+    ),
+)
+SETTLE_ORDER = Endpoint(
+    "withdrawal/settleWithdrawalOrder",
+    _signed(
+        "wdOrderId",
+        "merchantWDOrderId",
+        "userAccountId",
+        "triggerAutoSeal",
+        "operatorName",
+        "comment",
+    ),
+)
 SETTLE_ORDERS = Endpoint("withdrawal/settleOrdersInBatch", _signed("wdOrderIds", "operatorName", "comment"))
-DELETE_ORDER = Endpoint("withdrawal/deleteWithdrawalOrder", _signed(
-    "wdOrderId", "merchantWDOrderId", "userAccountId", "triggerAutoSeal", "operatorName", "comment",
-))
-UPDATE_ORDERS = Endpoint("withdrawal/updateOrdersDetails", _signed(
-    "wdOrderIds", "operatorName", "details.executionTime",
-))
+DELETE_ORDER = Endpoint(
+    "withdrawal/deleteWithdrawalOrder",
+    _signed(
+        "wdOrderId",
+        "merchantWDOrderId",
+        "userAccountId",
+        "triggerAutoSeal",
+        "operatorName",
+        "comment",
+    ),
+)
+UPDATE_ORDERS = Endpoint(
+    "withdrawal/updateOrdersDetails",
+    _signed(
+        "wdOrderIds",
+        "operatorName",
+        "details.executionTime",
+    ),
+)
 GET_ORDERS = Endpoint("withdrawal/getOrders", _ORDER_FILTERS, read_only=True)
 GET_ORDER_IDS = Endpoint("withdrawal/getOrderIds", _ORDER_FILTERS, read_only=True)
 
 GET_NET_DEPOSITS = Endpoint("withdrawal/getNetDeposits", _signed("userTokenId", "currency", "userPMId"), read_only=True)
-GET_PAYMENT_METHOD_NET_DEPOSITS = Endpoint("withdrawal/getUserPaymentMethodNetDeposits", _signed(
-    "userTokenId", "currency", "userPMId",
-), read_only=True)
-UPDATE_NET_DEPOSIT = Endpoint("withdrawal/updateNetDepositValue", _signed(
-    "userTokenId", "userPMId", "amount", "movementType", "currency",
-))
+GET_PAYMENT_METHOD_NET_DEPOSITS = Endpoint(
+    "withdrawal/getUserPaymentMethodNetDeposits",
+    _signed(
+        "userTokenId",
+        "currency",
+        "userPMId",
+    ),
+    read_only=True,
+)
+UPDATE_NET_DEPOSIT = Endpoint(
+    "withdrawal/updateNetDepositValue",
+    _signed(
+        "userTokenId",
+        "userPMId",
+        "amount",
+        "movementType",
+        "currency",
+    ),
+)
 
 
 class WithdrawalService(Service[ResultT]):

@@ -22,7 +22,10 @@ PAYMENT_FLOW, AUTHENTICATION_FLOW = re.findall(r"```python\n(.*?)```", FLOW, re.
 
 def response(transaction_id: str, status: str, **three_d: str) -> dict[str, Any]:
     return {
-        "status": "SUCCESS", "errCode": 0, "transactionId": transaction_id, "transactionStatus": status,
+        "status": "SUCCESS",
+        "errCode": 0,
+        "transactionId": transaction_id,
+        "transactionStatus": status,
         "paymentOption": {"card": {"threeD": three_d}},
     }
 
@@ -47,9 +50,11 @@ def sent(route: respx.Route) -> list[dict[str, Any]]:
 
 @pytest.mark.parametrize("challenged", [True, False])
 def test_payment_flow(http, namespace, challenged):
-    responses = [response("pay-1", "REDIRECT"), response("pay-2", "APPROVED")] if challenged else [
-        response("pay-1", "APPROVED")
-    ]
+    responses = (
+        [response("pay-1", "REDIRECT"), response("pay-2", "APPROVED")]
+        if challenged
+        else [response("pay-1", "APPROVED")]
+    )
     route = http.post("payment.do")
     route.side_effect = [respx.MockResponse(json=body) for body in responses]
 
@@ -115,7 +120,8 @@ def test_wallet_example(namespace, caplog):
     exec(WALLET_EXAMPLE, {**namespace, "mobile_token": token, "session_token": "tok"})
 
     assert sent(route)[0]["paymentOption"]["card"] == {
-        "cardHolderName": "Jane Smith", "externalToken": {"externalTokenProvider": "GooglePay", "mobileToken": token},
+        "cardHolderName": "Jane Smith",
+        "externalToken": {"externalTokenProvider": "GooglePay", "mobileToken": token},
     }
     assert "signature" not in caplog.text
 

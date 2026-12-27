@@ -40,10 +40,15 @@ def test_ordinary_client_does_not_warn(environment):
     assert (client.request_validation, client.auto_inject_ip) == (True, False)
 
 
-@pytest.mark.parametrize("create", [
-    lambda: Nuvei(*CREDENTIALS), lambda: AsyncNuvei(*CREDENTIALS),
-    lambda: NuveiV2(api_key="key"), lambda: AsyncNuveiV2(api_key="key"),
-])
+@pytest.mark.parametrize(
+    "create",
+    [
+        lambda: Nuvei(*CREDENTIALS),
+        lambda: AsyncNuvei(*CREDENTIALS),
+        lambda: NuveiV2(api_key="key"),
+        lambda: AsyncNuveiV2(api_key="key"),
+    ],
+)
 def test_leaving_out_the_environment_warns(create):
     with pytest.warns(DeprecationWarning, match="this client uses production") as caught:
         client = create()

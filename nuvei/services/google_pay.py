@@ -8,16 +8,40 @@ from typing import Any
 
 from .._endpoint import Endpoint, ResultT, Service
 
-REGISTER_DOMAINS = Endpoint("registerGooglePayDomains", [
-    "merchantId", "merchantSiteId", "clientRequestId", "domainNames",
-    "agreedToGooglePayTermsAndConditions", "timeStamp", "secretKey",
-])
-UNREGISTER_DOMAINS = Endpoint("unregisterGooglePayDomains", [
-    "merchantId", "merchantSiteId", "clientRequestId", "domainNames", "timeStamp", "secretKey",
-])
-GET_REGISTERED_DOMAINS = Endpoint("getRegisteredGooglePayDomains", [
-    "merchantId", "merchantSiteId", "clientRequestId", "timeStamp", "secretKey",
-], read_only=True)
+REGISTER_DOMAINS = Endpoint(
+    "registerGooglePayDomains",
+    [
+        "merchantId",
+        "merchantSiteId",
+        "clientRequestId",
+        "domainNames",
+        "agreedToGooglePayTermsAndConditions",
+        "timeStamp",
+        "secretKey",
+    ],
+)
+UNREGISTER_DOMAINS = Endpoint(
+    "unregisterGooglePayDomains",
+    [
+        "merchantId",
+        "merchantSiteId",
+        "clientRequestId",
+        "domainNames",
+        "timeStamp",
+        "secretKey",
+    ],
+)
+GET_REGISTERED_DOMAINS = Endpoint(
+    "getRegisteredGooglePayDomains",
+    [
+        "merchantId",
+        "merchantSiteId",
+        "clientRequestId",
+        "timeStamp",
+        "secretKey",
+    ],
+    read_only=True,
+)
 GET_MERCHANT_INFO = Endpoint("googlePayMerchantInfoJwt", credentials=False, read_only=True, method="GET")
 
 

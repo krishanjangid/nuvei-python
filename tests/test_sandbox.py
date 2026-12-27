@@ -26,8 +26,16 @@ URLS = {
     "successUrl": "https://example.com/success",
 }
 ADDRESS = {
-    "firstName": "Jane", "lastName": "Smith", "address": "1 Main St", "phone": "5551234567", "zip": "78701",
-    "city": "Austin", "countryCode": "US", "state": "TX", "email": "jane.smith@example.com", "county": "Travis",
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "address": "1 Main St",
+    "phone": "5551234567",
+    "zip": "78701",
+    "city": "Austin",
+    "countryCode": "US",
+    "state": "TX",
+    "email": "jane.smith@example.com",
+    "county": "Travis",
 }
 
 
@@ -64,11 +72,19 @@ def user(nuvei):
 def pay(nuvei, transaction_type, card="4761344136141390"):
     return nuvei.payments.payment(
         sessionToken=nuvei.authentication.get_session_token()["sessionToken"],
-        transactionType=transaction_type, amount="10.00", currency="USD", clientUniqueId=unique(),
-        paymentOption={"card": {
-            "cardNumber": card, "cardHolderName": "Jane Smith",
-            "expirationMonth": "12", "expirationYear": "2030", "CVV": "217",
-        }},
+        transactionType=transaction_type,
+        amount="10.00",
+        currency="USD",
+        clientUniqueId=unique(),
+        paymentOption={
+            "card": {
+                "cardNumber": card,
+                "cardHolderName": "Jane Smith",
+                "expirationMonth": "12",
+                "expirationYear": "2030",
+                "CVV": "217",
+            }
+        },
         billingAddress={"country": "US", "email": "jane.smith@example.com"},
         deviceDetails={"ipAddress": "93.146.254.172"},
     )
@@ -76,14 +92,20 @@ def pay(nuvei, transaction_type, card="4761344136141390"):
 
 def related(payment, amount):
     return {
-        "relatedTransactionId": payment["transactionId"], "authCode": payment["authCode"], "amount": amount,
-        "currency": "USD", "clientUniqueId": unique(), "comment": "sdk check",
+        "relatedTransactionId": payment["transactionId"],
+        "authCode": payment["authCode"],
+        "amount": amount,
+        "currency": "USD",
+        "clientUniqueId": unique(),
+        "comment": "sdk check",
     }
 
 
 def test_settle_and_refund(nuvei):
     settled = nuvei.financial.settle_transaction(
-        **related(pay(nuvei, "Auth"), "10.00"), descriptorMerchantName="SDK", descriptorMerchantPhone="5551234567",
+        **related(pay(nuvei, "Auth"), "10.00"),
+        descriptorMerchantName="SDK",
+        descriptorMerchantPhone="5551234567",
     )
     assert is_approved(settled)
     assert is_approved(nuvei.financial.refund_transaction(**related(pay(nuvei, "Sale"), "4.00")))
@@ -109,7 +131,10 @@ def test_saved_card(nuvei, user):
 def test_list_filters(nuvei, user):
     nuvei.subscriptions.get_plans_list(planIds=["1", "2"], currency="USD", planStatus="ACTIVE")
     nuvei.subscriptions.get_subscriptions_list(
-        userTokenId=user, planIds=["1", "2"], subscriptionIds=["3", "4"], subscriptionStatuses=["ACTIVE", "INACTIVE"],
+        userTokenId=user,
+        planIds=["1", "2"],
+        subscriptionIds=["3", "4"],
+        subscriptionStatuses=["ACTIVE", "INACTIVE"],
     )
 
 
@@ -159,12 +184,22 @@ def test_hosted_pages(nuvei, user, secret):
     if secret == "wrong":
         client = Nuvei(nuvei.merchant_id, nuvei.merchant_site_id, "wrong", "test", url_details=URLS)
     deposit = client.payment_page(
-        total_amount="10.00", currency="USD", user_token_id=user, item_name_1="Test product", item_amount_1="10.00",
-        item_quantity_1="1", first_name="José",
+        total_amount="10.00",
+        currency="USD",
+        user_token_id=user,
+        item_name_1="Test product",
+        item_amount_1="10.00",
+        item_quantity_1="1",
+        first_name="José",
     )
     withdrawal = client.withdrawal_page(
-        user_token="auto", user_token_id=user, wd_amount="10.00", wd_currency="USD", wd_min_amount="1.00",
-        wd_max_amount="20.00", customField1="José",
+        user_token="auto",
+        user_token_id=user,
+        wd_amount="10.00",
+        wd_currency="USD",
+        wd_min_amount="1.00",
+        wd_max_amount="20.00",
+        customField1="José",
     )
     accepted = secret == "right"
     assert (httpx.get(deposit.url, timeout=60).status_code == 200) is accepted

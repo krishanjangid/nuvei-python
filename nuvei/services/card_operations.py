@@ -7,7 +7,11 @@ from typing import Any
 from .._endpoint import Endpoint, ResultT, Service
 
 CARD_TOKENIZATION_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "timeStamp",
+    "secretKey",
 ]
 
 CARD_TOKENIZATION = Endpoint("cardTokenization", credentials=False)

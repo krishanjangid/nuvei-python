@@ -25,65 +25,101 @@ SCHEMA_REF = "#/components/schemas/"
 
 # file name: (module, class prefix, {operationId: method name})
 APIS: dict[str, tuple[str, str, dict[str, str]]] = {
-    "Payments": ("payments", "Payments", {
-        "postPayments": "create",
-        "postPaymentsFingerprint": "submit_fingerprint",
-        "postPaymentsChallenge": "submit_challenge",
-        "postPaymentPaymentIdVoid": "void",
-        "postPaymentPaymentIdVoidVoidIdVoid": "void_void",
-        "postPaymentPaymentIdRefund": "refund",
-        "postPaymentPaymentIdRefundRefundIdVoid": "void_refund",
-        "postPaymentPaymentIdRefundRefundIdVoidVoidIdVoid": "void_refund_void",
-        "postPaymentPaymentIdSettle": "settle",
-        "postPaymentPaymentIdSettleSettleIdVoid": "void_settle",
-        "postPaymentPaymentIdSettleSettleIdVoidVoidIdVoid": "void_settle_void",
-        "postPaymentPaymentIdSettleSettleIdRefund": "refund_settle",
-        "postPaymentPaymentIdSettleSettleIdRefundRefundIdVoid": "void_settle_refund",
-        "postPaymentPaymentIdSettleSettleIdRefundRefundIdVoidVoidIdVoid": "void_settle_refund_void",
-        "postRefund": "refund_unreferenced",
-        "postPayout": "payout",
-    }),
-    "Accounts": ("accounts", "Accounts", {
-        "readBuyerPaymentTokens": "get_buyer_payment_tokens",
-        "readBuyerPaymentTokenDetails": "get_buyer_payment_token",
-        "readBuyerDetails": "get_buyer",
-        "createOrUpdateBuyer": "create_or_update_buyer",
-        "createPaymentToken": "create_payment_token",
-        "readPaymentToken": "get_payment_token",
-        "updatePaymentToken": "update_payment_token",
-        "createTemporaryPaymentToken": "create_temporary_payment_token",
-        "postAccountCaptures": "create_account_capture",
-        "readEntityPaymentOptions": "get_payment_options",
-        "postCardDetails": "get_card_details",
-    }),
-    "SDKBackend": ("orders", "Orders", {
-        "postOrder": "create", "patchOrder": "update", "getOrdersStatus": "get_status",
-    }),
-    "Data": ("data", "Data", {
-        "getTransactionDetails": "get_transaction", "getTransactions": "get_transactions",
-    }),
-    "Disputes": ("disputes", "Disputes", {
-        "getDisputesList": "get_disputes",
-        "getDisputeDetails": "get_dispute",
-        "postFiles": "upload_file",
-        "postDisputeAction": "respond",
-    }),
+    "Payments": (
+        "payments",
+        "Payments",
+        {
+            "postPayments": "create",
+            "postPaymentsFingerprint": "submit_fingerprint",
+            "postPaymentsChallenge": "submit_challenge",
+            "postPaymentPaymentIdVoid": "void",
+            "postPaymentPaymentIdVoidVoidIdVoid": "void_void",
+            "postPaymentPaymentIdRefund": "refund",
+            "postPaymentPaymentIdRefundRefundIdVoid": "void_refund",
+            "postPaymentPaymentIdRefundRefundIdVoidVoidIdVoid": "void_refund_void",
+            "postPaymentPaymentIdSettle": "settle",
+            "postPaymentPaymentIdSettleSettleIdVoid": "void_settle",
+            "postPaymentPaymentIdSettleSettleIdVoidVoidIdVoid": "void_settle_void",
+            "postPaymentPaymentIdSettleSettleIdRefund": "refund_settle",
+            "postPaymentPaymentIdSettleSettleIdRefundRefundIdVoid": "void_settle_refund",
+            "postPaymentPaymentIdSettleSettleIdRefundRefundIdVoidVoidIdVoid": "void_settle_refund_void",
+            "postRefund": "refund_unreferenced",
+            "postPayout": "payout",
+        },
+    ),
+    "Accounts": (
+        "accounts",
+        "Accounts",
+        {
+            "readBuyerPaymentTokens": "get_buyer_payment_tokens",
+            "readBuyerPaymentTokenDetails": "get_buyer_payment_token",
+            "readBuyerDetails": "get_buyer",
+            "createOrUpdateBuyer": "create_or_update_buyer",
+            "createPaymentToken": "create_payment_token",
+            "readPaymentToken": "get_payment_token",
+            "updatePaymentToken": "update_payment_token",
+            "createTemporaryPaymentToken": "create_temporary_payment_token",
+            "postAccountCaptures": "create_account_capture",
+            "readEntityPaymentOptions": "get_payment_options",
+            "postCardDetails": "get_card_details",
+        },
+    ),
+    "SDKBackend": (
+        "orders",
+        "Orders",
+        {
+            "postOrder": "create",
+            "patchOrder": "update",
+            "getOrdersStatus": "get_status",
+        },
+    ),
+    "Data": (
+        "data",
+        "Data",
+        {
+            "getTransactionDetails": "get_transaction",
+            "getTransactions": "get_transactions",
+        },
+    ),
+    "Disputes": (
+        "disputes",
+        "Disputes",
+        {
+            "getDisputesList": "get_disputes",
+            "getDisputeDetails": "get_dispute",
+            "postFiles": "upload_file",
+            "postDisputeAction": "respond",
+        },
+    ),
     "Currency": ("currency", "Currency", {"getCurrencyRates": "get_rates"}),
-    "Balances": ("balances", "Balances", {
-        "getBalances": "get_balances", "getClosingBalances": "get_closing_balances",
-    }),
-    "ApplePay": ("apple_pay", "ApplePay", {
-        "getPaymentSession": "get_payment_session",
-        "registerDomains": "register_domains",
-        "unregisterDomains": "unregister_domains",
-        "getMerchantDomains": "get_domains",
-    }),
-    "GooglePay": ("google_pay", "GooglePay", {
-        "getDomains": "get_domains",
-        "registerDomains": "register_domains",
-        "unregisterDomains": "unregister_domains",
-        "getMerchantInfo": "get_merchant_info",
-    }),
+    "Balances": (
+        "balances",
+        "Balances",
+        {
+            "getBalances": "get_balances",
+            "getClosingBalances": "get_closing_balances",
+        },
+    ),
+    "ApplePay": (
+        "apple_pay",
+        "ApplePay",
+        {
+            "getPaymentSession": "get_payment_session",
+            "registerDomains": "register_domains",
+            "unregisterDomains": "unregister_domains",
+            "getMerchantDomains": "get_domains",
+        },
+    ),
+    "GooglePay": (
+        "google_pay",
+        "GooglePay",
+        {
+            "getDomains": "get_domains",
+            "registerDomains": "register_domains",
+            "unregisterDomains": "unregister_domains",
+            "getMerchantInfo": "get_merchant_info",
+        },
+    ),
     "PayPal": ("paypal", "PayPal", {"getVenmoMerchantInfo": "get_venmo_merchant_info"}),
     "Paze": ("paze", "Paze", {"getPazeClientInfo": "get_client_info"}),
 }
@@ -244,8 +280,11 @@ def generate(source: Path, module: str, prefix: str, names: dict[str, str]) -> d
                 call += ["body=body", "extra_body=extra_body"]
             query = [p for p in parameters if p["in"] == "query"]
             keywords = [
-                parameter(snake(p["name"]), types.expression(p["schema"], prefix + class_name(p["name"])),
-                          bool(p.get("required")))
+                parameter(
+                    snake(p["name"]),
+                    types.expression(p["schema"], prefix + class_name(p["name"])),
+                    bool(p.get("required")),
+                )
                 for p in sorted(query, key=lambda p: not p.get("required"))
             ]
             if query:
@@ -270,7 +309,9 @@ def generate(source: Path, module: str, prefix: str, names: dict[str, str]) -> d
     (OUT / "types").mkdir(exist_ok=True)
     (OUT / "types" / f"{module}.py").write_text(
         f"{header}\n\nfrom __future__ import annotations\n\nfrom typing import Any, Literal, TypedDict\n\n"
-        "from .._endpoint import Number\n\n" + "\n".join(aliases) + "\n\n\n" + body + "\n", encoding="utf-8")
+        "from .._endpoint import Number\n\n" + "\n".join(aliases) + "\n\n\n" + body + "\n",
+        encoding="utf-8",
+    )
 
     used = sorted(set(types.classes) | set(types.aliases))
     signatures = " ".join(" ".join([*arguments, returns]) for _, arguments, returns, _, _ in methods)
@@ -278,10 +319,14 @@ def generate(source: Path, module: str, prefix: str, names: dict[str, str]) -> d
     text = (
         f"{header}\n\nfrom __future__ import annotations\n\nfrom typing import Any\n\n"
         "from .._endpoint import AsyncService, Endpoint, Number, Service\n"
-        + wrapped(f"from ..types.{module} import (", imports, ")", "") + "\n\n" + "\n".join(endpoints) + "\n"
+        + wrapped(f"from ..types.{module} import (", imports, ")", "")
+        + "\n\n"
+        + "\n".join(endpoints)
+        + "\n"
     )
     for name, base, define, wait in (
-        (f"{prefix}Service", "Service", "def", ""), (f"Async{prefix}Service", "AsyncService", "async def", "await "),
+        (f"{prefix}Service", "Service", "def", ""),
+        (f"Async{prefix}Service", "AsyncService", "async def", "await "),
     ):
         text += f'\n\nclass {name}({base}):\n    """{spec["info"]["title"]}."""\n'
         for method, arguments, returns, call, doc in methods:
@@ -307,6 +352,7 @@ def main() -> None:
     for package in ("types", "services"):
         (OUT / package / "__init__.py").write_text("", encoding="utf-8")
     subprocess.run([sys.executable, "-m", "ruff", "check", "--fix", "--quiet", str(OUT)], check=True)
+    subprocess.run([sys.executable, "-m", "ruff", "format", "--quiet", str(OUT)], check=True)
     (HERE / "specs.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 

@@ -19,45 +19,86 @@ from .._endpoint import Endpoint, ResultT, Service
 from ..exceptions import ValidationError
 
 CREATE_PLAN_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "name", "initialAmount",
-    "recurringAmount", "currency", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "name",
+    "initialAmount",
+    "recurringAmount",
+    "currency",
+    "timeStamp",
+    "secretKey",
 ]
 
 EDIT_PLAN_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "planId", "initialAmount",
-    "recurringAmount", "currency", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "planId",
+    "initialAmount",
+    "recurringAmount",
+    "currency",
+    "timeStamp",
+    "secretKey",
 ]
 
 GET_PLANS_LIST_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "planIds", "currency",
-    "planStatus", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "planIds",
+    "currency",
+    "planStatus",
+    "timeStamp",
+    "secretKey",
 ]
 
 CREATE_SUBSCRIPTION_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "userTokenId", "planId",
-    "userPaymentOptionId", "initialAmount", "recurringAmount",
-    "currency", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "userTokenId",
+    "planId",
+    "userPaymentOptionId",
+    "initialAmount",
+    "recurringAmount",
+    "currency",
+    "timeStamp",
+    "secretKey",
 ]
 
 EDIT_SUBSCRIPTION_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "subscriptionId",
-    "userPaymentOptionId", "recurringAmount", "currency",
-    "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "subscriptionId",
+    "userPaymentOptionId",
+    "recurringAmount",
+    "currency",
+    "timeStamp",
+    "secretKey",
 ]
 
 CANCEL_SUBSCRIPTION_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "subscriptionId",
-    "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "subscriptionId",
+    "timeStamp",
+    "secretKey",
 ]
 
 GET_SUBSCRIPTIONS_LIST_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "userTokenId", "planIds",
-    "subscriptionIds", "subscriptionStatuses", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "userTokenId",
+    "planIds",
+    "subscriptionIds",
+    "subscriptionStatuses",
+    "timeStamp",
+    "secretKey",
 ]
 
 GET_SUBSCRIPTION_PLANS_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId",
-    "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "timeStamp",
+    "secretKey",
 ]
 
 CREATE_PLAN = Endpoint("createPlan", CREATE_PLAN_CHECKSUM_FIELDS)

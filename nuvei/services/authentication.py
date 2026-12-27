@@ -7,7 +7,11 @@ from typing import Any
 from .._endpoint import Endpoint, ResultT, Service
 
 SESSION_TOKEN_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "timeStamp",
+    "secretKey",
 ]
 
 GET_SESSION_TOKEN = Endpoint("getSessionToken", SESSION_TOKEN_CHECKSUM_FIELDS)

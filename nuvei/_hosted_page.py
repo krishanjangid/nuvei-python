@@ -51,9 +51,7 @@ def _text(name: str, value: Any) -> str:
     return text
 
 
-def sign_page(
-    action: str, params: Mapping[str, Any], *, secret_key: str, algorithm: HashAlgorithm
-) -> HostedPage:
+def sign_page(action: str, params: Mapping[str, Any], *, secret_key: str, algorithm: HashAlgorithm) -> HostedPage:
     """Sign *params* in the order given. Fields that are *None* are left out."""
     if "checksum" in params:
         raise ValidationError("checksum is added for you; do not pass it")

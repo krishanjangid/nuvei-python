@@ -6,9 +6,16 @@ from typing import Any
 
 from .._endpoint import Endpoint, ResultT, Service
 
-PRE_DISPUTE_DECISION = Endpoint("preDisputeDecision", [
-    "merchantId", "merchantSiteId", "decisionDetails.decisionDescription", "timeStamp", "secretKey",
-])
+PRE_DISPUTE_DECISION = Endpoint(
+    "preDisputeDecision",
+    [
+        "merchantId",
+        "merchantSiteId",
+        "decisionDetails.decisionDescription",
+        "timeStamp",
+        "secretKey",
+    ],
+)
 
 
 class DisputeService(Service[ResultT]):

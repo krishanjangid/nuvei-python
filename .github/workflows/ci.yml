@@ -30,7 +30,9 @@ jobs:
           python -m pip install -e ".[dev]"
 
       - name: Lint
-        run: python -m ruff check nuvei/ tests/ tools/
+        run: |
+          python -m ruff check nuvei/ tests/ tools/
+          python -m ruff format --check nuvei/ tests/ tools/
 
       - name: Test
         run: python -m pytest tests/ -q --cov --cov-report=term-missing

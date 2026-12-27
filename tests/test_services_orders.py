@@ -24,8 +24,10 @@ class TestOpenOrder:
 
     def test_passes_optional_kwargs(self, client, mock_request):
         client.orders.open_order(
-            amount="10.00", currency="USD",
-            userTokenId="user_123", clientUniqueId="cu_1",
+            amount="10.00",
+            currency="USD",
+            userTokenId="user_123",
+            clientUniqueId="cu_1",
         )
         _, data = mock_request.call_args[0]
         assert data["userTokenId"] == "user_123"
@@ -35,14 +37,18 @@ class TestOpenOrder:
 class TestUpdateOrder:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.orders.update_order(
-            sessionToken="tok", amount="20.00", currency="USD",
+            sessionToken="tok",
+            amount="20.00",
+            currency="USD",
         )
         endpoint, _ = mock_request.call_args[0]
         assert endpoint == "updateOrder"
 
     def test_includes_session_token(self, client, mock_request):
         client.orders.update_order(
-            sessionToken="tok_x", amount="20.00", currency="USD",
+            sessionToken="tok_x",
+            amount="20.00",
+            currency="USD",
         )
         _, data = mock_request.call_args[0]
         assert data["sessionToken"] == "tok_x"
@@ -58,14 +64,22 @@ class TestGetOrderDetails:
 class TestOrderChecksumFields:
     def test_order_checksum_fields(self):
         assert ORDER_CHECKSUM_FIELDS == [
-            "merchantId", "merchantSiteId", "clientRequestId",
-            "amount", "currency", "timeStamp", "secretKey",
+            "merchantId",
+            "merchantSiteId",
+            "clientRequestId",
+            "amount",
+            "currency",
+            "timeStamp",
+            "secretKey",
         ]
 
     def test_order_details_checksum_fields(self):
         assert ORDER_DETAILS_CHECKSUM_FIELDS == [
-            "merchantId", "merchantSiteId", "clientRequestId",
-            "timeStamp", "secretKey",
+            "merchantId",
+            "merchantSiteId",
+            "clientRequestId",
+            "timeStamp",
+            "secretKey",
         ]
 
     def test_open_order_shortcut(self, client, mock_request):
