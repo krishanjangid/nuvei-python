@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.0](https://github.com/krishanjangid/nuvei-python/compare/v1.2.0...v1.3.0) (2026-12-27)
+
+
+### Features
+
+* add a beta client for the REST 2.0 API ([#13](https://github.com/krishanjangid/nuvei-python/issues/13)) ([a46994c](https://github.com/krishanjangid/nuvei-python/commit/a46994cf7dba4b8f79aea681985071a8ef01bcd8))
+* add signed links to the payment and withdrawal pages ([#21](https://github.com/krishanjangid/nuvei-python/issues/21)) ([da0ed6c](https://github.com/krishanjangid/nuvei-python/commit/da0ed6c3f2e8636f0e543b5fcb8df4d69c80b653))
+* add the withdrawal API and withdrawal webhook check ([#20](https://github.com/krishanjangid/nuvei-python/issues/20)) ([3f4d008](https://github.com/krishanjangid/nuvei-python/commit/3f4d0081078d1da500f2614812574ccef8f9a29d))
+
 ## [1.2.0](https://github.com/krishanjangid/nuvei-python/compare/v1.1.0...v1.2.0) (2026-12-27)
 
 
