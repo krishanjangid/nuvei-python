@@ -10,9 +10,9 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 
 | Section | Done | Planned | Out of scope |
 |---|---|---|---|
-| REST 1.0 methods | 51 | 17 | 0 |
+| REST 1.0 methods | 68 | 0 | 0 |
 | REST 2.0 operations | 0 | 49 | 0 |
-| Guides | 15 | 284 | 224 |
+| Guides | 16 | 283 | 224 |
 | Methods in the SDK that Nuvei's reference no longer lists | 5 | 0 | 0 |
 | Browser methods in the REST 1.0 reference | 0 | 0 | 52 |
 
@@ -70,23 +70,23 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/editSubscription`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editSubscription) | done |  |
 | [`/ppp/api/v1/getSubscriptionsList`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getSubscriptionsList) | done |  |
 | [`/ppp/api/v1/cancelSubscription`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#cancelSubscription) | done |  |
-| [`/ppp/api/withdrawal/approveRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#approveRequest) | planned |  |
-| [`/ppp/api/withdrawal/cancelRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#cancelRequest) | planned |  |
-| [`/ppp/api/withdrawal/declineRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#declineRequest) | planned |  |
-| [`/ppp/api/withdrawal/placeWithdrawalOrder`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#placeWithdrawalOrder) | planned |  |
-| [`/ppp/api/withdrawal/sealRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#sealRequest) | planned |  |
-| [`/ppp/api/withdrawal/submitRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#submitRequest) | planned |  |
-| [`/ppp/api/withdrawal/getCandidatesForRefund`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getCandidatesForRefund) | planned |  |
-| [`/ppp/api/withdrawal/getRequests`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getRequests) | planned |  |
-| [`/ppp/api/withdrawal/getOrders`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getOrders) | planned |  |
-| [`/ppp/api/withdrawal/settleWithdrawalOrder`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#settleWithdrawalOrder) | planned |  |
-| [`/ppp/api/withdrawal/getOrderIds`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getOrderIds) | planned |  |
-| [`/ppp/api/withdrawal/settleOrdersInBatch`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#settleOrdersInBatch) | planned |  |
-| [`/ppp/api/withdrawal/deleteWithdrawalOrder`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#deleteWithdrawalOrder) | planned |  |
-| [`/ppp/api/withdrawal/updateOrdersDetails`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#updateOrdersDetails) | planned |  |
-| [`/ppp/api/withdrawal/getNetDeposits`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getNetDeposits) | planned |  |
-| [`/ppp/api/withdrawal/updateNetDepositValue`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#updateNetDepositValue) | planned |  |
-| [`/ppp/api/withdrawal/getUserPaymentMethodNetDeposits`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getUserPaymentMethodNetDeposits) | planned |  |
+| [`/ppp/api/withdrawal/approveRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#approveRequest) | done |  |
+| [`/ppp/api/withdrawal/cancelRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#cancelRequest) | done |  |
+| [`/ppp/api/withdrawal/declineRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#declineRequest) | done |  |
+| [`/ppp/api/withdrawal/placeWithdrawalOrder`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#placeWithdrawalOrder) | done |  |
+| [`/ppp/api/withdrawal/sealRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#sealRequest) | done |  |
+| [`/ppp/api/withdrawal/submitRequest`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#submitRequest) | done |  |
+| [`/ppp/api/withdrawal/getCandidatesForRefund`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getCandidatesForRefund) | done |  |
+| [`/ppp/api/withdrawal/getRequests`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getRequests) | done |  |
+| [`/ppp/api/withdrawal/getOrders`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getOrders) | done |  |
+| [`/ppp/api/withdrawal/settleWithdrawalOrder`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#settleWithdrawalOrder) | done |  |
+| [`/ppp/api/withdrawal/getOrderIds`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getOrderIds) | done |  |
+| [`/ppp/api/withdrawal/settleOrdersInBatch`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#settleOrdersInBatch) | done |  |
+| [`/ppp/api/withdrawal/deleteWithdrawalOrder`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#deleteWithdrawalOrder) | done |  |
+| [`/ppp/api/withdrawal/updateOrdersDetails`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#updateOrdersDetails) | done |  |
+| [`/ppp/api/withdrawal/getNetDeposits`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getNetDeposits) | done |  |
+| [`/ppp/api/withdrawal/updateNetDepositValue`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#updateNetDepositValue) | done |  |
+| [`/ppp/api/withdrawal/getUserPaymentMethodNetDeposits`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getUserPaymentMethodNetDeposits) | done |  |
 | [`/ppp/api/v1/preDisputeDecision`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#preDisputeDecision) | done |  |
 
 ## REST 2.0 operations
@@ -548,7 +548,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [integration/webhooks](https://docs.nuvei.com/documentation/integration/webhooks/) | planned | Webhook verification |
 | [integration/webhooks/control-panel](https://docs.nuvei.com/documentation/integration/webhooks/control-panel/) | done | `verify_event_webhook`. No real event received yet |
 | [integration/webhooks/payment-dmns_1321353](https://docs.nuvei.com/documentation/integration/webhooks/payment-dmns_1321353/) | done | `verify_webhook`. Checked with real sandbox deliveries |
-| [integration/webhooks/withdrawal-dmns](https://docs.nuvei.com/documentation/integration/webhooks/withdrawal-dmns/) | planned | Webhook verification |
+| [integration/webhooks/withdrawal-dmns](https://docs.nuvei.com/documentation/integration/webhooks/withdrawal-dmns/) | done | `verify_withdrawal_webhook` |
 | [latin-america-guides](https://docs.nuvei.com/documentation/latin-america-guides/) | planned | APM payments and payouts |
 | [latin-america-guides/banco-azteca](https://docs.nuvei.com/documentation/latin-america-guides/banco-azteca/) | planned | APM payments and payouts |
 | [latin-america-guides/billetera-qr](https://docs.nuvei.com/documentation/latin-america-guides/billetera-qr/) | planned | APM payments and payouts |

@@ -25,6 +25,7 @@ class TestPackageExports:
             "InvalidRequestError", "ServerError", "SessionExpiredError", "UnknownOutcomeError",
             "is_approved",
             "verify_event_webhook", "verify_webhook", "verify_webhook_generic",
+            "verify_withdrawal_webhook",
             "calculate_checksum",
             "COUNTRY_CODES", "CURRENCIES", "LOCALES",
         }

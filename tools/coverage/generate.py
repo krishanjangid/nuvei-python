@@ -111,6 +111,7 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "integration/webhooks": (PLANNED, "Webhook verification"),
     "integration/webhooks/control-panel": (DONE, "`verify_event_webhook`. No real event received yet"),
     "integration/webhooks/payment-dmns": (DONE, "`verify_webhook`. Checked with real sandbox deliveries"),
+    "integration/webhooks/withdrawal-dmns": (DONE, "`verify_withdrawal_webhook`"),
     "latin-america-guides": (PLANNED, "APM payments and payouts"),
     "marketplaces-stub": (PLANNED, "Not reviewed yet"),
     "middle-east-africa-guides": (PLANNED, "APM payments and payouts"),
@@ -133,7 +134,7 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
 
 def implemented_endpoints() -> set[str]:
     source = "".join(path.read_text(encoding="utf-8") for path in (ROOT / "nuvei" / "services").glob("*.py"))
-    return set(re.findall(r'Endpoint\("(\w+)"', source))
+    return set(re.findall(r'Endpoint\("(?:withdrawal/)?(\w+)"', source))
 
 
 def method_status(name: str, implemented: set[str]) -> tuple[str, str]:

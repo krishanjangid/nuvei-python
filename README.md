@@ -122,13 +122,12 @@ Access API endpoints through organized service namespaces:
 | **Advanced APM** | `client.advanced_apm` | `add_bank_account`, `enroll_account`, `fund_account`, `get_account_details`, `get_document_url` |
 | **Google Pay** | `client.google_pay` | `register_domains`, `unregister_domains`, `get_registered_domains`, `get_merchant_info` |
 | **Disputes** | `client.disputes` | `pre_dispute_decision` |
+| **Withdrawals** | `client.withdrawals` | `submit_request`, `approve_request`, `cancel_request`, `decline_request`, `seal_request`, `get_requests`, `get_candidates_for_refund`, `place_order`, `settle_order`, `settle_orders`, `delete_order`, `update_orders`, `get_orders`, `get_order_ids`, `get_net_deposits`, `get_payment_method_net_deposits`, `update_net_deposit` |
 
 ### Not Covered Yet
 
-The main gaps are below. [docs/coverage.md](https://github.com/krishanjangid/nuvei-python/blob/main/docs/coverage.md) lists every method and page in Nuvei's documentation with its status.
+The main gap is below. [docs/coverage.md](https://github.com/krishanjangid/nuvei-python/blob/main/docs/coverage.md) lists every method and page in Nuvei's documentation with its status.
 
-- The withdrawal API (`/ppp/api/withdrawal/`)
-- Verification of withdrawal webhooks
 - REST 2.0
 
 `payment_cc`, `payment_apm`, `dynamic3d` and `get_order_details` call endpoints that Nuvei's current reference no longer lists. The sandbox still serves them. It no longer serves `get_subscription_plans`, which is deprecated; use `get_plans_list`.
@@ -504,6 +503,31 @@ merchant_info = client.google_pay.get_merchant_info(
 
 Treat the token as card data: don't log or store it. Nuvei's guides: [Apple Pay](https://docs.nuvei.com/documentation/digital-wallets/apple-pay-guides/apple-pay-integrations/apple-pay-rest-api/), [Google Pay](https://docs.nuvei.com/documentation/digital-wallets/google-pay/google-pay-integration/google-pay-integration-3ds/).
 
+### Flow 10: Withdrawals
+
+For customers who ask to withdraw money and wait for your approval. To send money without that step, use Flow 8.
+
+```python
+request = client.withdrawals.submit_request(
+    userTokenId="customer_12345",
+    userPMId=upo_id,  # a saved userPaymentOptionId
+    amount="25.00",
+    currency="USD",
+    merchantWDRequestId="withdrawal-1001",
+    merchantUniqueId="withdrawal-1001",
+)
+
+# This sends the money. To refuse, call decline_request with the same fields.
+client.withdrawals.approve_request(
+    wdRequestId=request["wdRequestId"],
+    merchantWDRequestId="withdrawal-1001",
+)
+```
+
+- **Splitting a payout**: call `place_order` for each payment method instead of `approve_request`, then `seal_request` if you paid out less than was asked.
+- **Several orders at once**: `settle_orders` and `update_orders` succeed even for an order that doesn't exist. Check the result with `get_orders`.
+- **Differences from Nuvei's reference**: its sandbox wants dates as `yyyyMMdd` or `yyyyMMddHHmm`, `currency` in lower case in the amount ranges, `from` and `to` in the other ranges, and `comment` in `settle_order`.
+
 ### Additional Fields
 
 Methods send every keyword argument you pass, so you can use any field in Nuvei's reference, including ones this README doesn't mention:
@@ -551,6 +575,16 @@ is_valid = verify_event_webhook(raw_body, headers.get("checksum"), merchant_secr
 ```
 
 `verify_webhook` was checked with real sandbox deliveries for a sale, an auth, a settle, a refund, a void and a decline. `verify_event_webhook` was checked with the example Nuvei publishes, not with a real event.
+
+Withdrawal DMNs sign every field in the order sent, so pass the raw form body here too:
+
+```python
+from nuvei import verify_withdrawal_webhook
+
+is_valid = verify_withdrawal_webhook(raw_body, merchant_secret_key="your_secret_key")
+```
+
+Nuvei can wait for your answer to a new request: `action=APPROVE`, `action=DECLINE` or `action=POSTPONE`. `APPROVE` pays the customer, so verify first. See Nuvei's [guide](https://docs.nuvei.com/documentation/integration/webhooks/withdrawal-dmns/).
 
 For custom DMN types with different field orderings:
 
