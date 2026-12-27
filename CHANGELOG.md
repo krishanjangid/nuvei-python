@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.4.0](https://github.com/krishanjangid/nuvei-python/compare/v1.3.0...v1.4.0) (2026-12-27)
+
+
+### Features
+
+* add types for REST 1.0 requests and responses ([#29](https://github.com/krishanjangid/nuvei-python/issues/29)) ([26de761](https://github.com/krishanjangid/nuvei-python/commit/26de761be7cae6e4acb59a0d9f0032cfb4d862cf))
+* parse dispute events and look up chargeback reason codes ([#24](https://github.com/krishanjangid/nuvei-python/issues/24)) ([08c318a](https://github.com/krishanjangid/nuvei-python/commit/08c318a2f0fded2ab3b8831461728337e2f4aeee))
+* verify subscription webhooks, add the Paze lookup and test every REST 1.0 guide ([#25](https://github.com/krishanjangid/nuvei-python/issues/25)) ([8ac83d2](https://github.com/krishanjangid/nuvei-python/commit/8ac83d2abc400550a94ec5b0d51a1c6942fe5f04))
+
+
+### Bug Fixes
+
+* refuse answers without a status and warn when environment is left out ([#27](https://github.com/krishanjangid/nuvei-python/issues/27)) ([df6bbae](https://github.com/krishanjangid/nuvei-python/commit/df6bbae7e5fd100a80456b651171363b2b129145))
+
+
+### Documentation
+
+* say the package is unofficial and which API to use ([#32](https://github.com/krishanjangid/nuvei-python/issues/32)) ([68258e5](https://github.com/krishanjangid/nuvei-python/commit/68258e5e7b8be098b468cc307bdd9bba93c8e90e))
+* say the package supports REST 2.0 ([#23](https://github.com/krishanjangid/nuvei-python/issues/23)) ([9cb26e0](https://github.com/krishanjangid/nuvei-python/commit/9cb26e0cd625b221dde096dbbcd68b44485ccb12))
+
 ## [1.3.0](https://github.com/krishanjangid/nuvei-python/compare/v1.2.0...v1.3.0) (2026-12-27)
 
 
