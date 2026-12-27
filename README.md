@@ -133,7 +133,7 @@ The main gaps are below. [docs/coverage.md](https://github.com/krishanjangid/nuv
 - Verification of Control Panel event and withdrawal webhooks
 - REST 2.0 webhooks
 
-`payment_cc`, `payment_apm`, `dynamic3d`, `get_order_details` and `get_subscription_plans` call endpoints that Nuvei's current reference no longer lists.
+`payment_cc`, `payment_apm`, `dynamic3d` and `get_order_details` call endpoints that Nuvei's current reference no longer lists. The sandbox still serves them. It no longer serves `get_subscription_plans`, which is deprecated; use `get_plans_list`.
 
 ---
 
@@ -626,7 +626,7 @@ if is_approved(details):
     ...  # the payment went through; do not send it again
 ```
 
-If Nuvei has no such transaction, this raises `APIError` with `err_code` 9146. Soon after a timeout that can also mean the payment is still being processed, so check again before you charge the customer a second time.
+If Nuvei has no such transaction, this raises `APIError` with `err_code` 9146. Soon after a timeout that can also mean the payment is still being processed, or is not searchable yet: in the sandbox an approved payment took about six seconds to appear. Check again before you charge the customer a second time.
 
 `SessionExpiredError` and `InvalidRequestError` are kinds of `APIError`. `ConnectError` and `UnknownOutcomeError` are kinds of `TransportError`. Every SDK exception is a `NuveiError`.
 
@@ -668,11 +668,13 @@ Use these test card numbers in the **test** environment:
 
 | Card Number | Brand | Behavior |
 |-------------|-------|----------|
-| `4111111111111111` | Visa | Approved |
-| `5111111111111118` | Mastercard | Approved |
-| `4000027891380961` | Visa | 3DS Challenge |
-| `4000020951595032` | Visa | 3DS Frictionless |
-| `4000023104662535` | Visa | Declined |
+| `4761344136141390` | Visa | Approved |
+| `5333395610225642` | Mastercard | Approved |
+| `375510513169537` | Amex | Approved |
+| `4008370896662369` | Visa | Declined |
+| `4000173946194872` | Visa | Declined, insufficient funds |
+| `4000020951595032` | Visa | 3DS frictionless, with `cardHolderName` `FL-BRW1` and an amount of 150 |
+| `2221008123677736` | Mastercard | 3DS challenge, with `cardHolderName` `CL-BRW2` and an amount of 151 |
 
 - **Expiry date**: Any future date (e.g. `12/2028`)
 - **CVV**: Any 3 digits (e.g. `217`)

@@ -30,21 +30,17 @@ SETUP = "out of scope: manual account or device setup"
 
 # Implemented methods that still have a known defect or an open question.
 METHOD_NOTES = {
-    "addUPOAPM": (DONE, "Unverified: `billingAddress` order in the checksum"),
-    "editUPOAPM": (DONE, "Unverified: `billingAddress` order in the checksum"),
-    "getPlansList": (DONE, "Unverified: how Nuvei joins `planIds` in the checksum"),
-    "getSubscriptionsList": (PLANNED, "Implemented, but filter names differ from the reference"),
-    "settleTransaction": (DONE, "Unverified: descriptor fields and `urlDetails` in the checksum"),
-    "refundTransaction": (DONE, "Unverified: `urlDetails` in the checksum"),
-    "voidTransaction": (DONE, "Unverified: `urlDetails` in the checksum"),
-    "addUPOCreditCard": (DONE, "Unverified: `billingAddress` order in the checksum"),
     "addUPOCreditCardByToken": (DONE, "Unverified: `billingAddress` order in the checksum"),
-    "editUPOCC": (DONE, "Unverified: `billingAddress` order in the checksum"),
-    "registerGooglePayDomains": (DONE, "Unverified: how Nuvei joins `domainNames` in the checksum"),
-    "unregisterGooglePayDomains": (DONE, "Unverified: how Nuvei joins `domainNames` in the checksum"),
+    "registerGooglePayDomains": (DONE, "Unverified: not run in the sandbox"),
     "googlePayMerchantInfoJwt": (PLANNED, "The reference does not state the HTTP method"),
-    "initPayment": (DONE, "Unverified: sent with a checksum the reference does not ask for"),
-    "verify3d": (DONE, "Unverified: sent without a checksum, as in the reference"),
+}
+
+UNLISTED_NOTES = {
+    "getOrderDetails": (DONE, "Works in the sandbox"),
+    "paymentCC": (DONE, "Still served in the sandbox; no payment was made with it"),
+    "paymentAPM": (DONE, "Still served in the sandbox; no payment was made with it"),
+    "dynamic3D": (DONE, "Still served in the sandbox; no payment was made with it"),
+    "getSubscriptionPlans": (DONE, "Deprecated: the sandbox answers HTTP 404"),
 }
 
 # How Nuvei's documentation names the REST 2.0 groups that nuvei.v2 names differently.
@@ -177,7 +173,7 @@ def render() -> str:
         for name, path in rest1[key]
     ]
     documented = {name for key in REFERENCES for name, _ in rest1[key]}
-    unlisted = [(f"`{name}`", (DONE, "Unverified: may no longer be served")) for name in implemented - documented]
+    unlisted = [(f"`{name}`", UNLISTED_NOTES[name]) for name in implemented - documented]
     browser = [(f"`{name}`", (BROWSER, "")) for name in rest1["browser"]]
     implemented2 = implemented_operations()
     rest2 = [
