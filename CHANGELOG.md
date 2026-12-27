@@ -4,6 +4,29 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.0](https://github.com/krishanjangid/nuvei-python/compare/v1.1.0...v1.2.0) (2026-12-27)
+
+
+### Features
+
+* add timeout, retry, base URL and httpx client options ([6777e44](https://github.com/krishanjangid/nuvei-python/commit/6777e44f16ef2454c0b5431d42fa38ffe2538cf8))
+* add transaction lookup, P2P, Google Pay domain and pre-dispute calls ([45247a0](https://github.com/krishanjangid/nuvei-python/commit/45247a0173de9d2795a559872f3920f5bf3fadc3))
+* tell rejected, not sent and unknown outcomes apart by exception type ([d0df72e](https://github.com/krishanjangid/nuvei-python/commit/d0df72e1ce0ee4a01b326ffaff919417bd3b8ea2))
+
+
+### Bug Fixes
+
+* accept genuine DMNs and reject malformed ones without raising ([fe6edea](https://github.com/krishanjangid/nuvei-python/commit/fe6edeac9c7528ac6a0cc4d8f1774fca8c8b2983))
+* raise SDK errors for non-JSON responses ([9928321](https://github.com/krishanjangid/nuvei-python/commit/992832183958294011db9d8b9c1be7882e039c9f))
+* sign every URL and filter subscriptions by status ([831661c](https://github.com/krishanjangid/nuvei-python/commit/831661c3dacacd128c1f88ac77c60aac9dae8099))
+* sign request values exactly as they are sent ([14d8960](https://github.com/krishanjangid/nuvei-python/commit/14d89608c0f98d5fdc0298b7083291309ca68799))
+
+
+### Documentation
+
+* describe the 3D Secure flows Nuvei documents ([d286281](https://github.com/krishanjangid/nuvei-python/commit/d28628154e8e689de6ff847330a2c0396701675d))
+* list every documented Nuvei method and page with its status ([ddc096d](https://github.com/krishanjangid/nuvei-python/commit/ddc096da451b6d4714d6575c07c8d255ef56f2da))
+
 ## [1.1.0] - 2026-12-27
 
 ### Added
