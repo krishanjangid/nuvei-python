@@ -133,7 +133,29 @@ def test_every_service_method_has_a_contract_case(client_class):
     client = client_class("mid", "sid", SECRET, "test")
     services = {name: value for name, value in vars(client).items() if type(value).__module__.startswith("nuvei.serv")}
     methods = {(name, m) for name, value in services.items() for m in dir(value) if not m.startswith("_")}
-    assert methods == {(service, method) for service, method, _, _ in ENDPOINTS}
+    assert methods == {(service, method) for service, method, _, _ in ENDPOINTS} | {("google_pay", "get_merchant_info")}
+
+
+async def test_google_pay_merchant_info_is_a_get(call, http):
+    """The sandbox answers HTTP 405 to a POST."""
+    body = {"status": "SUCCESS", "merchantInfo": {"merchantOrigin": "a.example.com", "authJwt": "jwt"}}
+    route = http.get("googlePayMerchantInfoJwt.do").respond(json=body)
+
+    assert await call("google_pay", "get_merchant_info", merchantOrigin="a.example.com", sessionToken="tok") == body
+
+    request = route.calls.last.request
+    assert dict(request.url.params) == {"merchantOrigin": "a.example.com", "sessionToken": "tok"}
+    assert request.content == b""
+
+
+async def test_google_pay_domain_not_registered(call, http):
+    body = {"status": "ERROR", "errCode": "9152", "reason": "Domain is not enabled"}
+    http.get("googlePayMerchantInfoJwt.do").respond(json=body)
+
+    with pytest.raises(APIError, match="Domain is not enabled") as caught:
+        await call("google_pay", "get_merchant_info", merchantOrigin="b.example.com", sessionToken="tok")
+
+    assert caught.value.err_code == 9152
 
 
 @pytest.mark.parametrize(

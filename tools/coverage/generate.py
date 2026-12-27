@@ -32,7 +32,7 @@ SETUP = "out of scope: manual account or device setup"
 METHOD_NOTES = {
     "addUPOCreditCardByToken": (DONE, "Unverified: `billingAddress` order in the checksum"),
     "registerGooglePayDomains": (DONE, "Unverified: not run in the sandbox"),
-    "googlePayMerchantInfoJwt": (PLANNED, "The reference does not state the HTTP method"),
+    "googlePayMerchantInfoJwt": (DONE, "`google_pay.get_merchant_info`. Works in the sandbox, as a GET"),
 }
 
 UNLISTED_NOTES = {

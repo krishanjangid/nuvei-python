@@ -34,7 +34,7 @@ def unique() -> str:
 @pytest.fixture(scope="module")
 def nuvei():
     keys = (os.environ[f"NUVEI_{name}"] for name in ("MERCHANT_ID", "MERCHANT_SITE_ID", "SECRET_KEY"))
-    with Nuvei(*keys, "test", algorithm=os.environ.get("NUVEI_HASH_ALGORITHM", "sha256")) as client:
+    with Nuvei(*keys, "test", algorithm=os.environ.get("NUVEI_HASH_ALGORITHM", "sha256"), url_details=URLS) as client:
         yield client
 
 
@@ -61,7 +61,7 @@ def pay(nuvei, transaction_type, card="4761344136141390"):
 def related(payment, amount):
     return {
         "relatedTransactionId": payment["transactionId"], "authCode": payment["authCode"], "amount": amount,
-        "currency": "USD", "clientUniqueId": unique(), "comment": "sdk check", "urlDetails": URLS,
+        "currency": "USD", "clientUniqueId": unique(), "comment": "sdk check",
     }
 
 
@@ -100,3 +100,12 @@ def test_list_filters(nuvei, user):
 def test_order_details(nuvei):
     order = nuvei.orders.open_order(amount="10.00", currency="USD", clientUniqueId=unique())
     nuvei.orders.get_order_details(sessionToken=order["sessionToken"], orderId=order["orderId"])
+
+
+def test_google_pay_merchant_info(nuvei):
+    domains = nuvei.google_pay.get_registered_domains().get("domains")
+    if not domains:
+        pytest.skip("no Google Pay domain is registered for these keys")
+    token = nuvei.authentication.get_session_token()["sessionToken"]
+    info = nuvei.google_pay.get_merchant_info(merchantOrigin=domains[0], sessionToken=token)["merchantInfo"]
+    assert info["authJwt"] and info["merchantOrigin"] == domains[0]

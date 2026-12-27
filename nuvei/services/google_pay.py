@@ -1,5 +1,5 @@
-"""Google Pay domains — ``/registerGooglePayDomains``, ``/unregisterGooglePayDomains``,
-``/getRegisteredGooglePayDomains``.
+"""Google Pay — ``/registerGooglePayDomains``, ``/unregisterGooglePayDomains``,
+``/getRegisteredGooglePayDomains``, ``/googlePayMerchantInfoJwt``.
 """
 
 from __future__ import annotations
@@ -18,10 +18,11 @@ UNREGISTER_DOMAINS = Endpoint("unregisterGooglePayDomains", [
 GET_REGISTERED_DOMAINS = Endpoint("getRegisteredGooglePayDomains", [
     "merchantId", "merchantSiteId", "clientRequestId", "timeStamp", "secretKey",
 ], read_only=True)
+GET_MERCHANT_INFO = Endpoint("googlePayMerchantInfoJwt", credentials=False, read_only=True, method="GET")
 
 
 class GooglePayService(Service[ResultT]):
-    """Domains that may show the Google Pay button."""
+    """Domains that may show the Google Pay button, and the ``merchantInfo`` they need."""
 
     def register_domains(self, **kwargs: Any) -> ResultT:
         """Register web domains (``/registerGooglePayDomains``).
@@ -45,3 +46,13 @@ class GooglePayService(Service[ResultT]):
     def get_registered_domains(self, **kwargs: Any) -> ResultT:
         """List the registered web domains (``/getRegisteredGooglePayDomains``)."""
         return self._send(GET_REGISTERED_DOMAINS, kwargs)
+
+    def get_merchant_info(self, **kwargs: Any) -> ResultT:
+        """Get ``merchantInfo`` for Google Pay's ``PaymentDataRequest`` (``/googlePayMerchantInfoJwt``).
+
+        Pay with the same session token. It is sent in the URL, which ``httpx`` logs at INFO level.
+
+        Required kwargs:
+            merchantOrigin (a registered domain, without ``https://``), sessionToken
+        """
+        return self._send(GET_MERCHANT_INFO, kwargs)

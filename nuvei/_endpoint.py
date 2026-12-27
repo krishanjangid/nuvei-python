@@ -9,6 +9,9 @@ from typing import Any, Generic, Protocol, TypeVar
 ResultT = TypeVar("ResultT")
 ResultT_co = TypeVar("ResultT_co", covariant=True)
 
+NOTIFICATION_URL = ("notificationUrl",)
+ALL_URLS = ("successUrl", "failureUrl", "pendingUrl", "backUrl", *NOTIFICATION_URL)
+
 
 @dataclass(frozen=True)
 class Endpoint:
@@ -16,12 +19,15 @@ class Endpoint:
 
     ``checksum`` lists the signed fields in order, or is *None* for an unsigned endpoint.
     ``read_only`` means the call moves no money and creates nothing.
+    ``urls`` lists the ``urlDetails`` fields that the client's defaults may fill in.
     """
 
     name: str
     checksum: Sequence[str] | None = None
     credentials: bool = True
     read_only: bool = False
+    method: str = "POST"
+    urls: Sequence[str] = ()
 
 
 class Sender(Protocol[ResultT_co]):

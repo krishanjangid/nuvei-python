@@ -6,13 +6,13 @@ import asyncio
 import time
 import uuid
 import warnings
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import datetime, timezone
 from typing import Any
 
 import httpx
 
-from ._endpoint import Endpoint
+from ._endpoint import ALL_URLS, Endpoint
 from ._transport import (
     DEFAULT_TIMEOUT,
     check_max_retries,
@@ -28,6 +28,7 @@ from .config import Environment, ServerConfig
 from .exceptions import (
     APIError,
     AuthenticationError,
+    ConfigurationError,
     DeclinedError,
     InvalidRequestError,
     NuveiError,
@@ -97,6 +98,20 @@ def _transaction_status(body: dict[str, Any]) -> str:
     return status.upper() if isinstance(status, str) else ""
 
 
+def _check_url_details(urls: Mapping[str, str | None] | None) -> dict[str, str]:
+    """Return the URLs that are set. *None* is skipped, so an unset environment variable can be passed as it is."""
+    if urls is None:
+        return {}
+    if not isinstance(urls, Mapping):
+        raise ConfigurationError("url_details must be a dict")
+    for name, url in urls.items():
+        if name not in ALL_URLS:
+            raise ConfigurationError(f"Unknown url_details field {name!r}; use one of {', '.join(ALL_URLS)}")
+        if url is not None and (not isinstance(url, str) or not url.strip()):
+            raise ConfigurationError(f"url_details {name} must be a URL or None")
+    return {name: url for name, url in urls.items() if url is not None}
+
+
 def is_approved(response: dict[str, Any]) -> bool:
     """Return whether *response* reports an approved transaction.
 
@@ -124,6 +139,7 @@ class _ClientBase:
         raise_on_decline: bool = False,
         base_url: str | None = None,
         max_retries: int = 0,
+        url_details: Mapping[str, str | None] | None = None,
     ) -> None:
         if request_validation is not None:
             _warn_deprecated("request_validation has never done anything")
@@ -144,6 +160,7 @@ class _ClientBase:
         self.source_application = source_application or _SOURCE_APPLICATION
         self.web_master_id = web_master_id or ""
         self.raise_on_decline = raise_on_decline
+        self._url_details = _check_url_details(url_details)
         self._session_token: str | None = None
 
     @property
@@ -194,6 +211,10 @@ class _ClientBase:
         """Return the request body for *endpoint*: params, credentials and checksum."""
         try:
             data: dict[str, Any] = json_ready(params)
+            defaults = {name: url for name, url in self._url_details.items() if name in endpoint.urls}
+            given = data.get("urlDetails", {})
+            if defaults and isinstance(given, dict):
+                data["urlDetails"] = {**defaults, **given}
             if endpoint.checksum is not None:
                 return self._sign(data, endpoint.checksum)
         except RecursionError as exc:
@@ -206,14 +227,17 @@ class _ClientBase:
         if token:
             self._session_token = token
 
-    def _build_request(self, http: httpx.Client | httpx.AsyncClient, url: str, data: dict[str, Any]) -> httpx.Request:
+    def _build_request(
+        self, http: httpx.Client | httpx.AsyncClient, method: str, url: str, data: dict[str, Any]
+    ) -> httpx.Request:
         if http.is_closed:
             raise NuveiError("The client is closed")
+        options: dict[str, Any] = {"params": data} if method == "GET" else {"json": data}
+        if self._timeout_was_given:
+            options["timeout"] = self.timeout
         try:
-            if self._timeout_was_given:
-                return http.build_request("POST", url, json=data, timeout=self.timeout)
-            return http.build_request("POST", url, json=data)
-        except (TypeError, ValueError) as exc:
+            return http.build_request(method, url, **options)
+        except (TypeError, ValueError, httpx.InvalidURL) as exc:
             raise ValidationError(f"Request data cannot be sent as JSON ({type(exc).__name__})") from exc
 
     @classmethod
@@ -332,7 +356,8 @@ class Nuvei(_ClientBase):
             # Built again each time: Nuvei can refuse a clientRequestId it has already seen.
             data = self._prepare(endpoint, params)
             try:
-                return self._check_decline(endpoint, self.request(endpoint.name, data))
+                send = self._get if endpoint.method == "GET" else self.request
+                return self._check_decline(endpoint, send(endpoint.name, data))
             except TransportError as exc:
                 delay = self._delay_before_retry(endpoint, exc, attempt)
                 if delay is None:
@@ -342,9 +367,15 @@ class Nuvei(_ClientBase):
 
     def request(self, endpoint: str, data: dict[str, Any]) -> dict[str, Any]:
         """POST *data* as JSON to the given *endpoint* and return the parsed response."""
+        return self._exchange("POST", endpoint, data)
+
+    def _get(self, endpoint: str, data: dict[str, Any]) -> dict[str, Any]:
+        return self._exchange("GET", endpoint, data)
+
+    def _exchange(self, method: str, endpoint: str, data: dict[str, Any]) -> dict[str, Any]:
         url = self.server_config.endpoint(endpoint)
-        logger.debug("POST %s", url)
-        request = self._build_request(self._http, url, data)
+        logger.debug("%s %s", method, url)
+        request = self._build_request(self._http, method, url, data)
         try:
             resp = self._http.send(request, follow_redirects=False)
             resp.raise_for_status()
@@ -418,7 +449,8 @@ class AsyncNuvei(_ClientBase):
             # Built again each time: Nuvei can refuse a clientRequestId it has already seen.
             data = self._prepare(endpoint, params)
             try:
-                return self._check_decline(endpoint, await self.request(endpoint.name, data))
+                send = self._get if endpoint.method == "GET" else self.request
+                return self._check_decline(endpoint, await send(endpoint.name, data))
             except TransportError as exc:
                 delay = self._delay_before_retry(endpoint, exc, attempt)
                 if delay is None:
@@ -427,9 +459,15 @@ class AsyncNuvei(_ClientBase):
             attempt += 1
 
     async def request(self, endpoint: str, data: dict[str, Any]) -> dict[str, Any]:
+        return await self._exchange("POST", endpoint, data)
+
+    async def _get(self, endpoint: str, data: dict[str, Any]) -> dict[str, Any]:
+        return await self._exchange("GET", endpoint, data)
+
+    async def _exchange(self, method: str, endpoint: str, data: dict[str, Any]) -> dict[str, Any]:
         url = self.server_config.endpoint(endpoint)
-        logger.debug("POST %s", url)
-        request = self._build_request(self._http, url, data)
+        logger.debug("%s %s", method, url)
+        request = self._build_request(self._http, method, url, data)
         try:
             resp = await self._http.send(request, follow_redirects=False)
             resp.raise_for_status()

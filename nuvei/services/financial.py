@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .._endpoint import Endpoint, ResultT, Service
+from .._endpoint import NOTIFICATION_URL, Endpoint, ResultT, Service
 
 SETTLE_CHECKSUM_FIELDS = [
     "merchantId", "merchantSiteId", "clientRequestId", "clientUniqueId",
@@ -37,10 +37,10 @@ PAYOUT_STATUS_CHECKSUM_FIELDS = [
     "timeStamp", "secretKey",
 ]
 
-SETTLE_TRANSACTION = Endpoint("settleTransaction", SETTLE_CHECKSUM_FIELDS)
-REFUND_TRANSACTION = Endpoint("refundTransaction", REFUND_CHECKSUM_FIELDS)
-VOID_TRANSACTION = Endpoint("voidTransaction", VOID_CHECKSUM_FIELDS)
-PAYOUT = Endpoint("payout", PAYOUT_CHECKSUM_FIELDS)
+SETTLE_TRANSACTION = Endpoint("settleTransaction", SETTLE_CHECKSUM_FIELDS, urls=NOTIFICATION_URL)
+REFUND_TRANSACTION = Endpoint("refundTransaction", REFUND_CHECKSUM_FIELDS, urls=NOTIFICATION_URL)
+VOID_TRANSACTION = Endpoint("voidTransaction", VOID_CHECKSUM_FIELDS, urls=NOTIFICATION_URL)
+PAYOUT = Endpoint("payout", PAYOUT_CHECKSUM_FIELDS, urls=NOTIFICATION_URL)
 GET_PAYOUT_STATUS = Endpoint("getPayoutStatus", PAYOUT_STATUS_CHECKSUM_FIELDS, read_only=True)
 
 
