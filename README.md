@@ -122,6 +122,11 @@ async def main():
 asyncio.run(main())
 ```
 
+### Examples
+
+- [`examples/`](https://github.com/krishanjangid/nuvei-python/tree/main/examples) has one short script per task.
+- Complete apps with 3D Secure, webhooks and refunds: [Django](https://github.com/krishanjangid/nuvei-python-django-example), [FastAPI](https://github.com/krishanjangid/nuvei-python-fastapi-example) and [Flask](https://github.com/krishanjangid/nuvei-python-flask-example).
+
 ## Service Modules
 
 Access API endpoints through organized service namespaces:

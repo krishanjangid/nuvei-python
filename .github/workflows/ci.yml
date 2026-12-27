@@ -31,8 +31,8 @@ jobs:
 
       - name: Lint
         run: |
-          python -m ruff check nuvei/ tests/ tools/
-          python -m ruff format --check nuvei/ tests/ tools/
+          python -m ruff check nuvei/ tests/ tools/ examples/
+          python -m ruff format --check nuvei/ tests/ tools/ examples/
 
       - name: Test
         run: python -m pytest tests/ -q --cov --cov-report=term-missing
