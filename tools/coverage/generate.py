@@ -188,7 +188,7 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "features/card-operations/card-on-file": (DONE, "`storedCredentials` in `payments.payment`"),
     "features/card-operations/cardholder-name-verification": (DONE, "`cardHolderNameVerification`"),
     "features/card-operations/merchant-initiated-transactions": (DONE, "`isRebilling` and `rebillingType`"),
-    "features/card-operations/zero-authorization": (DONE, "`amount=\"0\"` with `transactionType=\"Auth\"`"),
+    "features/card-operations/zero-authorization": (DONE, '`amount="0"` with `transactionType="Auth"`'),
     "features/co-badged-cards": (DONE, "`payments` and `financial.payout`"),
     "features/financial-operations/aft": (DONE, "`recipientDetails` in `payments.payment`"),
     "features/financial-operations/auth-and-settle": (DONE, "`financial.settle_transaction`"),
@@ -244,7 +244,7 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
 
 def implemented_endpoints() -> set[str]:
     source = "".join(path.read_text(encoding="utf-8") for path in (ROOT / "nuvei" / "services").glob("*.py"))
-    return set(re.findall(r'Endpoint\("(?:withdrawal/)?(\w+)"', source))
+    return set(re.findall(r'Endpoint\(\s*"(?:withdrawal/)?(\w+)"', source))
 
 
 def implemented_operations() -> set[str]:

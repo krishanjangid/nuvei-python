@@ -7,15 +7,32 @@ from typing import Any
 from .._endpoint import Endpoint, ResultT, Service
 
 USER_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "userTokenId", "clientRequestId",
-    "firstName", "lastName", "address", "state", "city", "zip",
-    "countryCode", "phone", "locale", "email", "county",
-    "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "userTokenId",
+    "clientRequestId",
+    "firstName",
+    "lastName",
+    "address",
+    "state",
+    "city",
+    "zip",
+    "countryCode",
+    "phone",
+    "locale",
+    "email",
+    "county",
+    "timeStamp",
+    "secretKey",
 ]
 
 GET_USER_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "userTokenId", "clientRequestId",
-    "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "userTokenId",
+    "clientRequestId",
+    "timeStamp",
+    "secretKey",
 ]
 
 CREATE_USER = Endpoint("createUser", USER_CHECKSUM_FIELDS)

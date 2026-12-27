@@ -30,7 +30,8 @@ GUIDES: dict[str, list[dict[str, Any]]] = json.loads(
 )
 CASES = [
     pytest.param(page, row, id=f"{page.split('/')[-1]}-{number}")
-    for page, rows in GUIDES.items() for number, row in enumerate(rows)
+    for page, rows in GUIDES.items()
+    for number, row in enumerate(rows)
 ]
 QUESTIONS = (ROOT / "docs" / "rest2-open-questions.md").read_text(encoding="utf-8")
 

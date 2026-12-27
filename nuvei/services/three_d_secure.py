@@ -7,13 +7,23 @@ from typing import Any
 from .._endpoint import ALL_URLS, Endpoint, ResultT, Service
 
 AUTHORIZE3D_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId",
-    "amount", "currency", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "amount",
+    "currency",
+    "timeStamp",
+    "secretKey",
 ]
 
 DYNAMIC3D_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId",
-    "amount", "currency", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "amount",
+    "currency",
+    "timeStamp",
+    "secretKey",
 ]
 
 AUTHORIZE3D = Endpoint("authorize3d", AUTHORIZE3D_CHECKSUM_FIELDS, urls=ALL_URLS)

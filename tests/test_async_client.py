@@ -22,7 +22,9 @@ def async_client():
 @pytest.fixture
 def mock_async_request(async_client, monkeypatch):
     response = {
-        "status": "SUCCESS", "errCode": 0, "reason": "",
+        "status": "SUCCESS",
+        "errCode": 0,
+        "reason": "",
         "sessionToken": "async_tok_123",
     }
     mock = AsyncMock(return_value=response)
@@ -76,7 +78,9 @@ class TestAsyncPayment:
     @pytest.mark.asyncio
     async def test_calls_correct_endpoint(self, async_client, mock_async_request):
         await async_client.payments.payment(
-            sessionToken="tok", amount="10.00", currency="USD",
+            sessionToken="tok",
+            amount="10.00",
+            currency="USD",
             paymentOption={"card": {}},
         )
         endpoint, _ = mock_async_request.call_args[0]
@@ -87,8 +91,10 @@ class TestAsyncFinancial:
     @pytest.mark.asyncio
     async def test_settle_transaction(self, async_client, mock_async_request):
         await async_client.financial.settle_transaction(
-            relatedTransactionId="txn_1", amount="10.00",
-            currency="USD", authCode="auth",
+            relatedTransactionId="txn_1",
+            amount="10.00",
+            currency="USD",
+            authCode="auth",
         )
         endpoint, _ = mock_async_request.call_args[0]
         assert endpoint == "settleTransaction"
@@ -96,8 +102,10 @@ class TestAsyncFinancial:
     @pytest.mark.asyncio
     async def test_refund_transaction(self, async_client, mock_async_request):
         await async_client.financial.refund_transaction(
-            relatedTransactionId="txn_1", amount="5.00",
-            currency="USD", clientUniqueId="cu",
+            relatedTransactionId="txn_1",
+            amount="5.00",
+            currency="USD",
+            clientUniqueId="cu",
         )
         endpoint, _ = mock_async_request.call_args[0]
         assert endpoint == "refundTransaction"
@@ -105,7 +113,9 @@ class TestAsyncFinancial:
     @pytest.mark.asyncio
     async def test_void_transaction(self, async_client, mock_async_request):
         await async_client.financial.void_transaction(
-            relatedTransactionId="txn_1", amount="5.00", currency="USD",
+            relatedTransactionId="txn_1",
+            amount="5.00",
+            currency="USD",
         )
         endpoint, _ = mock_async_request.call_args[0]
         assert endpoint == "voidTransaction"

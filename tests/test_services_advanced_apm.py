@@ -6,7 +6,8 @@ from __future__ import annotations
 class TestAddBankAccount:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.advanced_apm.add_bank_account(
-            sessionToken="tok", userTokenId="u1",
+            sessionToken="tok",
+            userTokenId="u1",
         )
         endpoint, _ = mock_request.call_args[0]
         assert endpoint == "addBankAccount"
@@ -26,8 +27,10 @@ class TestAddBankAccount:
 class TestEnrollAccount:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.advanced_apm.enroll_account(
-            sessionToken="tok", clientUniqueId="cu_1",
-            userId="uid_1", userTokenId="u1",
+            sessionToken="tok",
+            clientUniqueId="cu_1",
+            userId="uid_1",
+            userTokenId="u1",
         )
         endpoint, _ = mock_request.call_args[0]
         assert endpoint == "enrollAccount"
@@ -36,7 +39,9 @@ class TestEnrollAccount:
 class TestFundAccount:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.advanced_apm.fund_account(
-            sessionToken="tok", clientUniqueId="cu_1", userId="uid_1",
+            sessionToken="tok",
+            clientUniqueId="cu_1",
+            userId="uid_1",
         )
         endpoint, _ = mock_request.call_args[0]
         assert endpoint == "fundAccount"
@@ -45,7 +50,9 @@ class TestFundAccount:
 class TestGetAccountDetails:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.advanced_apm.get_account_details(
-            sessionToken="tok", clientUniqueId="cu_1", userId="uid_1",
+            sessionToken="tok",
+            clientUniqueId="cu_1",
+            userId="uid_1",
         )
         endpoint, _ = mock_request.call_args[0]
         assert endpoint == "getAccountDetails"
@@ -54,7 +61,8 @@ class TestGetAccountDetails:
 class TestGetDocumentUrl:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.advanced_apm.get_document_url(
-            sessionToken="tok", clientUniqueId="cu_1",
+            sessionToken="tok",
+            clientUniqueId="cu_1",
             documentType="terms",
         )
         endpoint, _ = mock_request.call_args[0]

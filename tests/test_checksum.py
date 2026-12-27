@@ -50,7 +50,11 @@ class TestBuildChecksumString:
         data = {
             "merchantId": "1",
             "urlDetails": {
-                "backUrl": "B", "notificationUrl": "N", "pendingUrl": "P", "failureUrl": "F", "successUrl": "S",
+                "backUrl": "B",
+                "notificationUrl": "N",
+                "pendingUrl": "P",
+                "failureUrl": "F",
+                "successUrl": "S",
             },
         }
         fields = ["merchantId", "urlDetails", "secretKey"]

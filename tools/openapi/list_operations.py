@@ -29,14 +29,16 @@ for source in sorted(Path(sys.argv[1]).expanduser().glob("*-API.yaml")):
         for method, operation in methods.items():
             parameters = operation.get("parameters", [])
             body = operation.get("requestBody", {}).get("content", {}).get("application/json", {}).get("schema", {})
-            operations.append({
-                "api": source.name,
-                "operationId": operation["operationId"],
-                "method": method.upper(),
-                "url": sandbox + path,
-                "query": sorted(p["name"] for p in parameters if p["in"] == "query"),
-                "headers": sorted(p["name"] for p in parameters if p["in"] == "header"),
-                "body": "requestBody" in operation,
-                "urlDetails": "urlDetails" in fields(spec, body),
-            })
+            operations.append(
+                {
+                    "api": source.name,
+                    "operationId": operation["operationId"],
+                    "method": method.upper(),
+                    "url": sandbox + path,
+                    "query": sorted(p["name"] for p in parameters if p["in"] == "query"),
+                    "headers": sorted(p["name"] for p in parameters if p["in"] == "header"),
+                    "body": "requestBody" in operation,
+                    "urlDetails": "urlDetails" in fields(spec, body),
+                }
+            )
 print(json.dumps(operations, indent=2))

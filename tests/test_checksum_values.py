@@ -38,12 +38,14 @@ def sha256(text: str) -> str:
     ("service", "method", "params", "text"),
     [
         (
-            "user_payment_options", "add_upo_apm",
+            "user_payment_options",
+            "add_upo_apm",
             {"userTokenId": "u", "paymentMethodName": "apm", "apmData": {"email": "a@b.c", "account": "77"}},
             "MSureqapma@b.c7720260101120000KEY",
         ),
         (
-            "user_payment_options", "edit_upo_apm",
+            "user_payment_options",
+            "edit_upo_apm",
             {"userTokenId": "u", "userPaymentOptionId": 9, "apmData": {"z": "1", "a": {"n": 2, "m": None}}},
             "MSureq91220260101120000KEY",
         ),
@@ -99,10 +101,13 @@ def test_error_names_the_field_and_not_the_value():
 
 
 @pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf"), Decimal("NaN"), Decimal("Infinity")])
-@pytest.mark.parametrize("params", [
-    lambda value: {"amount": value},
-    lambda value: {"items": [{"name": "shirt", "price": value}]},
-])
+@pytest.mark.parametrize(
+    "params",
+    [
+        lambda value: {"amount": value},
+        lambda value: {"items": [{"name": "shirt", "price": value}]},
+    ],
+)
 def test_numbers_that_are_not_finite_are_refused(value, params):
     with pytest.raises(ValidationError, match="must be a finite number"):
         send("payments", "payment", sessionToken="tok", currency="USD", **params(value))

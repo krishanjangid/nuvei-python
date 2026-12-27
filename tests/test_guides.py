@@ -24,7 +24,8 @@ GUIDES: dict[str, list[dict[str, Any]]] = json.loads(
 )
 CASES = [
     pytest.param(row["call"], row["request"], id=f"{page.split('/')[-1]}-{number}")
-    for page, rows in GUIDES.items() for number, row in enumerate(rows)
+    for page, rows in GUIDES.items()
+    for number, row in enumerate(rows)
 ]
 ADDED = {"merchantId", "merchantSiteId", "clientRequestId", "timeStamp", "checksum", "sourceApplication", "webMasterId"}
 

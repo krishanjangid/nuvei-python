@@ -11,7 +11,9 @@ from nuvei.services.three_d_secure import (
 class TestAuthorize3d:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.three_d_secure.authorize3d(
-            sessionToken="tok", amount="10.00", currency="USD",
+            sessionToken="tok",
+            amount="10.00",
+            currency="USD",
             paymentOption={"card": {"threeD": {}}},
             relatedTransactionId="txn_init_1",
         )
@@ -20,7 +22,9 @@ class TestAuthorize3d:
 
     def test_includes_checksum(self, client, mock_request):
         client.three_d_secure.authorize3d(
-            sessionToken="tok", amount="10.00", currency="USD",
+            sessionToken="tok",
+            amount="10.00",
+            currency="USD",
             paymentOption={"card": {}},
         )
         _, data = mock_request.call_args[0]
@@ -30,7 +34,9 @@ class TestAuthorize3d:
 class TestVerify3d:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.three_d_secure.verify3d(
-            sessionToken="tok", amount="10.00", currency="USD",
+            sessionToken="tok",
+            amount="10.00",
+            currency="USD",
             paymentOption={"card": {}},
         )
         endpoint, _ = mock_request.call_args[0]
@@ -39,7 +45,9 @@ class TestVerify3d:
     def test_no_checksum(self, client, mock_request):
         """verify3d uses _inject_credentials, no checksum."""
         client.three_d_secure.verify3d(
-            sessionToken="tok", amount="10.00", currency="USD",
+            sessionToken="tok",
+            amount="10.00",
+            currency="USD",
             paymentOption={"card": {}},
         )
         _, data = mock_request.call_args[0]
@@ -49,7 +57,9 @@ class TestVerify3d:
 class TestDynamic3D:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.three_d_secure.dynamic3d(
-            sessionToken="tok", amount="10.00", currency="USD",
+            sessionToken="tok",
+            amount="10.00",
+            currency="USD",
             paymentOption={"card": {}},
         )
         endpoint, _ = mock_request.call_args[0]
@@ -57,7 +67,9 @@ class TestDynamic3D:
 
     def test_includes_checksum(self, client, mock_request):
         client.three_d_secure.dynamic3d(
-            sessionToken="tok", amount="10.00", currency="USD",
+            sessionToken="tok",
+            amount="10.00",
+            currency="USD",
             paymentOption={"card": {}},
         )
         _, data = mock_request.call_args[0]
@@ -67,12 +79,22 @@ class TestDynamic3D:
 class TestThreeDSecureChecksumFields:
     def test_authorize3d_checksum_fields(self):
         assert AUTHORIZE3D_CHECKSUM_FIELDS == [
-            "merchantId", "merchantSiteId", "clientRequestId",
-            "amount", "currency", "timeStamp", "secretKey",
+            "merchantId",
+            "merchantSiteId",
+            "clientRequestId",
+            "amount",
+            "currency",
+            "timeStamp",
+            "secretKey",
         ]
 
     def test_dynamic3d_checksum_fields(self):
         assert DYNAMIC3D_CHECKSUM_FIELDS == [
-            "merchantId", "merchantSiteId", "clientRequestId",
-            "amount", "currency", "timeStamp", "secretKey",
+            "merchantId",
+            "merchantSiteId",
+            "clientRequestId",
+            "amount",
+            "currency",
+            "timeStamp",
+            "secretKey",
         ]

@@ -99,8 +99,16 @@ def build_checksum_string(
             value = {f: value.get(f) for f in ("successUrl", "failureUrl", "pendingUrl", "notificationUrl")}
         elif field == "billingAddress" and isinstance(value, dict):
             ba_fields = [
-                "firstName", "lastName", "address", "phone", "zip",
-                "city", "countryCode", "state", "email", "county",
+                "firstName",
+                "lastName",
+                "address",
+                "phone",
+                "zip",
+                "city",
+                "countryCode",
+                "state",
+                "email",
+                "county",
             ]
             value = {f: value.get(f) for f in ba_fields}
 

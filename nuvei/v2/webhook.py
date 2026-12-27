@@ -43,10 +43,14 @@ def verify_webhook(body: bytes | str, headers: Mapping[str, str], secret: str, *
     except (TypeError, ValueError):
         return False
     # Nuvei does not say whether the hash is joined to the timestamp as bytes or as hex, so either is accepted.
-    return any([
-        hmac.compare_digest(base64.b64encode(hmac.new(key, part + timestamp.encode(), hashlib.sha256).digest()), digest)
-        for part in (body_hash.digest(), body_hash.hexdigest().encode())
-    ])
+    return any(
+        [
+            hmac.compare_digest(
+                base64.b64encode(hmac.new(key, part + timestamp.encode(), hashlib.sha256).digest()), digest
+            )
+            for part in (body_hash.digest(), body_hash.hexdigest().encode())
+        ]
+    )
 
 
 def _header(headers: Mapping[str, str], name: str) -> str:

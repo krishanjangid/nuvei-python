@@ -9,8 +9,13 @@ from typing import Any
 from .._endpoint import ALL_URLS, Endpoint, ResultT, Service
 
 PAYMENT_CHECKSUM_FIELDS = [
-    "merchantId", "merchantSiteId", "clientRequestId",
-    "amount", "currency", "timeStamp", "secretKey",
+    "merchantId",
+    "merchantSiteId",
+    "clientRequestId",
+    "amount",
+    "currency",
+    "timeStamp",
+    "secretKey",
 ]
 
 PAYMENT = Endpoint("payment", PAYMENT_CHECKSUM_FIELDS, urls=ALL_URLS)
@@ -22,12 +27,31 @@ ACCOUNT_CAPTURE = Endpoint("accountCapture", urls=ALL_URLS)
 GET_MCP_RATES = Endpoint("getMcpRates", read_only=True)
 GET_DCC_DETAILS = Endpoint("getDccDetails", read_only=True)
 
-GET_TRANSACTION_DETAILS = Endpoint("getTransactionDetails", [
-    "merchantId", "merchantSiteId", "transactionId", "clientUniqueId", "timeStamp", "secretKey",
-], read_only=True)
-P2P_PAYMENT = Endpoint("p2pPayment", [
-    "merchantId", "merchantSiteId", "clientRequestId", "amount", "currency", "timeStamp", "secretKey",
-], urls=ALL_URLS)
+GET_TRANSACTION_DETAILS = Endpoint(
+    "getTransactionDetails",
+    [
+        "merchantId",
+        "merchantSiteId",
+        "transactionId",
+        "clientUniqueId",
+        "timeStamp",
+        "secretKey",
+    ],
+    read_only=True,
+)
+P2P_PAYMENT = Endpoint(
+    "p2pPayment",
+    [
+        "merchantId",
+        "merchantSiteId",
+        "clientRequestId",
+        "amount",
+        "currency",
+        "timeStamp",
+        "secretKey",
+    ],
+    urls=ALL_URLS,
+)
 
 
 class PaymentService(Service[ResultT]):

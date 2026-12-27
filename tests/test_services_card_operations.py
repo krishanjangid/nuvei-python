@@ -36,14 +36,16 @@ class TestCardTokenization:
 class TestGetCardDetails:
     def test_calls_correct_endpoint(self, client, mock_request):
         client.card_operations.get_card_details(
-            sessionToken="tok", cardNumber="411111",
+            sessionToken="tok",
+            cardNumber="411111",
         )
         endpoint, _ = mock_request.call_args[0]
         assert endpoint == "getCardDetails"
 
     def test_injects_credentials(self, client, mock_request):
         client.card_operations.get_card_details(
-            sessionToken="tok", cardNumber="411111",
+            sessionToken="tok",
+            cardNumber="411111",
         )
         _, data = mock_request.call_args[0]
         assert data["merchantId"] == "test_mid"
@@ -53,6 +55,9 @@ class TestGetCardDetails:
 class TestCardOperationsChecksumFields:
     def test_tokenization_checksum_fields(self):
         assert CARD_TOKENIZATION_CHECKSUM_FIELDS == [
-            "merchantId", "merchantSiteId", "clientRequestId",
-            "timeStamp", "secretKey",
+            "merchantId",
+            "merchantSiteId",
+            "clientRequestId",
+            "timeStamp",
+            "secretKey",
         ]

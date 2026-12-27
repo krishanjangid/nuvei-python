@@ -61,8 +61,19 @@ _STILL_PROCESSING = "5300.1003"
 _STATUSES = {
     status.lower(): status
     for status in (
-        "success", "error", "approved", "authorizedOnly", "declined", "pending", "redirect", "challenge",
-        "fingerprint", "actionRequired", "authenticated", "authenticationNotSupported", "updated",
+        "success",
+        "error",
+        "approved",
+        "authorizedOnly",
+        "declined",
+        "pending",
+        "redirect",
+        "challenge",
+        "fingerprint",
+        "actionRequired",
+        "authenticated",
+        "authenticationNotSupported",
+        "updated",
     )
 }
 
