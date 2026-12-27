@@ -517,13 +517,14 @@ request = client.withdrawals.submit_request(
     merchantUniqueId="withdrawal-1001",
 )
 
-# This sends the money. To refuse, call decline_request with the same fields.
+# This pays the customer. To refuse, call decline_request with the same fields.
 client.withdrawals.approve_request(
     wdRequestId=request["wdRequestId"],
     merchantWDRequestId="withdrawal-1001",
 )
 ```
 
+- **Two-step accounts**: Nuvei can set your account to "double message" mode. Approving then doesn't move the money until you call `settle_order`.
 - **Splitting a payout**: call `place_order` for each payment method instead of `approve_request`, then `seal_request` if you paid out less than was asked.
 - **Several orders at once**: `settle_orders` and `update_orders` succeed even for an order that doesn't exist. Check the result with `get_orders`.
 - **Differences from Nuvei's reference**: its sandbox wants dates as `yyyyMMdd` or `yyyyMMddHHmm`, `currency` in lower case in the amount ranges, `from` and `to` in the other ranges, and `comment` in `settle_order`.

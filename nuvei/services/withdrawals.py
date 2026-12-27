@@ -109,7 +109,9 @@ class WithdrawalService(Service[ResultT]):
         return self._send(SUBMIT_REQUEST, kwargs)
 
     def approve_request(self, **kwargs: Any) -> ResultT:
-        """Approve a request and send the money to the customer (``/approveRequest``).
+        """Approve a request and pay the customer (``/approveRequest``).
+
+        If Nuvei set your account to "double message" mode, the money moves only after :meth:`settle_order`.
 
         Required kwargs:
             wdRequestId, merchantWDRequestId
