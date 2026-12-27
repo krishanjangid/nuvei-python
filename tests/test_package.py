@@ -23,7 +23,7 @@ class TestPackageExports:
             "ChecksumError", "ConfigurationError", "InvalidResponseError",
             "TransportError", "ValidationError", "ConnectError", "DeclinedError",
             "InvalidRequestError", "ServerError", "SessionExpiredError", "UnknownOutcomeError",
-            "is_approved",
+            "is_approved", "HostedPage",
             "verify_event_webhook", "verify_webhook", "verify_webhook_generic",
             "calculate_checksum",
             "COUNTRY_CODES", "CURRENCIES", "LOCALES",

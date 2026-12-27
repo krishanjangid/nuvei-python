@@ -13,6 +13,7 @@ from typing import Any
 import httpx
 
 from ._endpoint import ALL_URLS, Endpoint
+from ._hosted_page import PAYMENT_PAGE_URLS, WITHDRAWAL_PAGE_URLS, HostedPage, sign_page
 from ._transport import (
     DEFAULT_TIMEOUT,
     check_max_retries,
@@ -158,6 +159,47 @@ class _ClientBase:
             stacklevel=2,
         )
         return self._session_token
+
+    def payment_page(self, **fields: Any) -> HostedPage:
+        """Return a signed link to Nuvei's Payment Page or Cashier. Makes no request.
+
+        Nuvei names these fields differently from the rest of its API: ``total_amount``, not ``totalAmount``.
+
+        Required kwargs:
+            total_amount, currency, user_token_id, item_name_1, item_amount_1, item_quantity_1
+        Optional kwargs:
+            Any field in Nuvei's list, such as email, country, payment_method, success_url or notify_url:
+            https://docs.nuvei.com/documentation/accept-payment/payment-page/input-parameters/
+        """
+        return self._hosted_page("purchase.do", PAYMENT_PAGE_URLS, fields, "time_stamp", "%Y-%m-%d.%H:%M:%S")
+
+    def withdrawal_page(self, **fields: Any) -> HostedPage:
+        """Return a signed link to the page where a customer asks for a withdrawal. Makes no request.
+
+        The customer must already exist: see ``client.users.create_user``.
+
+        Required kwargs:
+            user_token_id, user_token (``"auto"``), wd_amount, wd_currency, wd_min_amount, wd_max_amount
+        Optional kwargs:
+            Any field in Nuvei's list, such as wd_open_amount, layout, successUrl or failUrl:
+            https://docs.nuvei.com/documentation/accept-payment/payment-page/cashier/withdrawal-guide/
+        """
+        return self._hosted_page(
+            "withdrawal/withdraw.do", WITHDRAWAL_PAGE_URLS, fields, "timeStamp", "%Y%m%d%H%M%S"
+        )
+
+    def _hosted_page(
+        self, path: str, url_names: dict[str, str], fields: dict[str, Any], time_field: str, time_format: str
+    ) -> HostedPage:
+        params = {
+            "merchant_id": self.merchant_id,
+            "merchant_site_id": self.merchant_site_id,
+            time_field: datetime.now(tz=timezone.utc).strftime(time_format),
+            **{url_names[name]: url for name, url in self._url_details.items() if name in url_names},
+            **fields,
+        }
+        action = f"{self.server_config.base_url}/ppp/{path}"
+        return sign_page(action, params, secret_key=self.merchant_secret_key, algorithm=self.algorithm)
 
     # -- helpers exposed to service modules --
 
