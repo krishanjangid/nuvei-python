@@ -155,6 +155,8 @@ class TestRequests:
     async def test_circular_data(self, call):
         body: dict[str, Any] = {}
         body["self"] = body
+        with pytest.raises(ValidationError, match="nested too deeply"):
+            await call(Server(), "payments.create", body, keywords={"extra_body": body})
         with pytest.raises(ValidationError):
             await call(Server(), "payments.create", body)
 
@@ -337,3 +339,29 @@ async def test_nothing_secret_is_logged_or_raised(call, caplog):
     text = caplog.text + json.dumps(messages)
     assert caplog.records
     assert not [secret for secret in (CARD, "987", "hush") if secret in text]
+
+
+class TestExtraBody:
+    BODY = {"amount": 5, "paymentOption": {"store": "none", "networkToken": {"provider": "GooglePay", "token": "{}"}}}
+
+    async def test_adds_fields_at_any_depth(self, call):
+        server = Server(reply())
+        extra = {"newField": ["x"], "paymentOption": {"networkToken": {"newField": Decimal("1.10")}}}
+        await call(server, "payments.create", self.BODY, keywords={"extra_body": extra})
+        assert server.requests[0].content == (
+            b'{"amount":5,"paymentOption":{"store":"none","networkToken":'
+            b'{"provider":"GooglePay","token":"{}","newField":1.10}},"newField":["x"]}'
+        )
+        assert "newField" not in self.BODY["paymentOption"]["networkToken"]
+
+    @pytest.mark.parametrize("extra, message", [
+        ({"amount": 6}, r"extra_body\.amount is already set"),
+        ({"paymentOption": {"networkToken": {"token": CARD}}}, r"paymentOption\.networkToken\.token is already set"),
+        ({"paymentOption": None}, "is already set"),
+        ({"new": 1.5}, r"body\.new is a float"),
+        (["x"], "can only add fields to an object"),
+    ])
+    async def test_refused(self, call, extra, message):
+        with pytest.raises(ValidationError, match=message) as caught:
+            await call(Server(), "payments.create", self.BODY, keywords={"extra_body": extra})
+        assert CARD not in str(caught.value)

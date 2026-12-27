@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from .._endpoint import AsyncService, Endpoint, Service
 from ..types.disputes import (
     AvailableAction,
@@ -69,9 +71,20 @@ class DisputesService(Service):
         )
         return result
 
-    def upload_file(self, entity_id: str, body: UploadFileRequest) -> UploadFileResponse:
+    def upload_file(
+        self,
+        entity_id: str,
+        body: UploadFileRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> UploadFileResponse:
         """Upload Files (``POST /entities/{entity-id}/files``)."""
-        result: UploadFileResponse = self._send(UPLOAD_FILE, path={"entity-id": entity_id}, body=body)
+        result: UploadFileResponse = self._send(
+            UPLOAD_FILE,
+            path={"entity-id": entity_id},
+            body=body,
+            extra_body=extra_body,
+        )
         return result
 
     def respond(
@@ -80,12 +93,15 @@ class DisputesService(Service):
         dispute_id: str,
         action: AvailableAction,
         body: DisputeActionRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
     ) -> DisputeActionResponse:
         """Perform Dispute Action (``POST /entities/{entity-id}/disputes/{dispute-id}/{action}``)."""
         result: DisputeActionResponse = self._send(
             RESPOND,
             path={"entity-id": entity_id, "dispute-id": dispute_id, "action": action},
             body=body,
+            extra_body=extra_body,
         )
         return result
 
@@ -134,9 +150,20 @@ class AsyncDisputesService(AsyncService):
         )
         return result
 
-    async def upload_file(self, entity_id: str, body: UploadFileRequest) -> UploadFileResponse:
+    async def upload_file(
+        self,
+        entity_id: str,
+        body: UploadFileRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> UploadFileResponse:
         """Upload Files (``POST /entities/{entity-id}/files``)."""
-        result: UploadFileResponse = await self._send(UPLOAD_FILE, path={"entity-id": entity_id}, body=body)
+        result: UploadFileResponse = await self._send(
+            UPLOAD_FILE,
+            path={"entity-id": entity_id},
+            body=body,
+            extra_body=extra_body,
+        )
         return result
 
     async def respond(
@@ -145,11 +172,14 @@ class AsyncDisputesService(AsyncService):
         dispute_id: str,
         action: AvailableAction,
         body: DisputeActionRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
     ) -> DisputeActionResponse:
         """Perform Dispute Action (``POST /entities/{entity-id}/disputes/{dispute-id}/{action}``)."""
         result: DisputeActionResponse = await self._send(
             RESPOND,
             path={"entity-id": entity_id, "dispute-id": dispute_id, "action": action},
             body=body,
+            extra_body=extra_body,
         )
         return result

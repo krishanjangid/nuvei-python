@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from .._endpoint import AsyncService, Endpoint, Service
 from ..types.google_pay import (
     GetDomainsResponse,
@@ -31,20 +33,42 @@ class GooglePayService(Service):
         result: GetDomainsResponse = self._send(GET_DOMAINS, path={"entity-id": entity_id})
         return result
 
-    def register_domains(self, entity_id: str, body: RegisterDomainsRequest) -> RegisterDomainsResponse:
+    def register_domains(
+        self,
+        entity_id: str,
+        body: RegisterDomainsRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> RegisterDomainsResponse:
         """Registers the provided list of domains for the Entity
 
         ``POST /entities/{entity-id}/domains/register``
         """
-        result: RegisterDomainsResponse = self._send(REGISTER_DOMAINS, path={"entity-id": entity_id}, body=body)
+        result: RegisterDomainsResponse = self._send(
+            REGISTER_DOMAINS,
+            path={"entity-id": entity_id},
+            body=body,
+            extra_body=extra_body,
+        )
         return result
 
-    def unregister_domains(self, entity_id: str, body: UnregisterDomainsRequest) -> UnregisterDomainsResponse:
+    def unregister_domains(
+        self,
+        entity_id: str,
+        body: UnregisterDomainsRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> UnregisterDomainsResponse:
         """Unegisters the provided list of domains for the Entity
 
         ``POST /entities/{entity-id}/domains/unregister``
         """
-        result: UnregisterDomainsResponse = self._send(UNREGISTER_DOMAINS, path={"entity-id": entity_id}, body=body)
+        result: UnregisterDomainsResponse = self._send(
+            UNREGISTER_DOMAINS,
+            path={"entity-id": entity_id},
+            body=body,
+            extra_body=extra_body,
+        )
         return result
 
     def get_merchant_info(
@@ -71,15 +95,32 @@ class AsyncGooglePayService(AsyncService):
         result: GetDomainsResponse = await self._send(GET_DOMAINS, path={"entity-id": entity_id})
         return result
 
-    async def register_domains(self, entity_id: str, body: RegisterDomainsRequest) -> RegisterDomainsResponse:
+    async def register_domains(
+        self,
+        entity_id: str,
+        body: RegisterDomainsRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> RegisterDomainsResponse:
         """Registers the provided list of domains for the Entity
 
         ``POST /entities/{entity-id}/domains/register``
         """
-        result: RegisterDomainsResponse = await self._send(REGISTER_DOMAINS, path={"entity-id": entity_id}, body=body)
+        result: RegisterDomainsResponse = await self._send(
+            REGISTER_DOMAINS,
+            path={"entity-id": entity_id},
+            body=body,
+            extra_body=extra_body,
+        )
         return result
 
-    async def unregister_domains(self, entity_id: str, body: UnregisterDomainsRequest) -> UnregisterDomainsResponse:
+    async def unregister_domains(
+        self,
+        entity_id: str,
+        body: UnregisterDomainsRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> UnregisterDomainsResponse:
         """Unegisters the provided list of domains for the Entity
 
         ``POST /entities/{entity-id}/domains/unregister``
@@ -88,6 +129,7 @@ class AsyncGooglePayService(AsyncService):
             UNREGISTER_DOMAINS,
             path={"entity-id": entity_id},
             body=body,
+            extra_body=extra_body,
         )
         return result
 

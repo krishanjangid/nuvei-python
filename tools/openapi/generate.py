@@ -237,7 +237,7 @@ def generate(source: Path, module: str, prefix: str, names: dict[str, str]) -> d
             if "requestBody" in operation:
                 body = operation["requestBody"]["content"]["application/json"]["schema"]
                 arguments.append(f"body: {types.expression(body, prefix + 'Body')}")
-                call.append("body=body")
+                call += ["body=body", "extra_body=extra_body"]
             query = [p for p in parameters if p["in"] == "query"]
             keywords = [
                 parameter(snake(p["name"]), types.expression(p["schema"], prefix + class_name(p["name"])),
@@ -249,6 +249,8 @@ def generate(source: Path, module: str, prefix: str, names: dict[str, str]) -> d
             if idempotent:
                 keywords.append("idempotency_key: str | None = None")
                 call.append("idempotency_key=idempotency_key")
+            if "requestBody" in operation:
+                keywords.append("extra_body: dict[str, Any] | None = None")
             if keywords:
                 arguments += ["*", *keywords]
             returns = types.expression(response, prefix + "Response")

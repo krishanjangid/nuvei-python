@@ -12,7 +12,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 |---|---|---|---|
 | REST 1.0 methods | 50 | 18 | 0 |
 | REST 2.0 operations | 49 | 0 | 0 |
-| Guides | 17 | 284 | 222 |
+| Guides | 22 | 279 | 222 |
 | Methods in the SDK that Nuvei's reference no longer lists | 5 | 0 | 0 |
 | Browser methods in the REST 1.0 reference | 0 | 0 | 52 |
 
@@ -213,10 +213,10 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [additional-links/rest-2-0/apms/ach](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/ach/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
 | [additional-links/rest-2-0/apms/apm-input-parameters](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/apm-input-parameters/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
 | [additional-links/rest-2-0/apms/digital-wallets](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
-| [additional-links/rest-2-0/apms/digital-wallets/apple-pay](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/apple-pay/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
-| [additional-links/rest-2-0/apms/digital-wallets/apple-pay/domain-registration-for-apple-pay](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/apple-pay/domain-registration-for-apple-pay/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
-| [additional-links/rest-2-0/apms/digital-wallets/google-pay](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/google-pay/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
-| [additional-links/rest-2-0/apms/digital-wallets/google-pay/domain-registration](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/google-pay/domain-registration/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/apms/digital-wallets/apple-pay](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/apple-pay/) | done | `networkToken` in `payments.create` |
+| [additional-links/rest-2-0/apms/digital-wallets/apple-pay/domain-registration-for-apple-pay](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/apple-pay/domain-registration-for-apple-pay/) | done | `apple_pay.register_domains` |
+| [additional-links/rest-2-0/apms/digital-wallets/google-pay](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/google-pay/) | done | `networkToken` in `payments.create` |
+| [additional-links/rest-2-0/apms/digital-wallets/google-pay/domain-registration](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/google-pay/domain-registration/) | done | `google_pay.register_domains` |
 | [additional-links/rest-2-0/apms/digital-wallets/paze-2](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/paze-2/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
 | [additional-links/rest-2-0/apms/paypal](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/paypal/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
 | [additional-links/rest-2-0/apms/skrill-2](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/skrill-2/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
@@ -252,10 +252,10 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [additional-links/rest-2-0/features/retrieving-pix-balances](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/retrieving-pix-balances/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
 | [additional-links/rest-2-0/features/tokenization-in-rest-2-0-payments](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/tokenization-in-rest-2-0-payments/) | done | `paymentOption.store` |
 | [additional-links/rest-2-0/integration](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
-| [additional-links/rest-2-0/integration/response-handling](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/response-handling/) | done | Error codes mapped to exceptions |
+| [additional-links/rest-2-0/integration/response-handling](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/response-handling/) | done | `v2.get_status` and exceptions |
 | [additional-links/rest-2-0/integration/testing-apis-with-postman](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/testing-apis-with-postman/) | out of scope: overview or reference text with nothing to implement |  |
 | [additional-links/rest-2-0/integration/testing-cards](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/testing-cards/) | out of scope: overview or reference text with nothing to implement |  |
-| [additional-links/rest-2-0/integration/webhooks](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/webhooks/) | planned | REST 2.0 webhook verification |
+| [additional-links/rest-2-0/integration/webhooks](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/webhooks/) | done | `v2.verify_webhook`. No real webhook received yet |
 | [additional-links/rest-2-0/network-token-processing](https://docs.nuvei.com/documentation/additional-links/rest-2-0/network-token-processing/) | planned | Unverified: the example sends `networkTokens`; the OpenAPI file and the SDK have `networkToken` |
 | [additional-links/simply-connect-2-0-2](https://docs.nuvei.com/documentation/additional-links/simply-connect-2-0-2/) | out of scope: browser or mobile SDK |  |
 | [additional-links/simply-connect-2-0-2/event-callbacks](https://docs.nuvei.com/documentation/additional-links/simply-connect-2-0-2/event-callbacks/) | out of scope: browser or mobile SDK |  |

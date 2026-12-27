@@ -14,7 +14,7 @@ from nuvei import Nuvei
 
 README = (Path(__file__).parent.parent / "README.md").read_text(encoding="utf-8")
 FLOW = README.split("### Flow 3:")[1].split("### Flow 4:")[0]
-REST2_EXAMPLE = re.findall(r"```python\n(.*?)```", README.split("## REST 2.0 (Beta)")[1], re.DOTALL)[0]
+REST2_EXAMPLE, REST2_WEBHOOK = re.findall(r"```python\n(.*?)```", README.split("## REST 2.0 (Beta)")[1], re.DOTALL)[:2]
 PAYMENT_FLOW, AUTHENTICATION_FLOW = re.findall(r"```python\n(.*?)```", FLOW, re.DOTALL)
 
 
@@ -83,3 +83,14 @@ def test_rest2_example(capsys):
 
     assert b'"amount":49.99' in route.calls.last.request.content
     assert capsys.readouterr().out == "Payment ID: pay-1\n"
+
+
+def test_rest2_webhook_example(monkeypatch, capsys):
+    namespace: dict[str, Any] = {}
+    exec(REST2_WEBHOOK, namespace)
+    body = b'{"merchantTransactionId": "order-1001", "result": {"status": "pending"}}'
+    assert namespace["handle_webhook"](body, {}) == 401
+
+    monkeypatch.setitem(namespace, "verify_webhook", lambda raw_body, headers, secret: raw_body == body)
+    assert namespace["handle_webhook"](body, {}) == 200
+    assert capsys.readouterr().out == "order-1001 pending\n"

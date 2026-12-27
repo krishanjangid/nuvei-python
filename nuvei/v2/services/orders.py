@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from .._endpoint import AsyncService, Endpoint, Service
 from ..types.orders import OrderRequest, OrderResponse, OrderStatusResponse, PatchOrderRequest, PatchOrderResponse
 
@@ -13,14 +15,20 @@ GET_STATUS = Endpoint("getOrdersStatus", "GET", "/sdk-api/orders/status", read_o
 class OrdersService(Service):
     """SDK Backend API."""
 
-    def create(self, body: OrderRequest, *, idempotency_key: str | None = None) -> OrderResponse:
+    def create(
+        self,
+        body: OrderRequest,
+        *,
+        idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
+    ) -> OrderResponse:
         """Create Order (``POST /orders``)."""
-        result: OrderResponse = self._send(CREATE, body=body, idempotency_key=idempotency_key)
+        result: OrderResponse = self._send(CREATE, body=body, extra_body=extra_body, idempotency_key=idempotency_key)
         return result
 
-    def update(self, body: PatchOrderRequest) -> PatchOrderResponse:
+    def update(self, body: PatchOrderRequest, *, extra_body: dict[str, Any] | None = None) -> PatchOrderResponse:
         """Update Order Amount (``PATCH /orders``)."""
-        result: PatchOrderResponse = self._send(UPDATE, body=body)
+        result: PatchOrderResponse = self._send(UPDATE, body=body, extra_body=extra_body)
         return result
 
     def get_status(self) -> OrderStatusResponse:
@@ -32,14 +40,25 @@ class OrdersService(Service):
 class AsyncOrdersService(AsyncService):
     """SDK Backend API."""
 
-    async def create(self, body: OrderRequest, *, idempotency_key: str | None = None) -> OrderResponse:
+    async def create(
+        self,
+        body: OrderRequest,
+        *,
+        idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
+    ) -> OrderResponse:
         """Create Order (``POST /orders``)."""
-        result: OrderResponse = await self._send(CREATE, body=body, idempotency_key=idempotency_key)
+        result: OrderResponse = await self._send(
+            CREATE,
+            body=body,
+            extra_body=extra_body,
+            idempotency_key=idempotency_key,
+        )
         return result
 
-    async def update(self, body: PatchOrderRequest) -> PatchOrderResponse:
+    async def update(self, body: PatchOrderRequest, *, extra_body: dict[str, Any] | None = None) -> PatchOrderResponse:
         """Update Order Amount (``PATCH /orders``)."""
-        result: PatchOrderResponse = await self._send(UPDATE, body=body)
+        result: PatchOrderResponse = await self._send(UPDATE, body=body, extra_body=extra_body)
         return result
 
     async def get_status(self) -> OrderStatusResponse:

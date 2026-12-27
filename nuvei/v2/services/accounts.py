@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from .._endpoint import AsyncService, Endpoint, Service
 from ..types.accounts import (
     AccountCaptureRequest,
@@ -84,14 +86,30 @@ class AccountsService(Service):
         result: BuyerResponse = self._send(GET_BUYER, path={"buyer-id": buyer_id})
         return result
 
-    def create_or_update_buyer(self, buyer_id: str, body: CreateBuyerInput) -> ApiResultWrapped:
+    def create_or_update_buyer(
+        self,
+        buyer_id: str,
+        body: CreateBuyerInput,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> ApiResultWrapped:
         """Create or Override Buyer Details (``PUT /buyers/{buyer-id}``)."""
-        result: ApiResultWrapped = self._send(CREATE_OR_UPDATE_BUYER, path={"buyer-id": buyer_id}, body=body)
+        result: ApiResultWrapped = self._send(
+            CREATE_OR_UPDATE_BUYER,
+            path={"buyer-id": buyer_id},
+            body=body,
+            extra_body=extra_body,
+        )
         return result
 
-    def create_payment_token(self, body: PaymentTokenInput) -> PaymentTokenCreatedResponse:
+    def create_payment_token(
+        self,
+        body: PaymentTokenInput,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> PaymentTokenCreatedResponse:
         """Create Payment Token (``POST /payment-tokens``)."""
-        result: PaymentTokenCreatedResponse = self._send(CREATE_PAYMENT_TOKEN, body=body)
+        result: PaymentTokenCreatedResponse = self._send(CREATE_PAYMENT_TOKEN, body=body, extra_body=extra_body)
         return result
 
     def get_payment_token(self, payment_token_id: str, *, processing_entity_id: str) -> PaymentTokenResponse:
@@ -103,18 +121,34 @@ class AccountsService(Service):
         )
         return result
 
-    def update_payment_token(self, payment_token_id: str, body: UpdatePaymentTokenInput) -> ApiResultWrapped:
+    def update_payment_token(
+        self,
+        payment_token_id: str,
+        body: UpdatePaymentTokenInput,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> ApiResultWrapped:
         """Update Payment Token Details (``PATCH /payment-tokens/{payment-token-id}``)."""
         result: ApiResultWrapped = self._send(
             UPDATE_PAYMENT_TOKEN,
             path={"payment-token-id": payment_token_id},
             body=body,
+            extra_body=extra_body,
         )
         return result
 
-    def create_temporary_payment_token(self, body: TemporaryPaymentTokenRequest) -> TemporaryPaymentTokenResponse:
+    def create_temporary_payment_token(
+        self,
+        body: TemporaryPaymentTokenRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> TemporaryPaymentTokenResponse:
         """Tokenize Card Temporarily (``POST /temporary-payment-tokens``)."""
-        result: TemporaryPaymentTokenResponse = self._send(CREATE_TEMPORARY_PAYMENT_TOKEN, body=body)
+        result: TemporaryPaymentTokenResponse = self._send(
+            CREATE_TEMPORARY_PAYMENT_TOKEN,
+            body=body,
+            extra_body=extra_body,
+        )
         return result
 
     def create_account_capture(
@@ -122,9 +156,15 @@ class AccountsService(Service):
         body: AccountCaptureRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> AccountCaptureResponse:
         """Capture Account Details (``POST /account-captures``)."""
-        result: AccountCaptureResponse = self._send(CREATE_ACCOUNT_CAPTURE, body=body, idempotency_key=idempotency_key)
+        result: AccountCaptureResponse = self._send(
+            CREATE_ACCOUNT_CAPTURE,
+            body=body,
+            extra_body=extra_body,
+            idempotency_key=idempotency_key,
+        )
         return result
 
     def get_payment_options(
@@ -149,9 +189,14 @@ class AccountsService(Service):
         )
         return result
 
-    def get_card_details(self, body: CardDetailsRequest) -> CardDetailsResponse:
+    def get_card_details(
+        self,
+        body: CardDetailsRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> CardDetailsResponse:
         """Retrieve Additional Credit Card Details (``POST /card-details``)."""
-        result: CardDetailsResponse = self._send(GET_CARD_DETAILS, body=body)
+        result: CardDetailsResponse = self._send(GET_CARD_DETAILS, body=body, extra_body=extra_body)
         return result
 
 
@@ -186,14 +231,30 @@ class AsyncAccountsService(AsyncService):
         result: BuyerResponse = await self._send(GET_BUYER, path={"buyer-id": buyer_id})
         return result
 
-    async def create_or_update_buyer(self, buyer_id: str, body: CreateBuyerInput) -> ApiResultWrapped:
+    async def create_or_update_buyer(
+        self,
+        buyer_id: str,
+        body: CreateBuyerInput,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> ApiResultWrapped:
         """Create or Override Buyer Details (``PUT /buyers/{buyer-id}``)."""
-        result: ApiResultWrapped = await self._send(CREATE_OR_UPDATE_BUYER, path={"buyer-id": buyer_id}, body=body)
+        result: ApiResultWrapped = await self._send(
+            CREATE_OR_UPDATE_BUYER,
+            path={"buyer-id": buyer_id},
+            body=body,
+            extra_body=extra_body,
+        )
         return result
 
-    async def create_payment_token(self, body: PaymentTokenInput) -> PaymentTokenCreatedResponse:
+    async def create_payment_token(
+        self,
+        body: PaymentTokenInput,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> PaymentTokenCreatedResponse:
         """Create Payment Token (``POST /payment-tokens``)."""
-        result: PaymentTokenCreatedResponse = await self._send(CREATE_PAYMENT_TOKEN, body=body)
+        result: PaymentTokenCreatedResponse = await self._send(CREATE_PAYMENT_TOKEN, body=body, extra_body=extra_body)
         return result
 
     async def get_payment_token(self, payment_token_id: str, *, processing_entity_id: str) -> PaymentTokenResponse:
@@ -205,18 +266,34 @@ class AsyncAccountsService(AsyncService):
         )
         return result
 
-    async def update_payment_token(self, payment_token_id: str, body: UpdatePaymentTokenInput) -> ApiResultWrapped:
+    async def update_payment_token(
+        self,
+        payment_token_id: str,
+        body: UpdatePaymentTokenInput,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> ApiResultWrapped:
         """Update Payment Token Details (``PATCH /payment-tokens/{payment-token-id}``)."""
         result: ApiResultWrapped = await self._send(
             UPDATE_PAYMENT_TOKEN,
             path={"payment-token-id": payment_token_id},
             body=body,
+            extra_body=extra_body,
         )
         return result
 
-    async def create_temporary_payment_token(self, body: TemporaryPaymentTokenRequest) -> TemporaryPaymentTokenResponse:
+    async def create_temporary_payment_token(
+        self,
+        body: TemporaryPaymentTokenRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> TemporaryPaymentTokenResponse:
         """Tokenize Card Temporarily (``POST /temporary-payment-tokens``)."""
-        result: TemporaryPaymentTokenResponse = await self._send(CREATE_TEMPORARY_PAYMENT_TOKEN, body=body)
+        result: TemporaryPaymentTokenResponse = await self._send(
+            CREATE_TEMPORARY_PAYMENT_TOKEN,
+            body=body,
+            extra_body=extra_body,
+        )
         return result
 
     async def create_account_capture(
@@ -224,11 +301,13 @@ class AsyncAccountsService(AsyncService):
         body: AccountCaptureRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> AccountCaptureResponse:
         """Capture Account Details (``POST /account-captures``)."""
         result: AccountCaptureResponse = await self._send(
             CREATE_ACCOUNT_CAPTURE,
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -255,7 +334,12 @@ class AsyncAccountsService(AsyncService):
         )
         return result
 
-    async def get_card_details(self, body: CardDetailsRequest) -> CardDetailsResponse:
+    async def get_card_details(
+        self,
+        body: CardDetailsRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> CardDetailsResponse:
         """Retrieve Additional Credit Card Details (``POST /card-details``)."""
-        result: CardDetailsResponse = await self._send(GET_CARD_DETAILS, body=body)
+        result: CardDetailsResponse = await self._send(GET_CARD_DETAILS, body=body, extra_body=extra_body)
         return result

@@ -5,6 +5,7 @@ Request and response types are in ``nuvei.v2.types``, one module per API.
 
 from __future__ import annotations
 
-from .client import AsyncNuveiV2, NuveiV2, is_approved
+from .client import AsyncNuveiV2, NuveiV2, get_status, is_approved
+from .webhook import verify_webhook
 
-__all__ = ["AsyncNuveiV2", "NuveiV2", "is_approved"]
+__all__ = ["AsyncNuveiV2", "NuveiV2", "get_status", "is_approved", "verify_webhook"]

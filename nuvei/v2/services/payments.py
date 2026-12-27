@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from .._endpoint import AsyncService, Endpoint, Service
 from ..types.payments import (
     ChallengeRequest,
@@ -94,9 +96,20 @@ PAYOUT = Endpoint("postPayout", "POST", "/payment-api/payouts", idempotent=True)
 class PaymentsService(Service):
     """Payments API."""
 
-    def create(self, body: PaymentsRequest, *, idempotency_key: str | None = None) -> PaymentsFingerprintResponse:
+    def create(
+        self,
+        body: PaymentsRequest,
+        *,
+        idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
+    ) -> PaymentsFingerprintResponse:
         """Create Payment (Auth, PreAuth or Sale) (``POST /payments``)."""
-        result: PaymentsFingerprintResponse = self._send(CREATE, body=body, idempotency_key=idempotency_key)
+        result: PaymentsFingerprintResponse = self._send(
+            CREATE,
+            body=body,
+            extra_body=extra_body,
+            idempotency_key=idempotency_key,
+        )
         return result
 
     def submit_fingerprint(
@@ -105,12 +118,14 @@ class PaymentsService(Service):
         body: FingerprintRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> Payments3DResponse:
         """Create Payment (3D Fingerprinting) (``POST /payments/{payment-id}/fingerprint``)."""
         result: Payments3DResponse = self._send(
             SUBMIT_FINGERPRINT,
             path={"payment-id": payment_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -121,12 +136,14 @@ class PaymentsService(Service):
         body: ChallengeRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> Payments3DChallengeResponse:
         """Create Payment (3D Challenge) (``POST /payments/{payment-id}/challenge``)."""
         result: Payments3DChallengeResponse = self._send(
             SUBMIT_CHALLENGE,
             path={"payment-id": payment_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -137,12 +154,14 @@ class PaymentsService(Service):
         body: VoidOrRefundRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidOrRefundResponse:
         """Create Void (Auth or Sale) (``POST /payments/{payment-id}/voids``)."""
         result: VoidOrRefundResponse = self._send(
             VOID,
             path={"payment-id": payment_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -154,22 +173,32 @@ class PaymentsService(Service):
         body: VoidRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidResponse:
         """Void a (Void of Payment) (``POST /payments/{payment-id}/voids/{void-id}/voids``)."""
         result: VoidResponse = self._send(
             VOID_VOID,
             path={"payment-id": payment_id, "void-id": void_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
 
-    def refund(self, payment_id: str, body: RefundRequest, *, idempotency_key: str | None = None) -> RefundResponse:
+    def refund(
+        self,
+        payment_id: str,
+        body: RefundRequest,
+        *,
+        idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
+    ) -> RefundResponse:
         """Create Refund (Sale) (``POST /payments/{payment-id}/refunds``)."""
         result: RefundResponse = self._send(
             REFUND,
             path={"payment-id": payment_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -181,12 +210,14 @@ class PaymentsService(Service):
         body: VoidRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidResponse:
         """Void a (Refund) (``POST /payments/{payment-id}/refunds/{refund-id}/voids``)."""
         result: VoidResponse = self._send(
             VOID_REFUND,
             path={"payment-id": payment_id, "refund-id": refund_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -199,22 +230,32 @@ class PaymentsService(Service):
         body: VoidRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidResponse:
         """Void a (Void of Refund) (``POST /payments/{payment-id}/refunds/{refund-id}/voids/{void-id}/voids``)."""
         result: VoidResponse = self._send(
             VOID_REFUND_VOID,
             path={"payment-id": payment_id, "refund-id": refund_id, "void-id": void_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
 
-    def settle(self, payment_id: str, body: SettleRequest, *, idempotency_key: str | None = None) -> SettleResponse:
+    def settle(
+        self,
+        payment_id: str,
+        body: SettleRequest,
+        *,
+        idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
+    ) -> SettleResponse:
         """Create Settle (Approved Auth) (``POST /payments/{payment-id}/settles``)."""
         result: SettleResponse = self._send(
             SETTLE,
             path={"payment-id": payment_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -226,12 +267,14 @@ class PaymentsService(Service):
         body: VoidOrRefundRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidOrRefundResponse:
         """Void a (Settle) (``POST /payments/{payment-id}/settles/{settle-id}/voids``)."""
         result: VoidOrRefundResponse = self._send(
             VOID_SETTLE,
             path={"payment-id": payment_id, "settle-id": settle_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -244,12 +287,14 @@ class PaymentsService(Service):
         body: VoidRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidResponse:
         """Void a (Void of Settle) (``POST /payments/{payment-id}/settles/{settle-id}/voids/{void-id}/voids``)."""
         result: VoidResponse = self._send(
             VOID_SETTLE_VOID,
             path={"payment-id": payment_id, "settle-id": settle_id, "void-id": void_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -261,12 +306,14 @@ class PaymentsService(Service):
         body: RefundRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> RefundResponse:
         """Create Refund (Settle) (``POST /payments/{payment-id}/settles/{settle-id}/refunds``)."""
         result: RefundResponse = self._send(
             REFUND_SETTLE,
             path={"payment-id": payment_id, "settle-id": settle_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -279,6 +326,7 @@ class PaymentsService(Service):
         body: VoidRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidResponse:
         """Void a (Refund of Settle)
 
@@ -288,6 +336,7 @@ class PaymentsService(Service):
             VOID_SETTLE_REFUND,
             path={"payment-id": payment_id, "settle-id": settle_id, "refund-id": refund_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -301,6 +350,7 @@ class PaymentsService(Service):
         body: VoidRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidResponse:
         """Void a (Void of Refunded Settle)
 
@@ -310,6 +360,7 @@ class PaymentsService(Service):
             VOID_SETTLE_REFUND_VOID,
             path={"payment-id": payment_id, "settle-id": settle_id, "refund-id": refund_id, "void-id": void_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -319,23 +370,46 @@ class PaymentsService(Service):
         body: UnreferencedRefundRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> RefundResponse:
         """Create Unrelated Refund (``POST /refunds``)."""
-        result: RefundResponse = self._send(REFUND_UNREFERENCED, body=body, idempotency_key=idempotency_key)
+        result: RefundResponse = self._send(
+            REFUND_UNREFERENCED,
+            body=body,
+            extra_body=extra_body,
+            idempotency_key=idempotency_key,
+        )
         return result
 
-    def payout(self, body: PayoutRequest, *, idempotency_key: str | None = None) -> PayoutResponse:
+    def payout(
+        self,
+        body: PayoutRequest,
+        *,
+        idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
+    ) -> PayoutResponse:
         """Create a payout (``POST /payouts``)."""
-        result: PayoutResponse = self._send(PAYOUT, body=body, idempotency_key=idempotency_key)
+        result: PayoutResponse = self._send(PAYOUT, body=body, extra_body=extra_body, idempotency_key=idempotency_key)
         return result
 
 
 class AsyncPaymentsService(AsyncService):
     """Payments API."""
 
-    async def create(self, body: PaymentsRequest, *, idempotency_key: str | None = None) -> PaymentsFingerprintResponse:
+    async def create(
+        self,
+        body: PaymentsRequest,
+        *,
+        idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
+    ) -> PaymentsFingerprintResponse:
         """Create Payment (Auth, PreAuth or Sale) (``POST /payments``)."""
-        result: PaymentsFingerprintResponse = await self._send(CREATE, body=body, idempotency_key=idempotency_key)
+        result: PaymentsFingerprintResponse = await self._send(
+            CREATE,
+            body=body,
+            extra_body=extra_body,
+            idempotency_key=idempotency_key,
+        )
         return result
 
     async def submit_fingerprint(
@@ -344,12 +418,14 @@ class AsyncPaymentsService(AsyncService):
         body: FingerprintRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> Payments3DResponse:
         """Create Payment (3D Fingerprinting) (``POST /payments/{payment-id}/fingerprint``)."""
         result: Payments3DResponse = await self._send(
             SUBMIT_FINGERPRINT,
             path={"payment-id": payment_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -360,12 +436,14 @@ class AsyncPaymentsService(AsyncService):
         body: ChallengeRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> Payments3DChallengeResponse:
         """Create Payment (3D Challenge) (``POST /payments/{payment-id}/challenge``)."""
         result: Payments3DChallengeResponse = await self._send(
             SUBMIT_CHALLENGE,
             path={"payment-id": payment_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -376,12 +454,14 @@ class AsyncPaymentsService(AsyncService):
         body: VoidOrRefundRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidOrRefundResponse:
         """Create Void (Auth or Sale) (``POST /payments/{payment-id}/voids``)."""
         result: VoidOrRefundResponse = await self._send(
             VOID,
             path={"payment-id": payment_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -393,12 +473,14 @@ class AsyncPaymentsService(AsyncService):
         body: VoidRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidResponse:
         """Void a (Void of Payment) (``POST /payments/{payment-id}/voids/{void-id}/voids``)."""
         result: VoidResponse = await self._send(
             VOID_VOID,
             path={"payment-id": payment_id, "void-id": void_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -409,12 +491,14 @@ class AsyncPaymentsService(AsyncService):
         body: RefundRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> RefundResponse:
         """Create Refund (Sale) (``POST /payments/{payment-id}/refunds``)."""
         result: RefundResponse = await self._send(
             REFUND,
             path={"payment-id": payment_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -426,12 +510,14 @@ class AsyncPaymentsService(AsyncService):
         body: VoidRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidResponse:
         """Void a (Refund) (``POST /payments/{payment-id}/refunds/{refund-id}/voids``)."""
         result: VoidResponse = await self._send(
             VOID_REFUND,
             path={"payment-id": payment_id, "refund-id": refund_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -444,12 +530,14 @@ class AsyncPaymentsService(AsyncService):
         body: VoidRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidResponse:
         """Void a (Void of Refund) (``POST /payments/{payment-id}/refunds/{refund-id}/voids/{void-id}/voids``)."""
         result: VoidResponse = await self._send(
             VOID_REFUND_VOID,
             path={"payment-id": payment_id, "refund-id": refund_id, "void-id": void_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -460,12 +548,14 @@ class AsyncPaymentsService(AsyncService):
         body: SettleRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> SettleResponse:
         """Create Settle (Approved Auth) (``POST /payments/{payment-id}/settles``)."""
         result: SettleResponse = await self._send(
             SETTLE,
             path={"payment-id": payment_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -477,12 +567,14 @@ class AsyncPaymentsService(AsyncService):
         body: VoidOrRefundRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidOrRefundResponse:
         """Void a (Settle) (``POST /payments/{payment-id}/settles/{settle-id}/voids``)."""
         result: VoidOrRefundResponse = await self._send(
             VOID_SETTLE,
             path={"payment-id": payment_id, "settle-id": settle_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -495,12 +587,14 @@ class AsyncPaymentsService(AsyncService):
         body: VoidRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidResponse:
         """Void a (Void of Settle) (``POST /payments/{payment-id}/settles/{settle-id}/voids/{void-id}/voids``)."""
         result: VoidResponse = await self._send(
             VOID_SETTLE_VOID,
             path={"payment-id": payment_id, "settle-id": settle_id, "void-id": void_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -512,12 +606,14 @@ class AsyncPaymentsService(AsyncService):
         body: RefundRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> RefundResponse:
         """Create Refund (Settle) (``POST /payments/{payment-id}/settles/{settle-id}/refunds``)."""
         result: RefundResponse = await self._send(
             REFUND_SETTLE,
             path={"payment-id": payment_id, "settle-id": settle_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -530,6 +626,7 @@ class AsyncPaymentsService(AsyncService):
         body: VoidRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidResponse:
         """Void a (Refund of Settle)
 
@@ -539,6 +636,7 @@ class AsyncPaymentsService(AsyncService):
             VOID_SETTLE_REFUND,
             path={"payment-id": payment_id, "settle-id": settle_id, "refund-id": refund_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -552,6 +650,7 @@ class AsyncPaymentsService(AsyncService):
         body: VoidRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> VoidResponse:
         """Void a (Void of Refunded Settle)
 
@@ -561,6 +660,7 @@ class AsyncPaymentsService(AsyncService):
             VOID_SETTLE_REFUND_VOID,
             path={"payment-id": payment_id, "settle-id": settle_id, "refund-id": refund_id, "void-id": void_id},
             body=body,
+            extra_body=extra_body,
             idempotency_key=idempotency_key,
         )
         return result
@@ -570,12 +670,29 @@ class AsyncPaymentsService(AsyncService):
         body: UnreferencedRefundRequest,
         *,
         idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
     ) -> RefundResponse:
         """Create Unrelated Refund (``POST /refunds``)."""
-        result: RefundResponse = await self._send(REFUND_UNREFERENCED, body=body, idempotency_key=idempotency_key)
+        result: RefundResponse = await self._send(
+            REFUND_UNREFERENCED,
+            body=body,
+            extra_body=extra_body,
+            idempotency_key=idempotency_key,
+        )
         return result
 
-    async def payout(self, body: PayoutRequest, *, idempotency_key: str | None = None) -> PayoutResponse:
+    async def payout(
+        self,
+        body: PayoutRequest,
+        *,
+        idempotency_key: str | None = None,
+        extra_body: dict[str, Any] | None = None,
+    ) -> PayoutResponse:
         """Create a payout (``POST /payouts``)."""
-        result: PayoutResponse = await self._send(PAYOUT, body=body, idempotency_key=idempotency_key)
+        result: PayoutResponse = await self._send(
+            PAYOUT,
+            body=body,
+            extra_body=extra_body,
+            idempotency_key=idempotency_key,
+        )
         return result

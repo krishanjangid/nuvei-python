@@ -9,6 +9,22 @@ from typing import Any
 from ..exceptions import ValidationError
 
 
+def with_extra(body: Any, extra: Any, field: str = "extra_body") -> dict[str, Any]:
+    """Return a copy of *body* with the fields of *extra* added at any depth. It never replaces a value."""
+    if not isinstance(body, dict) or not isinstance(extra, dict):
+        raise ValidationError(f"{field} can only add fields to an object")
+    merged = dict(body)
+    for key, value in extra.items():
+        name = f"{field}.{key}"
+        if key not in body:
+            merged[key] = value
+        elif isinstance(body[key], dict) and isinstance(value, dict):
+            merged[key] = with_extra(body[key], value, name)
+        else:
+            raise ValidationError(f"{name} is already set in the request body")
+    return merged
+
+
 def dumps(value: Any, field: str = "body") -> str:
     if isinstance(value, float):
         raise ValidationError(f"{field} is a float; pass a Decimal or an int")

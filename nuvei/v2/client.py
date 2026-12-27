@@ -37,7 +37,7 @@ from ..exceptions import (
     ValidationError,
 )
 from ._endpoint import Endpoint
-from ._json import dumps
+from ._json import dumps, with_extra
 from .services.accounts import AccountsService, AsyncAccountsService
 from .services.apple_pay import ApplePayService, AsyncApplePayService
 from .services.balances import AsyncBalancesService, BalancesService
@@ -56,6 +56,13 @@ _BASE_URLS = {
 }
 _HEADER_VALUE = re.compile(r"[\x21-\x7e]+")
 _STILL_PROCESSING = "5300.1003"
+_STATUSES = {
+    status.lower(): status
+    for status in (
+        "success", "error", "approved", "authorizedOnly", "declined", "pending", "redirect", "challenge",
+        "fingerprint", "actionRequired", "authenticated", "authenticationNotSupported", "updated",
+    )
+}
 
 
 def _base_url(environment: str | Environment, base_url: str | None) -> str:
@@ -90,10 +97,8 @@ def _path(endpoint: Endpoint, values: dict[str, Any]) -> str:
 
 
 def _status(body: dict[str, Any]) -> str:
-    result = body.get("result")
-    status = result.get("status") if isinstance(result, dict) else None
     # Nuvei's file upload example has "SUCCESS" where its schema has "success".
-    return status.lower() if isinstance(status, str) else ""
+    return get_status(body).lower()
 
 
 def _error_details(body: dict[str, Any]) -> tuple[str | None, str]:
@@ -105,8 +110,18 @@ def _error_details(body: dict[str, Any]) -> tuple[str | None, str]:
     return (code if isinstance(code, str) else None), str(errors.get("reason") or "no reason given")
 
 
+def get_status(response: Any) -> str:
+    """Return ``result.status`` from a response or a webhook, spelled as in Nuvei's documentation.
+
+    A status the SDK does not know is returned as Nuvei sent it, and a missing one as ``""``.
+    """
+    result = response.get("result") if isinstance(response, dict) else None
+    status = result.get("status") if isinstance(result, dict) else None
+    return _STATUSES.get(status.lower(), status) if isinstance(status, str) else ""
+
+
 def is_approved(response: Any) -> bool:
-    """Return whether *response* reports an approved transaction.
+    """Return whether *response*, or a webhook, reports an approved transaction.
 
     That includes an approved ``Auth``, which Nuvei reports as ``authorizedOnly``; it still has to be settled.
     ``False`` does not mean declined: the status can also be ``pending``, ``redirect`` or ``challenge``.
@@ -143,6 +158,7 @@ class _ClientBase:
         path: dict[str, Any] | None = None,
         query: dict[str, Any] | None = None,
         body: Any = None,
+        extra_body: Any = None,
         idempotency_key: str | None = None,
     ) -> httpx.Request:
         if http.is_closed:
@@ -157,7 +173,7 @@ class _ClientBase:
         if not endpoint.read_only:
             headers["content-type"] = "application/json"
             try:
-                options["content"] = dumps(body)
+                options["content"] = dumps(body if extra_body is None else with_extra(body, extra_body))
             except NuveiError:
                 raise
             except RecursionError:

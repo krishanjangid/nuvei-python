@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from .._endpoint import AsyncService, Endpoint, Service
 from ..types.apple_pay import (
     ApiResultWrapped,
@@ -40,20 +42,42 @@ class ApplePayService(Service):
         )
         return result
 
-    def register_domains(self, entity_id: str, body: MerchantRegisterDomainsRequest) -> ApiResultWrapped:
+    def register_domains(
+        self,
+        entity_id: str,
+        body: MerchantRegisterDomainsRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> ApiResultWrapped:
         """Registers a list of domains for the provided Entity with Apple Pay
 
         ``POST /entities/{entity-id}/domains/register``
         """
-        result: ApiResultWrapped = self._send(REGISTER_DOMAINS, path={"entity-id": entity_id}, body=body)
+        result: ApiResultWrapped = self._send(
+            REGISTER_DOMAINS,
+            path={"entity-id": entity_id},
+            body=body,
+            extra_body=extra_body,
+        )
         return result
 
-    def unregister_domains(self, entity_id: str, body: MerchantUnregisterDomainsRequest) -> ApiResultWrapped:
+    def unregister_domains(
+        self,
+        entity_id: str,
+        body: MerchantUnregisterDomainsRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> ApiResultWrapped:
         """Unregisters a list of domains for the provided Entity with Apple Pay
 
         ``POST /entities/{entity-id}/domains/unregister``
         """
-        result: ApiResultWrapped = self._send(UNREGISTER_DOMAINS, path={"entity-id": entity_id}, body=body)
+        result: ApiResultWrapped = self._send(
+            UNREGISTER_DOMAINS,
+            path={"entity-id": entity_id},
+            body=body,
+            extra_body=extra_body,
+        )
         return result
 
     def get_domains(self, entity_id: str) -> MerchantDetailsResponse:
@@ -83,20 +107,42 @@ class AsyncApplePayService(AsyncService):
         )
         return result
 
-    async def register_domains(self, entity_id: str, body: MerchantRegisterDomainsRequest) -> ApiResultWrapped:
+    async def register_domains(
+        self,
+        entity_id: str,
+        body: MerchantRegisterDomainsRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> ApiResultWrapped:
         """Registers a list of domains for the provided Entity with Apple Pay
 
         ``POST /entities/{entity-id}/domains/register``
         """
-        result: ApiResultWrapped = await self._send(REGISTER_DOMAINS, path={"entity-id": entity_id}, body=body)
+        result: ApiResultWrapped = await self._send(
+            REGISTER_DOMAINS,
+            path={"entity-id": entity_id},
+            body=body,
+            extra_body=extra_body,
+        )
         return result
 
-    async def unregister_domains(self, entity_id: str, body: MerchantUnregisterDomainsRequest) -> ApiResultWrapped:
+    async def unregister_domains(
+        self,
+        entity_id: str,
+        body: MerchantUnregisterDomainsRequest,
+        *,
+        extra_body: dict[str, Any] | None = None,
+    ) -> ApiResultWrapped:
         """Unregisters a list of domains for the provided Entity with Apple Pay
 
         ``POST /entities/{entity-id}/domains/unregister``
         """
-        result: ApiResultWrapped = await self._send(UNREGISTER_DOMAINS, path={"entity-id": entity_id}, body=body)
+        result: ApiResultWrapped = await self._send(
+            UNREGISTER_DOMAINS,
+            path={"entity-id": entity_id},
+            body=body,
+            extra_body=extra_body,
+        )
         return result
 
     async def get_domains(self, entity_id: str) -> MerchantDetailsResponse:

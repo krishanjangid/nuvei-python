@@ -65,6 +65,16 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "accept-payment/web-sdk": (BROWSER, ""),
     "additional-links": (REFERENCE, ""),
     "additional-links/rest-2-0": (PLANNED, "`nuvei.v2` has the endpoints; this guide is not fully checked"),
+    "additional-links/rest-2-0/apms/digital-wallets/apple-pay": (DONE, "`networkToken` in `payments.create`"),
+    "additional-links/rest-2-0/apms/digital-wallets/apple-pay/domain-registration-for-apple-pay": (
+        DONE,
+        "`apple_pay.register_domains`",
+    ),
+    "additional-links/rest-2-0/apms/digital-wallets/google-pay": (DONE, "`networkToken` in `payments.create`"),
+    "additional-links/rest-2-0/apms/digital-wallets/google-pay/domain-registration": (
+        DONE,
+        "`google_pay.register_domains`",
+    ),
     "additional-links/rest-2-0/features/authentication": (DONE, "`api_key`"),
     "additional-links/rest-2-0/features/card-flows-operations/non-3d-secure": (DONE, "`payments.create`"),
     "additional-links/rest-2-0/features/financial-operations/auth-and-settle": (DONE, "`payments.settle`"),
@@ -72,8 +82,8 @@ PAGE_RULES: dict[str, tuple[str, str]] = {
     "additional-links/rest-2-0/features/financial-operations/void": (DONE, "`payments.void` and the `void_` methods"),
     "additional-links/rest-2-0/features/idempotency-support": (DONE, "`idempotency_key`"),
     "additional-links/rest-2-0/features/tokenization-in-rest-2-0-payments": (DONE, "`paymentOption.store`"),
-    "additional-links/rest-2-0/integration/response-handling": (DONE, "Error codes mapped to exceptions"),
-    "additional-links/rest-2-0/integration/webhooks": (PLANNED, "REST 2.0 webhook verification"),
+    "additional-links/rest-2-0/integration/response-handling": (DONE, "`v2.get_status` and exceptions"),
+    "additional-links/rest-2-0/integration/webhooks": (DONE, "`v2.verify_webhook`. No real webhook received yet"),
     "additional-links/rest-2-0/integration/testing-apis-with-postman": (REFERENCE, ""),
     "additional-links/rest-2-0/integration/testing-cards": (REFERENCE, ""),
     "additional-links/rest-2-0/network-token-processing": (

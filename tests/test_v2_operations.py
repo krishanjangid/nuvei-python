@@ -30,6 +30,8 @@ def arguments(method: Any) -> tuple[list[Any], dict[str, Any], dict[str, str]]:
     for name, parameter in inspect.signature(method).parameters.items():
         if name == "body":
             positional.append({"sent": "body"})
+        elif name == "extra_body":
+            keywords[name] = {"extra": "field"}
         elif parameter.kind is inspect.Parameter.KEYWORD_ONLY:
             keywords[name] = f"value-{name}"
         else:
@@ -57,7 +59,7 @@ def check(request: httpx.Request, keywords: dict[str, Any], path: dict[str, str]
         assert "idempotency-key" not in request.headers
         assert "idempotency_key" not in keywords
     assert request.headers["x-api-key"] == "key"
-    assert request.content == (b'{"sent":"body"}' if operation["body"] else b"")
+    assert request.content == (b'{"sent":"body","extra":"field"}' if operation["body"] else b"")
     return operation["api"], operation["operationId"]
 
 
