@@ -29,7 +29,7 @@ For async usage::
 from __future__ import annotations
 
 from .checksum import HashAlgorithm, calculate_checksum
-from .client import AsyncNuvei, Nuvei
+from .client import AsyncNuvei, Nuvei, is_approved
 from .config import Environment, ServerConfig
 from .constants import COUNTRY_CODES, CURRENCIES, LOCALES
 from .exceptions import (
@@ -37,9 +37,15 @@ from .exceptions import (
     AuthenticationError,
     ChecksumError,
     ConfigurationError,
+    ConnectError,
+    DeclinedError,
+    InvalidRequestError,
     InvalidResponseError,
     NuveiError,
+    ServerError,
+    SessionExpiredError,
     TransportError,
+    UnknownOutcomeError,
     ValidationError,
 )
 from .webhook import verify_webhook, verify_webhook_generic
@@ -58,13 +64,20 @@ __all__ = [
     "AuthenticationError",
     "ChecksumError",
     "ConfigurationError",
+    "ConnectError",
+    "DeclinedError",
+    "InvalidRequestError",
     "InvalidResponseError",
+    "ServerError",
+    "SessionExpiredError",
     "TransportError",
+    "UnknownOutcomeError",
     "ValidationError",
     # Webhooks
     "verify_webhook",
     "verify_webhook_generic",
     # Utilities
+    "is_approved",
     "calculate_checksum",
     # Constants
     "COUNTRY_CODES",

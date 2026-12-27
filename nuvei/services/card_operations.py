@@ -11,7 +11,7 @@ CARD_TOKENIZATION_CHECKSUM_FIELDS = [
 ]
 
 CARD_TOKENIZATION = Endpoint("cardTokenization", credentials=False)
-GET_CARD_DETAILS = Endpoint("getCardDetails")
+GET_CARD_DETAILS = Endpoint("getCardDetails", read_only=True)
 
 
 class CardOperationsService(Service[ResultT]):

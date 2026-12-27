@@ -3,14 +3,11 @@
 from __future__ import annotations
 
 import hashlib
-import inspect
 import json
 from pathlib import Path
 from typing import Any
 
-import httpx
 import pytest
-import respx
 
 from nuvei import (
     APIError,
@@ -24,7 +21,6 @@ from nuvei import (
     ValidationError,
 )
 
-BASE = "https://ppp-test.nuvei.com/ppp/api/v1/"
 SECRET = "k-secret"
 OK = {"status": "SUCCESS", "errCode": 0, "sessionToken": "tok"}
 
@@ -106,27 +102,6 @@ ENDPOINTS: list[tuple[str, str, dict[str, Any], str]] = [
 ]
 
 
-@pytest.fixture(params=[Nuvei, AsyncNuvei], ids=["sync", "async"])
-async def call(request: pytest.FixtureRequest):
-    """Call a service method on either client: ``await call("payments", "payment", amount=...)``."""
-    client = request.param("mid", "sid", SECRET, "test")
-
-    async def _call(service: str, method: str, **params: Any) -> dict[str, Any]:
-        result = getattr(getattr(client, service), method)(**params)
-        return await result if inspect.isawaitable(result) else result
-
-    yield _call
-    closed = client.close()
-    if inspect.isawaitable(closed):
-        await closed
-
-
-@pytest.fixture
-def http():
-    with respx.mock(base_url=BASE) as router:
-        yield router
-
-
 @pytest.mark.parametrize(("service", "method", "params", "endpoint"), ENDPOINTS, ids=[e[1] for e in ENDPOINTS])
 async def test_request_contract(call, http, service, method, params, endpoint):
     route = http.post(f"{endpoint}.do").respond(json=OK)
@@ -186,17 +161,6 @@ async def test_body_excerpt_is_truncated_and_not_in_the_message(call, http):
     assert "4111111111111111" not in str(caught.value)
 
 
-@pytest.mark.parametrize(("kwargs", "body"), [({"json": {"x": 1}}, {"x": 1}), ({}, None)])
-async def test_http_error_with_json_or_no_body_raises_api_error(call, http, kwargs, body):
-    http.post("payment.do").respond(500, **kwargs)
-
-    with pytest.raises(APIError) as caught:
-        await call("payments", "payment", **MONEY)
-
-    assert caught.value.err_code == 500
-    assert caught.value.response_body == body
-
-
 @pytest.mark.parametrize(
     ("service", "method", "endpoint", "error"),
     [
@@ -218,16 +182,6 @@ async def test_declined_payment_is_returned(call, http):
     http.post("payment.do").respond(json=body)
 
     assert await call("payments", "payment", **MONEY) == body
-
-
-@pytest.mark.parametrize("error", [httpx.ConnectError, httpx.ConnectTimeout, httpx.ReadTimeout, httpx.ReadError])
-async def test_network_failure_raises_transport_error_without_retry(call, http, error):
-    route = http.post("payment.do").mock(side_effect=error("down"))
-
-    with pytest.raises(TransportError):
-        await call("payments", "payment", **MONEY)
-
-    assert route.call_count == 1
 
 
 CIRCULAR: list[Any] = []

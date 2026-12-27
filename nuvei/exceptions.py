@@ -27,7 +27,11 @@ class ConfigurationError(NuveiError, ValueError):
 
 
 class APIError(NuveiError):
-    """Raised when the Nuvei API returns an error response (errCode != 0)."""
+    """Raised when Nuvei rejects a request.
+
+    ``err_code`` is Nuvei's ``errCode``, or -1 if the response had none.
+    ``http_status`` is the HTTP status of the response.
+    """
 
     def __init__(
         self,
@@ -37,26 +41,63 @@ class APIError(NuveiError):
         status: str | None = None,
         reason: str | None = None,
         response_body: dict[str, Any] | None = None,
+        http_status: int | None = None,
     ) -> None:
         super().__init__(message, err_code=err_code, details=response_body)
         self.status = status
         self.reason = reason
         self.response_body = response_body
+        self.http_status = http_status
 
 
 class AuthenticationError(APIError):
-    """Raised when session token retrieval or authentication fails."""
+    """Raised when a session token cannot be created, or the credentials or checksum are wrong."""
+
+
+class SessionExpiredError(APIError):
+    """Raised when the session token has expired. Open a new session."""
+
+
+class InvalidRequestError(APIError):
+    """Raised when Nuvei finds the request, amount, currency or payment data missing or invalid."""
+
+
+class DeclinedError(NuveiError):
+    """Raised for a declined or failed transaction when the client has ``raise_on_decline=True``.
+
+    ``transaction_status`` is ``"DECLINED"`` or ``"ERROR"``.
+    """
+
+    def __init__(self, message: str, *, response_body: dict[str, Any]) -> None:
+        super().__init__(message, details=response_body)
+        self.response_body = response_body
+        self.transaction_status: str = response_body["transactionStatus"]
+        self.gw_error_code = response_body.get("gwErrorCode")
+        self.gw_error_reason = response_body.get("gwErrorReason")
 
 
 class TransportError(NuveiError):
-    """Raised for HTTP-level transport failures (timeouts, connection errors)."""
+    """Raised when there is no usable response. See the two subclasses for what that means."""
 
 
-class InvalidResponseError(TransportError):
-    """Raised when the response body is not a JSON object, e.g. a gateway error page.
+class ConnectError(TransportError):
+    """Raised when no connection was made. The request was not sent."""
 
-    The request may have been processed. For a call that moves money, check the
+
+class UnknownOutcomeError(TransportError):
+    """Raised when the request may have been sent but there is no usable answer.
+
+    Nuvei may have processed it. For a call that moves money, check the
     transaction's status before sending it again.
+    """
+
+
+class ServerError(UnknownOutcomeError, APIError):
+    """Raised for an HTTP 5xx response without a Nuvei error in it."""
+
+
+class InvalidResponseError(UnknownOutcomeError):
+    """Raised when the response body is not a JSON object, e.g. a gateway error page.
 
     ``body_excerpt`` is kept out of the message so it does not reach logs by default.
     """

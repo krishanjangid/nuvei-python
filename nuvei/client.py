@@ -13,7 +13,20 @@ import httpx
 from ._endpoint import Endpoint
 from .checksum import HashAlgorithm, build_checksum_string, calculate_checksum, json_ready
 from .config import Environment, ServerConfig
-from .exceptions import APIError, AuthenticationError, InvalidResponseError, TransportError, ValidationError
+from .exceptions import (
+    APIError,
+    AuthenticationError,
+    ConnectError,
+    DeclinedError,
+    InvalidRequestError,
+    InvalidResponseError,
+    NuveiError,
+    ServerError,
+    SessionExpiredError,
+    TransportError,
+    UnknownOutcomeError,
+    ValidationError,
+)
 from .services.advanced_apm import AdvancedAPMService
 from .services.authentication import AuthenticationService
 from .services.card_operations import CardOperationsService
@@ -27,6 +40,21 @@ from .services.users import UserService
 
 _SOURCE_APPLICATION = "PYTHON_SDK"
 _BODY_EXCERPT_LENGTH = 500
+
+# https://docs.nuvei.com/documentation/integration/response-handling
+_ERRORS_BY_CODE: dict[int, type[APIError]] = {
+    1001: AuthenticationError,
+    1013: AuthenticationError,
+    1022: AuthenticationError,
+    1069: SessionExpiredError,
+    1019: InvalidRequestError,
+    1040: InvalidRequestError,
+    1041: InvalidRequestError,
+    1060: InvalidRequestError,
+    1066: InvalidRequestError,
+}
+
+_NOT_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout, httpx.ProxyError, httpx.UnsupportedProtocol)
 
 logger = logging.getLogger("nuvei")
 
@@ -57,6 +85,21 @@ def _invalid_response(response: httpx.Response, endpoint: str) -> InvalidRespons
     )
 
 
+def _err_code(body: dict[str, Any]) -> int:
+    try:
+        return int(body["errCode"])
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return -1
+
+
+def is_approved(response: dict[str, Any]) -> bool:
+    """Return whether *response* reports an approved transaction.
+
+    Anything else, such as ``REDIRECT`` or ``PENDING``, is not a final decline.
+    """
+    return response.get("transactionStatus") == "APPROVED"
+
+
 class _ClientBase:
     """Shared configuration for both sync and async clients."""
 
@@ -73,6 +116,7 @@ class _ClientBase:
         auto_inject_ip: bool = False,
         source_application: str | None = None,
         web_master_id: str | None = None,
+        raise_on_decline: bool = False,
     ) -> None:
         self.merchant_id = str(merchant_id)
         self.merchant_site_id = str(merchant_site_id)
@@ -84,6 +128,7 @@ class _ClientBase:
         self.auto_inject_ip = auto_inject_ip
         self.source_application = source_application or _SOURCE_APPLICATION
         self.web_master_id = web_master_id or ""
+        self.raise_on_decline = raise_on_decline
         self._session_token: str | None = None
 
     @property
@@ -148,22 +193,24 @@ class _ClientBase:
         except (TypeError, ValueError) as exc:
             raise ValidationError(f"Request data cannot be sent as JSON ({type(exc).__name__})") from exc
 
-    @staticmethod
-    def _http_status_error(response: httpx.Response, endpoint: str) -> APIError | InvalidResponseError:
-        logger.error("HTTP %s from %s", response.status_code, endpoint)
+    @classmethod
+    def _http_status_error(cls, response: httpx.Response, endpoint: str) -> NuveiError:
+        status = response.status_code
+        logger.error("HTTP %s from %s", status, endpoint)
         body = _json_object(response)
         if body is None and response.content:
             return _invalid_response(response, endpoint)
-        return APIError(
-            f"HTTP {response.status_code} from {endpoint}",
-            err_code=response.status_code,
-            response_body=body,
-        )
+        if body is not None and body.get("status") == "ERROR":
+            return cls._api_error(body, endpoint, http_status=status)
+        error = ServerError if status >= 500 else APIError
+        return error(f"HTTP {status} from {endpoint}", response_body=body, http_status=status)
 
     @staticmethod
     def _transport_error(exc: httpx.HTTPError, endpoint: str) -> TransportError:
         logger.error("Transport error calling %s: %s", endpoint, exc)
-        return TransportError(f"Transport error calling {endpoint}: {exc}")
+        if isinstance(exc, _NOT_SENT):
+            return ConnectError(f"Could not connect to call {endpoint}: {exc}")
+        return UnknownOutcomeError(f"No usable response from {endpoint}: {exc}")
 
     def _read_body(self, response: httpx.Response, endpoint: str) -> dict[str, Any]:
         body = _json_object(response)
@@ -171,23 +218,37 @@ class _ClientBase:
             logger.error("Response from %s is not a JSON object", endpoint)
             raise _invalid_response(response, endpoint)
         logger.debug("Response from %s: status=%s errCode=%s", endpoint, body.get("status"), body.get("errCode"))
-        return self._handle_response(body, endpoint)
+        return self._handle_response(body, endpoint, http_status=response.status_code)
+
+    @classmethod
+    def _handle_response(
+        cls, body: dict[str, Any], endpoint_name: str, *, http_status: int | None = None
+    ) -> dict[str, Any]:
+        if body.get("status") == "ERROR":
+            raise cls._api_error(body, endpoint_name, http_status=http_status)
+        return body
 
     @staticmethod
-    def _handle_response(body: dict[str, Any], endpoint_name: str) -> dict[str, Any]:
-        err_code = body.get("errCode", -1)
-        status = body.get("status", "")
+    def _api_error(body: dict[str, Any], endpoint: str, *, http_status: int | None) -> APIError:
+        err_code = _err_code(body)
+        reason = body.get("reason") or "Unknown error"
+        by_code = _ERRORS_BY_CODE.get(err_code, APIError)
+        error = AuthenticationError if endpoint == "getSessionToken" else by_code
+        return error(
+            f"{endpoint} failed: {reason}",
+            err_code=err_code,
+            status="ERROR",
+            reason=reason,
+            response_body=body,
+            http_status=http_status,
+        )
 
-        if err_code != 0 and status == "ERROR":
-            reason = body.get("reason", "Unknown error")
-            exc_cls = AuthenticationError if endpoint_name == "getSessionToken" else APIError
-            raise exc_cls(
-                f"{endpoint_name} failed: {reason}",
-                err_code=err_code,
-                status=status,
-                reason=reason,
-                response_body=body,
-            )
+    def _check_decline(self, endpoint: Endpoint, body: dict[str, Any]) -> dict[str, Any]:
+        """Raise ``DeclinedError`` if asked to. A lookup that finds a decline did not itself fail."""
+        status = body.get("transactionStatus")
+        if self.raise_on_decline and not endpoint.read_only and status in ("DECLINED", "ERROR"):
+            reason = body.get("gwErrorReason") or "no reason given"
+            raise DeclinedError(f"{endpoint.name}: transaction {status}: {reason}", response_body=body)
         return body
 
 
@@ -235,7 +296,7 @@ class Nuvei(_ClientBase):
     # -- low-level request --
 
     def _send(self, endpoint: Endpoint, params: dict[str, Any]) -> dict[str, Any]:
-        return self.request(endpoint.name, self._prepare(endpoint, params))
+        return self._check_decline(endpoint, self.request(endpoint.name, self._prepare(endpoint, params)))
 
     def request(self, endpoint: str, data: dict[str, Any]) -> dict[str, Any]:
         """POST *data* as JSON to the given *endpoint* and return the parsed response."""
@@ -305,7 +366,7 @@ class AsyncNuvei(_ClientBase):
         return await self.orders.open_order(**kwargs)
 
     async def _send(self, endpoint: Endpoint, params: dict[str, Any]) -> dict[str, Any]:
-        return await self.request(endpoint.name, self._prepare(endpoint, params))
+        return self._check_decline(endpoint, await self.request(endpoint.name, self._prepare(endpoint, params)))
 
     async def request(self, endpoint: str, data: dict[str, Any]) -> dict[str, Any]:
         url = self.server_config.endpoint(endpoint)

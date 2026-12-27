@@ -535,26 +535,31 @@ with Nuvei(...) as client:
 The SDK raises specific exceptions for different failure modes:
 
 ```python
-from nuvei import APIError, AuthenticationError, InvalidResponseError, TransportError
+from nuvei import APIError, AuthenticationError, ConnectError, UnknownOutcomeError
 
 try:
     result = client.payments.payment(...)
+except ConnectError:
+    # The request was not sent. It is safe to try again.
+    ...
+except UnknownOutcomeError:
+    # Timeout, dropped connection, HTTP 5xx or a non-JSON answer.
+    # Nuvei may have processed the payment. Check before sending it again.
+    ...
 except AuthenticationError as e:
-    # Session token or credential issues
+    # Wrong credentials or checksum
     print(f"Auth failed: {e.reason}")
 except APIError as e:
-    # Nuvei API returned an error
-    print(f"API error {e.err_code}: {e.reason}")
+    # Nuvei rejected the request
+    print(f"API error {e.err_code} (HTTP {e.http_status}): {e.reason}")
     print(e.response_body)  # full response dict
-except InvalidResponseError as e:
-    # The answer was not JSON, e.g. a gateway error page
-    print(f"HTTP {e.http_status}: {e.body_excerpt}")
-except TransportError as e:
-    # Network / HTTP-level errors
-    print(f"Network error: {e}")
 ```
 
-> **Important**: After a `TransportError` on a call that moves money, the outcome is unknown. Nuvei may have processed it, so check the transaction before sending it again.
+> **Important**: Catch `UnknownOutcomeError` before `APIError`. An HTTP 5xx raises `ServerError`, which is both.
+
+`SessionExpiredError` and `InvalidRequestError` are kinds of `APIError`. `ConnectError` and `UnknownOutcomeError` are kinds of `TransportError`. Every SDK exception is a `NuveiError`.
+
+A declined payment is returned, not raised. Check it with `is_approved(result)`, or create the client with `raise_on_decline=True` to get a `DeclinedError` when `transactionStatus` is `DECLINED` or `ERROR`. Lookups such as `get_payment_status` never raise it.
 
 ### Response Handling
 
@@ -565,7 +570,7 @@ Every API method returns the full response dict from Nuvei. Check these fields:
 | `status` | `"SUCCESS"` or `"ERROR"` — indicates if the request was processed |
 | `errCode` | `0` for success, non-zero for errors |
 | `reason` | Human-readable error description |
-| `transactionStatus` | `"APPROVED"`, `"DECLINED"`, `"PENDING"`, `"ERROR"` — actual transaction result |
+| `transactionStatus` | `"APPROVED"`, `"DECLINED"`, `"PENDING"`, `"REDIRECT"`, `"ERROR"` — actual transaction result |
 | `transactionId` | Nuvei's unique transaction identifier |
 | `authCode` | Authorization code from the issuer |
 | `gwErrorCode` | Gateway-specific error code |

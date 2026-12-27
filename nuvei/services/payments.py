@@ -17,10 +17,10 @@ PAYMENT = Endpoint("payment", PAYMENT_CHECKSUM_FIELDS)
 PAYMENT_CC = Endpoint("paymentCC", PAYMENT_CHECKSUM_FIELDS)
 PAYMENT_APM = Endpoint("paymentAPM", PAYMENT_CHECKSUM_FIELDS)
 INIT_PAYMENT = Endpoint("initPayment", PAYMENT_CHECKSUM_FIELDS)
-GET_PAYMENT_STATUS = Endpoint("getPaymentStatus")
+GET_PAYMENT_STATUS = Endpoint("getPaymentStatus", read_only=True)
 ACCOUNT_CAPTURE = Endpoint("accountCapture")
-GET_MCP_RATES = Endpoint("getMcpRates")
-GET_DCC_DETAILS = Endpoint("getDccDetails")
+GET_MCP_RATES = Endpoint("getMcpRates", read_only=True)
+GET_DCC_DETAILS = Endpoint("getDccDetails", read_only=True)
 
 
 class PaymentService(Service[ResultT]):
