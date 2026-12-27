@@ -9,7 +9,9 @@
 [![License](https://img.shields.io/pypi/l/nuvei)](https://github.com/krishanjangid/nuvei-python/blob/main/LICENSE)
 [![GitHub Follows](https://img.shields.io/github/followers/krishanjangid?label=Github%20Follows)](https://github.com/krishanjangid)
 
-A lightweight Python SDK for the **Nuvei REST API v1.0** and **v2.0 (Beta)** — payments, 3D Secure, Apple Pay and Google Pay, refunds, payouts, withdrawals, subscriptions, saved payment methods and webhooks, all in one package.
+An unofficial Python SDK for the **Nuvei REST API v1.0** and **v2.0 (Beta)** — payments, 3D Secure, Apple Pay and Google Pay, refunds, payouts, withdrawals, subscriptions, saved payment methods and webhooks, all in one package.
+
+> This is a community project. It is not made, endorsed or supported by Nuvei. For problems with this package, [open an issue](https://github.com/krishanjangid/nuvei-python/issues). For questions about your Nuvei account, contact Nuvei.
 
 **Requires Python 3.9+**
 
@@ -17,7 +19,7 @@ A lightweight Python SDK for the **Nuvei REST API v1.0** and **v2.0 (Beta)** —
 
 ### Quick Links
 
-- [Features](#features) · [Installation](#installation) · [Quick Start](#quick-start) · [Service Modules](#service-modules)
+- [Features](#features) · [Installation](#installation) · [Which API?](#which-api-should-i-use) · [Quick Start](#quick-start) · [Service Modules](#service-modules)
 - [Integration Flows](#integration-flows) · [Webhook Verification](#webhook-dmn-verification) · [Configuration](#configuration)
 - [Error Handling](#error-handling) · [Testing & Development](#testing--development) · [Helpful Resources](#helpful-resources)
 - [Contributing](#contributing) · [Changelog](#changelog) · [License](#license)
@@ -45,6 +47,21 @@ Or for development:
 ```bash
 pip install -e ".[dev]"
 ```
+
+## Which API Should I Use?
+
+| | REST 1.0 | REST 2.0 (Beta) |
+|---|---|---|
+| Client | `Nuvei`, `AsyncNuvei` | `NuveiV2`, `AsyncNuveiV2` from `nuvei.v2` |
+| You need | Merchant ID, site ID and secret key | API key |
+| Changes | Breaking changes only in a major version | Can change in a minor version |
+| Use it for | Production | Trying REST 2.0 early |
+
+**Use REST 1.0 for live payments** unless you have a reason to choose REST 2.0, which Nuvei still labels Beta.
+
+This package supports both. If Nuvei deprecates REST 1.0, the client will keep working with a `DeprecationWarning`, and it will only be removed in a major version, once Nuvei has announced a shutdown date.
+
+> Version 2.0.0 of this package is not Nuvei's REST 2.0. It will still support REST 1.0. Fix any `DeprecationWarning` you see before upgrading to it.
 
 ## Quick Start
 
