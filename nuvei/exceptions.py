@@ -109,6 +109,13 @@ class ServerError(UnknownOutcomeError, APIError):
     """Raised for an HTTP 5xx response without a Nuvei error in it."""
 
 
+class StillProcessingError(UnknownOutcomeError, APIError):
+    """Raised when REST 2.0 answers that the request is still being processed.
+
+    The transaction can still go through, so do not send it again as a new one.
+    """
+
+
 class InvalidResponseError(UnknownOutcomeError):
     """Raised when the response body is not a JSON object, e.g. a gateway error page.
 

@@ -23,6 +23,7 @@ class TestPackageExports:
             "ChecksumError", "ConfigurationError", "InvalidResponseError",
             "TransportError", "ValidationError", "ConnectError", "DeclinedError",
             "InvalidRequestError", "ServerError", "SessionExpiredError", "UnknownOutcomeError",
+            "StillProcessingError",
             "is_approved",
             "verify_webhook", "verify_webhook_generic",
             "calculate_checksum",

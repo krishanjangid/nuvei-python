@@ -22,6 +22,7 @@ from nuvei import (
     InvalidResponseError,
     NuveiError,
     ServerError,
+    StillProcessingError,
     UnknownOutcomeError,
     ValidationError,
 )
@@ -215,6 +216,8 @@ class TestResponses:
         (403, "7500.1000", AuthenticationError),
         (200, "7400.1000", APIError),
         (500, "7000.1000", ServerError),
+        (200, "5300.1003", StillProcessingError),
+        (400, "5300.1003", StillProcessingError),
     ])
     async def test_errors(self, call, http_status, code, expected):
         with pytest.raises(APIError) as caught:
@@ -222,6 +225,21 @@ class TestResponses:
         error = caught.value
         assert type(error) is expected
         assert (error.code, error.reason, error.http_status) == (code, "Some reason", http_status)
+
+    async def test_a_payment_still_being_processed_is_not_repeated(self, call):
+        server = Server(reply(200, failed("error", "5300.1003")))
+        with pytest.raises(UnknownOutcomeError) as caught:
+            await call(server, "payments.create", {}, max_retries=3)
+        assert len(server.requests) == 1
+        assert caught.value.idempotency_key == server.requests[0].headers["idempotency-key"]
+
+    async def test_a_refused_dispute_file_is_an_error(self, call):
+        with pytest.raises(InvalidRequestError):
+            await call(Server(reply(422, failed("declined", "5100.3600"))), "disputes.upload_file", "entity", {})
+
+    async def test_status_is_read_in_any_case(self, call):
+        with pytest.raises(InvalidRequestError):
+            await call(Server(reply(200, failed("ERROR", "5100.3600"))), "disputes.upload_file", "entity", {})
 
     @pytest.mark.parametrize("body", [
         {}, {"result": None}, {"result": {"errors": []}}, {"result": {"errors": {"code": 5}}},
@@ -244,8 +262,8 @@ class TestResponses:
         assert len(server.requests) == 1
 
     @pytest.mark.parametrize("response, expected", [
-        (APPROVED, True), ({"result": {"status": "pending"}}, False), ({"result": "approved"}, False), ({}, False),
-        (None, False),
+        (APPROVED, True), ({"result": {"status": "authorizedOnly"}}, True), ({"result": {"status": "pending"}}, False),
+        ({"result": "approved"}, False), ({}, False), (None, False),
     ])
     def test_is_approved(self, response, expected):
         assert is_approved(response) is expected

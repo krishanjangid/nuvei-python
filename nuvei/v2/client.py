@@ -32,6 +32,7 @@ from ..exceptions import (
     InvalidRequestError,
     NuveiError,
     ServerError,
+    StillProcessingError,
     TransportError,
     ValidationError,
 )
@@ -54,6 +55,7 @@ _BASE_URLS = {
     Environment.TEST: "https://api-sandbox.nuvei.com",
 }
 _HEADER_VALUE = re.compile(r"[\x21-\x7e]+")
+_STILL_PROCESSING = "5300.1003"
 
 
 def _base_url(environment: str | Environment, base_url: str | None) -> str:
@@ -90,7 +92,8 @@ def _path(endpoint: Endpoint, values: dict[str, Any]) -> str:
 def _status(body: dict[str, Any]) -> str:
     result = body.get("result")
     status = result.get("status") if isinstance(result, dict) else None
-    return status if isinstance(status, str) else ""
+    # Nuvei's file upload example has "SUCCESS" where its schema has "success".
+    return status.lower() if isinstance(status, str) else ""
 
 
 def _error_details(body: dict[str, Any]) -> tuple[str | None, str]:
@@ -105,9 +108,10 @@ def _error_details(body: dict[str, Any]) -> tuple[str | None, str]:
 def is_approved(response: Any) -> bool:
     """Return whether *response* reports an approved transaction.
 
+    That includes an approved ``Auth``, which Nuvei reports as ``authorizedOnly``; it still has to be settled.
     ``False`` does not mean declined: the status can also be ``pending``, ``redirect`` or ``challenge``.
     """
-    return isinstance(response, dict) and _status(response) == "approved"
+    return isinstance(response, dict) and _status(response) in ("approved", "authorizedonly")
 
 
 class _ClientBase:
@@ -179,13 +183,15 @@ class _ClientBase:
             return body
         code, reason = _error_details(body)
         # Nuvei sends some declines with HTTP 422 or 500. They are still final answers.
-        if status == "declined":
+        if status == "declined" and (endpoint.idempotent or endpoint.reports_transaction):
             if self.raise_on_decline and not endpoint.read_only:
                 message = f"{endpoint.name}: transaction DECLINED: {reason}"
                 raise DeclinedError(message, transaction_status="DECLINED", response_body=body, code=code)
             return body
         error: type[APIError] = APIError
-        if http_status >= 500:
+        if code == _STILL_PROCESSING:
+            error = StillProcessingError
+        elif http_status >= 500:
             error = ServerError
         elif http_status in (401, 403):
             error = AuthenticationError

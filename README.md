@@ -483,6 +483,7 @@ payment = client.payments.create(
         "currency": "USD",
         "transactionType": "Sale",
         "paymentOption": {
+            "store": "none",
             "card": {
                 "cardNumber": "4111111111111111",
                 "cardHolderName": "Jane Smith",
@@ -504,8 +505,10 @@ if is_approved(payment):
 - **Amounts** — REST 2.0 sends amounts as JSON numbers. Pass `Decimal` or `int`; a `float` raises `ValidationError`. Amounts in responses are `Decimal` or `int`.
 - **Idempotency** — payments, account captures and `orders.create` send an idempotency key, generated if you don't pass one. Nuvei returns the original response for the same key within fifteen minutes. After an `UnknownOutcomeError`, resend the same request with the key in `error.idempotency_key` inside that time.
 - **Retries** — `max_retries` repeats lookups. It repeats a payment only when the connection failed before anything was sent.
+- **Saved cards** — if you leave out `paymentOption.store`, Nuvei saves the card for the buyer and requires `buyerDetails.buyerId`. The example uses `"none"`, so nothing is saved.
+- **Approvals** — `is_approved` is also true for an approved `Auth`, which Nuvei reports as `authorizedOnly`. It still has to be settled.
 - **Declines** — returned like any other response, even when Nuvei sends them with HTTP 500. Pass `raise_on_decline=True` to get `DeclinedError` instead.
-- **Errors** — the same classes as REST 1.0. `error.code` holds Nuvei's code, such as `"5000.1001"`.
+- **Errors** — the same classes as REST 1.0. `error.code` holds Nuvei's code, such as `"5000.1001"`. `StillProcessingError`, a kind of `UnknownOutcomeError`, means Nuvei has not finished the request, so don't send it as a new payment.
 
 ## Webhook (DMN) Verification
 
