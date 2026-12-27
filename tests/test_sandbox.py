@@ -11,8 +11,9 @@ import uuid
 import httpx
 import pytest
 
-from nuvei import APIError, AuthenticationError, Nuvei, is_approved
+from nuvei import APIError, AuthenticationError, Nuvei, is_approved, types
 
+from .shapes import problems, type_name
 from .test_services_withdrawals import METHODS
 
 pytestmark = pytest.mark.skipif(os.environ.get("NUVEI_SANDBOX_TESTS") != "1", reason="needs Nuvei sandbox keys")
@@ -34,10 +35,22 @@ def unique() -> str:
     return f"sdk-{uuid.uuid4().hex[:20]}"
 
 
+class CheckedNuvei(Nuvei):
+    """Compares each answer with ``nuvei.types``."""
+
+    def _exchange(self, method, endpoint, data):
+        answer = super()._exchange(method, endpoint, data)
+        shape = type_name(endpoint, "Response")
+        if hasattr(types, shape):
+            assert problems(answer, shape) == []
+        return answer
+
+
 @pytest.fixture(scope="module")
 def nuvei():
     keys = (os.environ[f"NUVEI_{name}"] for name in ("MERCHANT_ID", "MERCHANT_SITE_ID", "SECRET_KEY"))
-    with Nuvei(*keys, "test", algorithm=os.environ.get("NUVEI_HASH_ALGORITHM", "sha256"), url_details=URLS) as client:
+    algorithm = os.environ.get("NUVEI_HASH_ALGORITHM", "sha256")
+    with CheckedNuvei(*keys, "test", algorithm=algorithm, url_details=URLS) as client:
         yield client
 
 

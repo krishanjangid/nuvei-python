@@ -118,8 +118,8 @@ class _ClientBase:
 
     def __init__(
         self,
-        merchant_id: str,
-        merchant_site_id: str,
+        merchant_id: str | int,
+        merchant_site_id: str | int,
         merchant_secret_key: str,
         environment: str | Environment = NOT_GIVEN,
         *,
@@ -373,8 +373,41 @@ class Nuvei(_ClientBase):
         session = client.get_session_token()
     """
 
-    def __init__(self, *args: Any, http_client: httpx.Client | None = None, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
+    def __init__(
+        self,
+        merchant_id: str | int,
+        merchant_site_id: str | int,
+        merchant_secret_key: str,
+        environment: str | Environment = NOT_GIVEN,
+        *,
+        algorithm: HashAlgorithm = "sha256",
+        request_validation: bool | None = None,
+        timeout: float | httpx.Timeout | None = None,
+        auto_inject_ip: bool | None = None,
+        source_application: str | None = None,
+        web_master_id: str | None = None,
+        raise_on_decline: bool = False,
+        base_url: str | None = None,
+        max_retries: int = 0,
+        url_details: UrlDefaults | None = None,
+        http_client: httpx.Client | None = None,
+    ) -> None:
+        super().__init__(
+            merchant_id,
+            merchant_site_id,
+            merchant_secret_key,
+            environment,
+            algorithm=algorithm,
+            request_validation=request_validation,
+            timeout=timeout,
+            auto_inject_ip=auto_inject_ip,
+            source_application=source_application,
+            web_master_id=web_master_id,
+            raise_on_decline=raise_on_decline,
+            base_url=base_url,
+            max_retries=max_retries,
+            url_details=url_details,
+        )
         self._owns_http = http_client is None
         self._http = httpx.Client(timeout=self.timeout) if http_client is None else http_client
 
@@ -472,8 +505,41 @@ class AsyncNuvei(_ClientBase):
         asyncio.run(main())
     """
 
-    def __init__(self, *args: Any, http_client: httpx.AsyncClient | None = None, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
+    def __init__(
+        self,
+        merchant_id: str | int,
+        merchant_site_id: str | int,
+        merchant_secret_key: str,
+        environment: str | Environment = NOT_GIVEN,
+        *,
+        algorithm: HashAlgorithm = "sha256",
+        request_validation: bool | None = None,
+        timeout: float | httpx.Timeout | None = None,
+        auto_inject_ip: bool | None = None,
+        source_application: str | None = None,
+        web_master_id: str | None = None,
+        raise_on_decline: bool = False,
+        base_url: str | None = None,
+        max_retries: int = 0,
+        url_details: UrlDefaults | None = None,
+        http_client: httpx.AsyncClient | None = None,
+    ) -> None:
+        super().__init__(
+            merchant_id,
+            merchant_site_id,
+            merchant_secret_key,
+            environment,
+            algorithm=algorithm,
+            request_validation=request_validation,
+            timeout=timeout,
+            auto_inject_ip=auto_inject_ip,
+            source_application=source_application,
+            web_master_id=web_master_id,
+            raise_on_decline=raise_on_decline,
+            base_url=base_url,
+            max_retries=max_retries,
+            url_details=url_details,
+        )
         self._owns_http = http_client is None
         self._http = httpx.AsyncClient(timeout=self.timeout) if http_client is None else http_client
 
