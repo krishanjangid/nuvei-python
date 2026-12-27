@@ -16,6 +16,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - A response that is not a JSON object, such as a gateway's HTML error page, raises `InvalidResponseError` instead of `json.JSONDecodeError` or `AttributeError`
 - Request data that cannot be sent as JSON raises `ValidationError` instead of `TypeError` or `ValueError`
 - An unknown `environment` raises `ConfigurationError`; code that catches `ValueError` keeps working
+- `verify_webhook` accepts genuine DMNs it used to reject: other spellings of `PPP_TransactionID`, one-item lists from `parse_qs`, an undecoded `+` in `productId`, and an upper-case digest
+- `verify_webhook` and `verify_webhook_generic` treat malformed input as a failed check instead of raising `TypeError`
+- `verify_webhook` rejects a DMN that repeats a signed parameter with a different value
+- An unsupported `algorithm` or `secret_position` raises `ConfigurationError` instead of being accepted
 
 ### Changed
 

@@ -438,6 +438,8 @@ def handle_nuvei_webhook(params: dict):
         # Process the notification...
 ```
 
+`params` can hold plain strings or the one-item lists `urllib.parse.parse_qs` returns. Nuvei also sends `PPP_TransactionID` as `PPP_TransactionId`, so look it up case-insensitively in your handler.
+
 For custom DMN types with different field orderings:
 
 ```python
