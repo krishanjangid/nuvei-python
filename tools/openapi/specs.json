@@ -1,0 +1,57 @@
+{
+  "Payments-API.yaml": {
+    "version": "2.3.56",
+    "sha256": "172ec06632dfcfd1bb1aa8ba74a09f06056df9b84b14cb3b5090b49e2383f119",
+    "module": "payments"
+  },
+  "Accounts-API.yaml": {
+    "version": "2.23.0",
+    "sha256": "adef489543f51da6b911c1b992ae2636c6ba8f1c88cc74147735fd3ea1e9d6d7",
+    "module": "accounts"
+  },
+  "SDKBackend-API.yaml": {
+    "version": "2.6.0",
+    "sha256": "6a98eb46f6efa3b2e731157e62d2cef449d4152853778ce01111a172efa75a4f",
+    "module": "orders"
+  },
+  "Data-API.yaml": {
+    "version": "1.3.8",
+    "sha256": "5d2ac8db26ff06ced5a2f24981a2a30cba1140df93f5914923f78f1bf3953121",
+    "module": "data"
+  },
+  "Disputes-API.yaml": {
+    "version": "1.2.8",
+    "sha256": "24a2571b545c04f1c7f5095b0def44f1b0d7e65e08b4e322418e3a3e23359dbb",
+    "module": "disputes"
+  },
+  "Currency-API.yaml": {
+    "version": "3.4.0",
+    "sha256": "0860f75d66ead3769c9ef7636560a455a1dc78a8d061780141c568ccf6e21cea",
+    "module": "currency"
+  },
+  "Balances-API.yaml": {
+    "version": "2.5.1",
+    "sha256": "4704ad0af25cd9d20b822a6ab1688b0f130ef3b642d499b9e93782aedfd168d0",
+    "module": "balances"
+  },
+  "ApplePay-API.yaml": {
+    "version": "2.3.0",
+    "sha256": "4d1cf7fd6c26f9d4ae0d028f160b012dfd895bf96735d66b6e653a040a594936",
+    "module": "apple_pay"
+  },
+  "GooglePay-API.yaml": {
+    "version": "1.1.0",
+    "sha256": "8870fe438bed6bed2d53c428204c56887ce0316e924417a0c1cdbd83d7e7c217",
+    "module": "google_pay"
+  },
+  "PayPal-API.yaml": {
+    "version": "1.1.0",
+    "sha256": "96c686233d4c19c6396ac212ce1f7414e6fdac3bf6e56a9d5d6c9696718ec096",
+    "module": "paypal"
+  },
+  "Paze-API.yaml": {
+    "version": "1.2.0",
+    "sha256": "85932f501f204d2862b97cf9936d337f5b0a2a260ac23539a53683219469a472",
+    "module": "paze"
+  }
+}

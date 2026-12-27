@@ -1,0 +1,569 @@
+[
+  {
+    "api": "Accounts-API.yaml",
+    "operationId": "readBuyerPaymentTokens",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/account-api/buyers/{buyer-id}/payment-tokens",
+    "query": [
+      "payment_token_status",
+      "processing_entity_id"
+    ],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Accounts-API.yaml",
+    "operationId": "readBuyerPaymentTokenDetails",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/account-api/buyers/{buyer-id}/payment-tokens/{payment-token-id}",
+    "query": [],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Accounts-API.yaml",
+    "operationId": "readBuyerDetails",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/account-api/buyers/{buyer-id}",
+    "query": [],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Accounts-API.yaml",
+    "operationId": "createOrUpdateBuyer",
+    "method": "PUT",
+    "url": "https://api-sandbox.nuvei.com/account-api/buyers/{buyer-id}",
+    "query": [],
+    "headers": [],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "Accounts-API.yaml",
+    "operationId": "createPaymentToken",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/account-api/payment-tokens",
+    "query": [],
+    "headers": [],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "Accounts-API.yaml",
+    "operationId": "readPaymentToken",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/account-api/payment-tokens/{payment-token-id}",
+    "query": [
+      "processing_entity_id"
+    ],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Accounts-API.yaml",
+    "operationId": "updatePaymentToken",
+    "method": "PATCH",
+    "url": "https://api-sandbox.nuvei.com/account-api/payment-tokens/{payment-token-id}",
+    "query": [],
+    "headers": [],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "Accounts-API.yaml",
+    "operationId": "createTemporaryPaymentToken",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/account-api/temporary-payment-tokens",
+    "query": [],
+    "headers": [],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "Accounts-API.yaml",
+    "operationId": "postAccountCaptures",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/account-api/account-captures",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Accounts-API.yaml",
+    "operationId": "readEntityPaymentOptions",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/account-api/payment-options",
+    "query": [
+      "compact_response",
+      "country_code",
+      "currency",
+      "include_optional_fields",
+      "processing_entity_id"
+    ],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Accounts-API.yaml",
+    "operationId": "postCardDetails",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/account-api/card-details",
+    "query": [],
+    "headers": [],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "ApplePay-API.yaml",
+    "operationId": "getPaymentSession",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/apple-pay-api/entities/{entity-id}/payment-sessions",
+    "query": [
+      "merchant_domain",
+      "validation_url"
+    ],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "ApplePay-API.yaml",
+    "operationId": "registerDomains",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/apple-pay-api/entities/{entity-id}/domains/register",
+    "query": [],
+    "headers": [],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "ApplePay-API.yaml",
+    "operationId": "unregisterDomains",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/apple-pay-api/entities/{entity-id}/domains/unregister",
+    "query": [],
+    "headers": [],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "ApplePay-API.yaml",
+    "operationId": "getMerchantDomains",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/apple-pay-api/entities/{entity-id}/domains",
+    "query": [],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Balances-API.yaml",
+    "operationId": "getBalances",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/balance-api/pix/entities/{entity-id}/balances",
+    "query": [],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Balances-API.yaml",
+    "operationId": "getClosingBalances",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/balance-api/pix/entities/{entity-id}/closing-balances/{report-date}",
+    "query": [],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Currency-API.yaml",
+    "operationId": "getCurrencyRates",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/currency-api/currencies/entities/{processing-entity-id}/rates",
+    "query": [
+      "from_currency",
+      "payment_methods",
+      "rate_type",
+      "to_currencies"
+    ],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Data-API.yaml",
+    "operationId": "getTransactionDetails",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/data-api/entities/{processing-entity-id}/transactions/{transaction-id}",
+    "query": [
+      "source"
+    ],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Data-API.yaml",
+    "operationId": "getTransactions",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/data-api/entities/{processing-entity-id}/transactions",
+    "query": [
+      "end_date",
+      "merchant_transaction_id",
+      "offset",
+      "size",
+      "start_date",
+      "transaction_status",
+      "transaction_type"
+    ],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Disputes-API.yaml",
+    "operationId": "getDisputesList",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/disputes-api/entities/{entity-id}/disputes",
+    "query": [
+      "from_date",
+      "offset",
+      "response_date_sort",
+      "retrieve_files",
+      "size",
+      "to_date"
+    ],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Disputes-API.yaml",
+    "operationId": "getDisputeDetails",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/disputes-api/entities/{entity-id}/disputes/{dispute-id}",
+    "query": [
+      "retrieve_files"
+    ],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Disputes-API.yaml",
+    "operationId": "postFiles",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/disputes-api/entities/{entity-id}/files",
+    "query": [],
+    "headers": [],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "Disputes-API.yaml",
+    "operationId": "postDisputeAction",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/disputes-api/entities/{entity-id}/disputes/{dispute-id}/{action}",
+    "query": [],
+    "headers": [],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "GooglePay-API.yaml",
+    "operationId": "getDomains",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/google-pay-api/entities/{entity-id}/domains",
+    "query": [],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "GooglePay-API.yaml",
+    "operationId": "registerDomains",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/google-pay-api/entities/{entity-id}/domains/register",
+    "query": [],
+    "headers": [],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "GooglePay-API.yaml",
+    "operationId": "unregisterDomains",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/google-pay-api/entities/{entity-id}/domains/unregister",
+    "query": [],
+    "headers": [],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "GooglePay-API.yaml",
+    "operationId": "getMerchantInfo",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/google-pay-api/entities/{entity-id}/merchant-info",
+    "query": [
+      "merchant_name",
+      "merchant_origin"
+    ],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "PayPal-API.yaml",
+    "operationId": "getVenmoMerchantInfo",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/paypal-sdk/entities/{entity-id}/venmo/merchant-info",
+    "query": [],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPayments",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPaymentsFingerprint",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments/{payment-id}/fingerprint",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPaymentsChallenge",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments/{payment-id}/challenge",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPaymentPaymentIdVoid",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments/{payment-id}/voids",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPaymentPaymentIdVoidVoidIdVoid",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments/{payment-id}/voids/{void-id}/voids",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPaymentPaymentIdRefund",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments/{payment-id}/refunds",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPaymentPaymentIdRefundRefundIdVoid",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments/{payment-id}/refunds/{refund-id}/voids",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPaymentPaymentIdRefundRefundIdVoidVoidIdVoid",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments/{payment-id}/refunds/{refund-id}/voids/{void-id}/voids",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPaymentPaymentIdSettle",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments/{payment-id}/settles",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPaymentPaymentIdSettleSettleIdVoid",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments/{payment-id}/settles/{settle-id}/voids",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPaymentPaymentIdSettleSettleIdVoidVoidIdVoid",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments/{payment-id}/settles/{settle-id}/voids/{void-id}/voids",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPaymentPaymentIdSettleSettleIdRefund",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments/{payment-id}/settles/{settle-id}/refunds",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPaymentPaymentIdSettleSettleIdRefundRefundIdVoid",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments/{payment-id}/settles/{settle-id}/refunds/{refund-id}/voids",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPaymentPaymentIdSettleSettleIdRefundRefundIdVoidVoidIdVoid",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payments/{payment-id}/settles/{settle-id}/refunds/{refund-id}/voids/{void-id}/voids",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postRefund",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/refunds",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Payments-API.yaml",
+    "operationId": "postPayout",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/payment-api/payouts",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "Paze-API.yaml",
+    "operationId": "getPazeClientInfo",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/paze-api/entities/{entity-id}/client-info",
+    "query": [],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  },
+  {
+    "api": "SDKBackend-API.yaml",
+    "operationId": "postOrder",
+    "method": "POST",
+    "url": "https://api-sandbox.nuvei.com/sdk-api/orders",
+    "query": [],
+    "headers": [
+      "idempotency-key"
+    ],
+    "body": true,
+    "urlDetails": true
+  },
+  {
+    "api": "SDKBackend-API.yaml",
+    "operationId": "patchOrder",
+    "method": "PATCH",
+    "url": "https://api-sandbox.nuvei.com/sdk-api/orders",
+    "query": [],
+    "headers": [],
+    "body": true,
+    "urlDetails": false
+  },
+  {
+    "api": "SDKBackend-API.yaml",
+    "operationId": "getOrdersStatus",
+    "method": "GET",
+    "url": "https://api-sandbox.nuvei.com/sdk-api/orders/status",
+    "query": [],
+    "headers": [],
+    "body": false,
+    "urlDetails": false
+  }
+]

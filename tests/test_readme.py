@@ -10,10 +10,12 @@ from typing import Any
 import pytest
 import respx
 
-from nuvei import Nuvei, verify_webhook
+from nuvei import Nuvei, v2, verify_webhook
 
 README = (Path(__file__).parent.parent / "README.md").read_text(encoding="utf-8")
 FLOW = README.split("### Flow 3:")[1].split("### Flow 4:")[0]
+REST2 = README.split("## REST 2.0 (Beta)")[1]
+REST2_EXAMPLE, REST2_WEBHOOK, REST2_SIGNING = re.findall(r"```python\n(.*?)```", REST2, re.DOTALL)[:3]
 WALLET_EXAMPLE = re.findall(r"```python\n(.*?)```", README.split("### Flow 9:")[1], re.DOTALL)[0]
 PAYMENT_FLOW, AUTHENTICATION_FLOW = re.findall(r"```python\n(.*?)```", FLOW, re.DOTALL)
 
@@ -71,6 +73,36 @@ def test_authentication_only_flow(http, namespace, capsys):
     assert sent(verify)[0]["relatedTransactionId"] == "auth-1"
     assert "threeD" not in sent(verify)[0]["paymentOption"]["card"]
     assert capsys.readouterr().out == "5 cavv-value\n"
+
+
+@respx.mock
+def test_rest2_example(capsys):
+    route = respx.post("https://api-sandbox.nuvei.com/payment-api/payments").respond(
+        json={"result": {"status": "approved"}, "paymentId": "pay-1"}
+    )
+
+    exec(REST2_EXAMPLE, {})
+
+    assert b'"amount":49.99' in route.calls.last.request.content
+    assert capsys.readouterr().out == "Payment ID: pay-1\n"
+
+
+def test_rest2_webhook_example(monkeypatch, capsys):
+    namespace: dict[str, Any] = {}
+    exec(REST2_WEBHOOK, namespace)
+    body = b'{"merchantTransactionId": "order-1001", "result": {"status": "pending"}}'
+    assert namespace["handle_webhook"](body, {}) == 401
+
+    monkeypatch.setitem(namespace, "verify_webhook", lambda raw_body, headers, secret: raw_body == body)
+    assert namespace["handle_webhook"](body, {}) == 200
+    assert capsys.readouterr().out == "order-1001 pending\n"
+
+
+def test_rest2_signing_example():
+    namespace: dict[str, Any] = {}
+    exec(REST2_SIGNING, namespace)
+    assert v2.verify_webhook(namespace["body"], namespace["headers"], "test_secret")
+    assert not v2.verify_webhook(namespace["body"], namespace["headers"], "other")
 
 
 @respx.mock

@@ -27,7 +27,7 @@ def json_object(response: httpx.Response, **options: Any) -> dict[str, Any] | No
     """Return the response body if it is a JSON object, otherwise *None*."""
     try:
         body = response.json(**options)
-    except (ValueError, RecursionError):
+    except (ValueError, ArithmeticError, RecursionError):
         return None
     return body if isinstance(body, dict) else None
 

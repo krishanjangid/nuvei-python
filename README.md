@@ -26,7 +26,8 @@ A lightweight Python wrapper for the **Nuvei REST API v1.0** — authentication,
 
 ## Features
 
-- **Most of the REST API v1.0** — authentication, payments, financial operations, 3D Secure, card operations, subscriptions, user & UPO management, advanced APM. See [Service Modules](#service-modules) for the list and [Not Covered Yet](#not-covered-yet) for the gaps
+- **REST API v1.0** — authentication, payments, financial operations, 3D Secure, card operations, subscriptions, user & UPO management, advanced APM. See [Service Modules](#service-modules) for the list and [Not Covered Yet](#not-covered-yet) for the gaps
+- **REST API v2.0 (Beta)** — a separate client in `nuvei.v2` with all 49 published operations. See [REST 2.0](#rest-20-beta)
 - **Sync and async clients** — powered by `httpx`
 - **Automatic checksum calculation** — SHA-256 (default) or MD5
 - **Webhook/DMN verification** — validate `advanceResponseChecksum` on incoming notifications
@@ -128,7 +129,7 @@ Access API endpoints through organized service namespaces:
 
 The main gap is below. [docs/coverage.md](https://github.com/krishanjangid/nuvei-python/blob/main/docs/coverage.md) lists every method and page in Nuvei's documentation with its status.
 
-- REST 2.0
+- The REST 2.0 `/network-tokens` calls and `GET /buyers`, which are missing from Nuvei's published specification
 
 `payment_cc`, `payment_apm`, `dynamic3d` and `get_order_details` call endpoints that Nuvei's current reference no longer lists. The sandbox still serves them. It no longer serves `get_subscription_plans`, which is deprecated; use `get_plans_list`.
 
@@ -585,6 +586,113 @@ client.payments.payment(
 The SDK doesn't check field names, so a misspelled one goes to Nuvei as it is. It always calculates `checksum` itself. It fills in `merchantId`, `merchantSiteId`, `clientRequestId` and `timeStamp` unless you pass them.
 
 ---
+
+## REST 2.0 (Beta)
+
+`nuvei.v2` is a separate client for Nuvei's REST 2.0 API.
+
+> **Beta version**: Nuvei labels this API Beta, and so do we. `NuveiV2` and `AsyncNuveiV2` can change in a minor release. Try your flows in Nuvei's sandbox before going live.
+>
+> Found a problem? [Open an issue](https://github.com/krishanjangid/nuvei-python/issues/new) with the SDK version, the method you called and Nuvei's error code. Leave out API keys, card numbers and customer details.
+
+```python
+from decimal import Decimal
+from nuvei.v2 import NuveiV2, is_approved
+
+client = NuveiV2(api_key="your_api_key", environment="test")
+
+payment = client.payments.create(
+    {
+        "processingEntityId": "your_entity_id",
+        "amount": Decimal("49.99"),
+        "currency": "USD",
+        "transactionType": "Sale",
+        "paymentOption": {
+            "store": "none",
+            "card": {
+                "cardNumber": "4111111111111111",
+                "cardHolderName": "Jane Smith",
+                "expirationMonth": "12",
+                "expirationYear": "30",
+                "cvv": "217",
+            }
+        },
+    },
+    idempotency_key="order-1001",
+)
+if is_approved(payment):
+    print("Payment ID:", payment["paymentId"])
+```
+
+`get_status(payment)` returns Nuvei's status, which says what to do next:
+
+| Status | What to do |
+|--------|------------|
+| `approved` | Done |
+| `authorizedOnly` | Approved. Call `payments.settle` to take the money |
+| `declined` | `payment["result"]["errors"]` has the `code` and `reason` |
+| `pending` | Wait for the webhook |
+| `redirect` | Send the customer to `payment["redirectUrl"]` |
+| `fingerprint` | Post `threeD["fingerprintPayload"]` to `threeD["fingerprintUrl"]` in the browser, then call `payments.submit_fingerprint` |
+| `challenge` | Send the customer to `threeD["acsUrl"]` with `threeD["cReq"]`, then call `payments.submit_challenge` |
+| `actionRequired` | See `payment["actionDetails"]`. Nuvei's guide doesn't explain this status |
+
+`threeD` is in `payment["paymentOption"]["card"]`, or in `networkToken` for a wallet. A status of `error` raises an exception, as described below.
+
+`AsyncNuveiV2` has the same methods, awaited. The groups are `payments`, `accounts`, `orders`, `data`, `disputes`, `currency`, `balances`, `apple_pay`, `google_pay`, `paypal` and `paze`. Request and response types are in `nuvei.v2.types`.
+
+- **Authentication** — pass `api_key`, or `access_token` for a bearer token. REST 1.0 credentials don't work here: get the API key and entity ID from [REST 2.0 API Credentials](https://docs.nuvei.com/documentation/control-panel-docs/settings/rest-2-0-api-credentials/) in Nuvei's Control Panel. Nuvei accepts only an API key for balances and for updating or reading an order.
+- **Amounts** — REST 2.0 sends amounts as JSON numbers. Pass `Decimal` or `int`; a `float` raises `ValidationError`. Amounts in responses are `Decimal` or `int`.
+- **Idempotency** — payments, account captures and `orders.create` send an idempotency key, generated if you don't pass one. Nuvei returns the original response for the same key within fifteen minutes. After an `UnknownOutcomeError`, resend the same request with the key in `error.idempotency_key` inside that time.
+- **Dates** — `data.get_transactions` needs full UTC times such as `"2026-12-01T00:00:00Z"`. Nuvei rejects a plain date.
+- **Retries** — `max_retries` repeats lookups. It repeats a payment only when the connection failed before anything was sent.
+- **Saved cards** — if you leave out `paymentOption.store`, Nuvei saves the card for the buyer and requires `buyerDetails.buyerId`. The example uses `"none"`, so nothing is saved.
+- **Wallets** — send `{"store": "none", "networkToken": {"provider": "GooglePay", "token": token}}` as the `paymentOption`, or `"ApplePay"`. The token is a string.
+- **Additional fields** — `extra_body={"paymentOption": {"card": {"newField": "x"}}}` adds fields the types don't have yet, at any depth. It can't replace a value you already set.
+- **Callback URLs** — `NuveiV2(..., url_details={"webhookUrl": os.environ.get("NUVEI_WEBHOOK_URL")})` sends the URL with every request that takes `urlDetails`. The other fields are `successUrl`, `failureUrl`, `pendingUrl` and `returnToAppUrl`. `None` is skipped, and `urlDetails` in a request wins.
+- **Approvals** — `is_approved` is also true for an approved `Auth`, which Nuvei reports as `authorizedOnly`. It still has to be settled.
+- **Declines** — returned like any other response, even when Nuvei sends them with HTTP 500. Pass `raise_on_decline=True` to get `DeclinedError` instead.
+- **Errors** — the same classes as REST 1.0. `error.code` holds Nuvei's code, such as `"5000.1001"`. `StillProcessingError`, a kind of `UnknownOutcomeError`, means Nuvei has not finished the request, so don't send it as a new payment.
+
+### REST 2.0 Webhooks
+
+These are signed differently from REST 1.0 ones, so use the function in `nuvei.v2`. Set `webhookUrl` on the client or in the payment to receive them.
+
+```python
+import json
+from decimal import Decimal
+from nuvei.v2 import get_status, verify_webhook
+
+def handle_webhook(raw_body, headers):
+    if not verify_webhook(raw_body, headers, secret="your_dmn_key"):
+        return 401
+    event = json.loads(raw_body, parse_float=Decimal)
+    print(event["merchantTransactionId"], get_status(event))
+    return 200
+```
+
+- Pass the raw body. The secret is the DMN key from [REST 2.0 API Credentials](https://docs.nuvei.com/documentation/control-panel-docs/settings/rest-2-0-api-credentials/), not the API key.
+- A webhook more than 300 seconds old is refused. Change that with `tolerance`.
+- For some payment methods a `pending` webhook is followed by a second one with the final status. The status can also be `updated`.
+- To receive webhooks on your machine, open a tunnel with [Cloudflare Quick Tunnels](https://try.cloudflare.com/) (`cloudflared tunnel --url http://localhost:8000`) or [ngrok](https://ngrok.com/) (`ngrok http 8000`). Use its address, plus the path of your handler, as `webhookUrl`. Nuvei can't reach `localhost`. To test your handler without Nuvei, sign a webhook yourself with a made-up secret:
+
+```python
+import base64
+import hashlib
+import hmac
+import time
+
+body = b'{"merchantTransactionId": "order-1001", "result": {"status": "approved"}}'
+timestamp = str(int(time.time()))
+signed = hashlib.sha256(body).digest() + timestamp.encode()
+digest = hmac.new(b"test_secret", signed, hashlib.sha256).digest()
+headers = {
+    "x-authentication-timestamp": timestamp,
+    "x-authentication-digest": base64.b64encode(digest).decode(),
+}
+```
+
+> **Beta**: Nuvei's [guide](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/webhooks/) doesn't say whether the body hash is signed as bytes or as hex, so the function accepts both. If it refuses a genuine webhook, please [open an issue](https://github.com/krishanjangid/nuvei-python/issues/new).
 
 ## Webhook (DMN) Verification
 

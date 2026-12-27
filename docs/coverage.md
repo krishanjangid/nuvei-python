@@ -4,15 +4,15 @@
 
 Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired pages (`_temp_`, `_legacy_`) and the French translation are left out.
 
-- **done**: implemented and tested offline. `tests/test_sandbox.py` also runs the main REST 1.0 card flows against Nuvei's sandbox.
+- **done**: implemented and tested offline. `tests/test_sandbox.py` also runs the main REST 1.0 card flows against Nuvei's sandbox. REST 2.0 support is a beta version.
 - **planned**: missing, incomplete, or not reviewed yet.
 - **out of scope**: not something a server-side Python SDK can cover, with the reason.
 
 | Section | Done | Planned | Out of scope |
 |---|---|---|---|
 | REST 1.0 methods | 68 | 0 | 0 |
-| REST 2.0 operations | 0 | 49 | 0 |
-| Guides | 24 | 103 | 396 |
+| REST 2.0 operations | 49 | 0 | 0 |
+| Guides | 37 | 90 | 396 |
 | Methods in the SDK that Nuvei's reference no longer lists | 5 | 0 | 0 |
 | Browser methods in the REST 1.0 reference | 0 | 0 | 52 |
 
@@ -45,7 +45,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/updateUser`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#updateUser) | done |  |
 | [`/ppp/api/v1/getUserDetails`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getUserDetails) | done |  |
 | [`/ppp/api/v1/addUPOCreditCard`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCard) | done |  |
-| [`/ppp/api/v1/addUPOCreditCardByToken`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCardByToken) | done | Unverified: `billingAddress` order in the checksum |
+| [`/ppp/api/v1/addUPOCreditCardByToken`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCardByToken) | done |  |
 | [`/ppp/api/v1/addUPOCreditCardByTempToken`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOCreditCardByTempToken) | done |  |
 | [`/ppp/api/v1/addUPOAPM`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#addUPOAPM) | done |  |
 | [`/ppp/api/v1/editUPOCC`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#editUPOCC) | done |  |
@@ -59,8 +59,8 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [`/ppp/api/v1/fundAccount`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#fundAccount) | done |  |
 | [`/ppp/api/v1/getAccountDetails`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getAccountDetails) | done |  |
 | [`/ppp/api/v1/getDocumentUrl`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getDocumentUrl) | done |  |
-| [`/ppp/api/v1/registerGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#registerGooglePayDomains) | done | Unverified: not run in the sandbox |
-| [`/ppp/api/v1/googlePayMerchantInfoJwt`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#googlePayMerchantInfoJwt) | done | `google_pay.get_merchant_info`. Works in the sandbox, as a GET |
+| [`/ppp/api/v1/registerGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#registerGooglePayDomains) | done |  |
+| [`/ppp/api/v1/googlePayMerchantInfoJwt`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#googlePayMerchantInfoJwt) | done |  |
 | [`/ppp/api/v1/unregisterGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#unregisterGooglePayDomains) | done |  |
 | [`/ppp/api/v1/getRegisteredGooglePayDomains`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#getRegisteredGooglePayDomains) | done |  |
 | [`/ppp/api/v1/createPlan`](https://docs.nuvei.com/api/advanced/indexAdvanced.html?json#createPlan) | done |  |
@@ -93,55 +93,55 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 
 | Operation | Status | Note |
 |---|---|---|
-| [`accounts/create-or-update-buyer`](https://docs.nuvei.com/api/v2/main/docs/accounts/create-or-update-buyer) | planned |  |
-| [`accounts/create-payment-token`](https://docs.nuvei.com/api/v2/main/docs/accounts/create-payment-token) | planned |  |
-| [`accounts/create-temporary-payment-token`](https://docs.nuvei.com/api/v2/main/docs/accounts/create-temporary-payment-token) | planned |  |
-| [`accounts/post-account-captures`](https://docs.nuvei.com/api/v2/main/docs/accounts/post-account-captures) | planned |  |
-| [`accounts/post-card-details`](https://docs.nuvei.com/api/v2/main/docs/accounts/post-card-details) | planned |  |
-| [`accounts/read-buyer-details`](https://docs.nuvei.com/api/v2/main/docs/accounts/read-buyer-details) | planned |  |
-| [`accounts/read-buyer-payment-token-details`](https://docs.nuvei.com/api/v2/main/docs/accounts/read-buyer-payment-token-details) | planned |  |
-| [`accounts/read-buyer-payment-tokens`](https://docs.nuvei.com/api/v2/main/docs/accounts/read-buyer-payment-tokens) | planned |  |
-| [`accounts/read-entity-payment-options`](https://docs.nuvei.com/api/v2/main/docs/accounts/read-entity-payment-options) | planned |  |
-| [`accounts/read-payment-token`](https://docs.nuvei.com/api/v2/main/docs/accounts/read-payment-token) | planned |  |
-| [`accounts/update-payment-token`](https://docs.nuvei.com/api/v2/main/docs/accounts/update-payment-token) | planned |  |
-| [`applepay/get-merchant-domains`](https://docs.nuvei.com/api/v2/main/docs/applepay/get-merchant-domains) | planned |  |
-| [`applepay/get-payment-session`](https://docs.nuvei.com/api/v2/main/docs/applepay/get-payment-session) | planned |  |
-| [`applepay/register-domains`](https://docs.nuvei.com/api/v2/main/docs/applepay/register-domains) | planned |  |
-| [`applepay/unregister-domains`](https://docs.nuvei.com/api/v2/main/docs/applepay/unregister-domains) | planned |  |
-| [`balances/get-balances`](https://docs.nuvei.com/api/v2/main/docs/balances/get-balances) | planned |  |
-| [`balances/get-closing-balances`](https://docs.nuvei.com/api/v2/main/docs/balances/get-closing-balances) | planned |  |
-| [`currency/get-currency-rates`](https://docs.nuvei.com/api/v2/main/docs/currency/get-currency-rates) | planned |  |
-| [`data/get-transaction-details`](https://docs.nuvei.com/api/v2/main/docs/data/get-transaction-details) | planned |  |
-| [`data/get-transactions`](https://docs.nuvei.com/api/v2/main/docs/data/get-transactions) | planned |  |
-| [`disputes/get-dispute-details`](https://docs.nuvei.com/api/v2/main/docs/disputes/get-dispute-details) | planned |  |
-| [`disputes/get-disputes-list`](https://docs.nuvei.com/api/v2/main/docs/disputes/get-disputes-list) | planned |  |
-| [`disputes/post-dispute-action`](https://docs.nuvei.com/api/v2/main/docs/disputes/post-dispute-action) | planned |  |
-| [`disputes/post-files`](https://docs.nuvei.com/api/v2/main/docs/disputes/post-files) | planned |  |
-| [`googlepay/get-domains`](https://docs.nuvei.com/api/v2/main/docs/googlepay/get-domains) | planned |  |
-| [`googlepay/get-merchant-info`](https://docs.nuvei.com/api/v2/main/docs/googlepay/get-merchant-info) | planned |  |
-| [`googlepay/register-domains`](https://docs.nuvei.com/api/v2/main/docs/googlepay/register-domains) | planned |  |
-| [`googlepay/unregister-domains`](https://docs.nuvei.com/api/v2/main/docs/googlepay/unregister-domains) | planned |  |
-| [`order/get-orders-status`](https://docs.nuvei.com/api/v2/main/docs/order/get-orders-status) | planned |  |
-| [`order/patch-order`](https://docs.nuvei.com/api/v2/main/docs/order/patch-order) | planned |  |
-| [`order/post-order`](https://docs.nuvei.com/api/v2/main/docs/order/post-order) | planned |  |
-| [`payment/post-payment-payment-id-refund`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-refund) | planned |  |
-| [`payment/post-payment-payment-id-refund-refund-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-refund-refund-id-void) | planned |  |
-| [`payment/post-payment-payment-id-refund-refund-id-void-void-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-refund-refund-id-void-void-id-void) | planned |  |
-| [`payment/post-payment-payment-id-settle`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-settle) | planned |  |
-| [`payment/post-payment-payment-id-settle-settle-id-refund`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-settle-settle-id-refund) | planned |  |
-| [`payment/post-payment-payment-id-settle-settle-id-refund-refund-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-settle-settle-id-refund-refund-id-void) | planned |  |
-| [`payment/post-payment-payment-id-settle-settle-id-refund-refund-id-void-void-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-settle-settle-id-refund-refund-id-void-void-id-void) | planned |  |
-| [`payment/post-payment-payment-id-settle-settle-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-settle-settle-id-void) | planned |  |
-| [`payment/post-payment-payment-id-settle-settle-id-void-void-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-settle-settle-id-void-void-id-void) | planned |  |
-| [`payment/post-payment-payment-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-void) | planned |  |
-| [`payment/post-payment-payment-id-void-void-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-void-void-id-void) | planned |  |
-| [`payment/post-payments`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payments) | planned |  |
-| [`payment/post-payments-challenge`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payments-challenge) | planned |  |
-| [`payment/post-payments-fingerprint`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payments-fingerprint) | planned |  |
-| [`payment/post-payout`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payout) | planned |  |
-| [`payment/post-refund`](https://docs.nuvei.com/api/v2/main/docs/payment/post-refund) | planned |  |
-| [`paypal/get-venmo-merchant-info`](https://docs.nuvei.com/api/v2/main/docs/paypal/get-venmo-merchant-info) | planned |  |
-| [`paze/get-paze-client-info`](https://docs.nuvei.com/api/v2/main/docs/paze/get-paze-client-info) | planned |  |
+| [`accounts/create-or-update-buyer`](https://docs.nuvei.com/api/v2/main/docs/accounts/create-or-update-buyer) | done |  |
+| [`accounts/create-payment-token`](https://docs.nuvei.com/api/v2/main/docs/accounts/create-payment-token) | done |  |
+| [`accounts/create-temporary-payment-token`](https://docs.nuvei.com/api/v2/main/docs/accounts/create-temporary-payment-token) | done |  |
+| [`accounts/post-account-captures`](https://docs.nuvei.com/api/v2/main/docs/accounts/post-account-captures) | done |  |
+| [`accounts/post-card-details`](https://docs.nuvei.com/api/v2/main/docs/accounts/post-card-details) | done |  |
+| [`accounts/read-buyer-details`](https://docs.nuvei.com/api/v2/main/docs/accounts/read-buyer-details) | done |  |
+| [`accounts/read-buyer-payment-token-details`](https://docs.nuvei.com/api/v2/main/docs/accounts/read-buyer-payment-token-details) | done |  |
+| [`accounts/read-buyer-payment-tokens`](https://docs.nuvei.com/api/v2/main/docs/accounts/read-buyer-payment-tokens) | done |  |
+| [`accounts/read-entity-payment-options`](https://docs.nuvei.com/api/v2/main/docs/accounts/read-entity-payment-options) | done |  |
+| [`accounts/read-payment-token`](https://docs.nuvei.com/api/v2/main/docs/accounts/read-payment-token) | done |  |
+| [`accounts/update-payment-token`](https://docs.nuvei.com/api/v2/main/docs/accounts/update-payment-token) | done |  |
+| [`applepay/get-merchant-domains`](https://docs.nuvei.com/api/v2/main/docs/applepay/get-merchant-domains) | done |  |
+| [`applepay/get-payment-session`](https://docs.nuvei.com/api/v2/main/docs/applepay/get-payment-session) | done |  |
+| [`applepay/register-domains`](https://docs.nuvei.com/api/v2/main/docs/applepay/register-domains) | done |  |
+| [`applepay/unregister-domains`](https://docs.nuvei.com/api/v2/main/docs/applepay/unregister-domains) | done |  |
+| [`balances/get-balances`](https://docs.nuvei.com/api/v2/main/docs/balances/get-balances) | done |  |
+| [`balances/get-closing-balances`](https://docs.nuvei.com/api/v2/main/docs/balances/get-closing-balances) | done |  |
+| [`currency/get-currency-rates`](https://docs.nuvei.com/api/v2/main/docs/currency/get-currency-rates) | done |  |
+| [`data/get-transaction-details`](https://docs.nuvei.com/api/v2/main/docs/data/get-transaction-details) | done |  |
+| [`data/get-transactions`](https://docs.nuvei.com/api/v2/main/docs/data/get-transactions) | done |  |
+| [`disputes/get-dispute-details`](https://docs.nuvei.com/api/v2/main/docs/disputes/get-dispute-details) | done |  |
+| [`disputes/get-disputes-list`](https://docs.nuvei.com/api/v2/main/docs/disputes/get-disputes-list) | done |  |
+| [`disputes/post-dispute-action`](https://docs.nuvei.com/api/v2/main/docs/disputes/post-dispute-action) | done |  |
+| [`disputes/post-files`](https://docs.nuvei.com/api/v2/main/docs/disputes/post-files) | done |  |
+| [`googlepay/get-domains`](https://docs.nuvei.com/api/v2/main/docs/googlepay/get-domains) | done |  |
+| [`googlepay/get-merchant-info`](https://docs.nuvei.com/api/v2/main/docs/googlepay/get-merchant-info) | done |  |
+| [`googlepay/register-domains`](https://docs.nuvei.com/api/v2/main/docs/googlepay/register-domains) | done |  |
+| [`googlepay/unregister-domains`](https://docs.nuvei.com/api/v2/main/docs/googlepay/unregister-domains) | done |  |
+| [`order/get-orders-status`](https://docs.nuvei.com/api/v2/main/docs/order/get-orders-status) | done | Beta. The reference does not say how the order is identified |
+| [`order/patch-order`](https://docs.nuvei.com/api/v2/main/docs/order/patch-order) | done | Beta. The reference does not say how the order is identified |
+| [`order/post-order`](https://docs.nuvei.com/api/v2/main/docs/order/post-order) | done |  |
+| [`payment/post-payment-payment-id-refund`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-refund) | done |  |
+| [`payment/post-payment-payment-id-refund-refund-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-refund-refund-id-void) | done |  |
+| [`payment/post-payment-payment-id-refund-refund-id-void-void-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-refund-refund-id-void-void-id-void) | done |  |
+| [`payment/post-payment-payment-id-settle`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-settle) | done |  |
+| [`payment/post-payment-payment-id-settle-settle-id-refund`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-settle-settle-id-refund) | done |  |
+| [`payment/post-payment-payment-id-settle-settle-id-refund-refund-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-settle-settle-id-refund-refund-id-void) | done |  |
+| [`payment/post-payment-payment-id-settle-settle-id-refund-refund-id-void-void-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-settle-settle-id-refund-refund-id-void-void-id-void) | done |  |
+| [`payment/post-payment-payment-id-settle-settle-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-settle-settle-id-void) | done |  |
+| [`payment/post-payment-payment-id-settle-settle-id-void-void-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-settle-settle-id-void-void-id-void) | done |  |
+| [`payment/post-payment-payment-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-void) | done |  |
+| [`payment/post-payment-payment-id-void-void-id-void`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payment-payment-id-void-void-id-void) | done |  |
+| [`payment/post-payments`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payments) | done |  |
+| [`payment/post-payments-challenge`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payments-challenge) | done |  |
+| [`payment/post-payments-fingerprint`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payments-fingerprint) | done |  |
+| [`payment/post-payout`](https://docs.nuvei.com/api/v2/main/docs/payment/post-payout) | done |  |
+| [`payment/post-refund`](https://docs.nuvei.com/api/v2/main/docs/payment/post-refund) | done |  |
+| [`paypal/get-venmo-merchant-info`](https://docs.nuvei.com/api/v2/main/docs/paypal/get-venmo-merchant-info) | done |  |
+| [`paze/get-paze-client-info`](https://docs.nuvei.com/api/v2/main/docs/paze/get-paze-client-info) | done |  |
 
 ## Guides
 
@@ -207,56 +207,56 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | [additional-links/release-notes/2023-2](https://docs.nuvei.com/documentation/additional-links/release-notes/2023-2/) | out of scope: overview or reference text with nothing to implement |  |
 | [additional-links/release-notes/2024-2](https://docs.nuvei.com/documentation/additional-links/release-notes/2024-2/) | out of scope: overview or reference text with nothing to implement |  |
 | [additional-links/release-notes/2025-2](https://docs.nuvei.com/documentation/additional-links/release-notes/2025-2/) | out of scope: overview or reference text with nothing to implement |  |
-| [additional-links/rest-2-0](https://docs.nuvei.com/documentation/additional-links/rest-2-0/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/api-reference-2](https://docs.nuvei.com/documentation/additional-links/rest-2-0/api-reference-2/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/apms](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/apms/ach](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/ach/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/apms/apm-input-parameters](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/apm-input-parameters/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/apms/digital-wallets](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/apms/digital-wallets/apple-pay](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/apple-pay/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/apms/digital-wallets/apple-pay/domain-registration-for-apple-pay](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/apple-pay/domain-registration-for-apple-pay/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/apms/digital-wallets/google-pay](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/google-pay/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/apms/digital-wallets/google-pay/domain-registration](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/google-pay/domain-registration/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/apms/digital-wallets/paze-2](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/paze-2/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/apms/paypal](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/paypal/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/apms/skrill-2](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/skrill-2/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/apms/sofort](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/sofort/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/authentication](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/authentication/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/buyer-management](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/buyer-management/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations/3d-secure](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-functions](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-functions/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-functions/3ds-authentication-challenge](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-functions/3ds-authentication-challenge/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-functions/3ds-fingerprinting](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-functions/3ds-fingerprinting/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/3ds-responses](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/3ds-responses/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/3ds-server-to-server](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/3ds-server-to-server/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/challenges-and-exemptions](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/challenges-and-exemptions/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations/card-on-file](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/card-on-file/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations/cardholder-name-verification-ani](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/cardholder-name-verification-ani/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations/merchant-initiated-transactions](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/merchant-initiated-transactions/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations/non-3d-secure](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/non-3d-secure/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/card-flows-operations/zero-authorization](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/zero-authorization/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/dispute-management](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/dispute-management/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/financial-operations](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/financial-operations/account-funding-transactions](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/account-funding-transactions/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/financial-operations/auth-and-settle](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/auth-and-settle/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/financial-operations/currency-conversion](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/currency-conversion/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/financial-operations/currency-conversion/multiple-currency-pricing-mcp](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/currency-conversion/multiple-currency-pricing-mcp/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/financial-operations/payout](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/payout/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/financial-operations/refund](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/refund/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/financial-operations/void](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/void/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/idempotency-support](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/idempotency-support/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/payment-tokens](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/payment-tokens/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/retrieving-pix-balances](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/retrieving-pix-balances/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/features/tokenization-in-rest-2-0-payments](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/tokenization-in-rest-2-0-payments/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/integration](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/integration/response-handling](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/response-handling/) | planned | REST 2.0 client |
+| [additional-links/rest-2-0](https://docs.nuvei.com/documentation/additional-links/rest-2-0/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/api-reference-2](https://docs.nuvei.com/documentation/additional-links/rest-2-0/api-reference-2/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/apms](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/apms/ach](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/ach/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/apms/apm-input-parameters](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/apm-input-parameters/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/apms/digital-wallets](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/apms/digital-wallets/apple-pay](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/apple-pay/) | done | `networkToken` in `payments.create` |
+| [additional-links/rest-2-0/apms/digital-wallets/apple-pay/domain-registration-for-apple-pay](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/apple-pay/domain-registration-for-apple-pay/) | done | `apple_pay.register_domains` |
+| [additional-links/rest-2-0/apms/digital-wallets/google-pay](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/google-pay/) | done | `networkToken` in `payments.create` |
+| [additional-links/rest-2-0/apms/digital-wallets/google-pay/domain-registration](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/google-pay/domain-registration/) | done | `google_pay.register_domains` |
+| [additional-links/rest-2-0/apms/digital-wallets/paze-2](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/digital-wallets/paze-2/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/apms/paypal](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/paypal/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/apms/skrill-2](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/skrill-2/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/apms/sofort](https://docs.nuvei.com/documentation/additional-links/rest-2-0/apms/sofort/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/authentication](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/authentication/) | done | `api_key` |
+| [additional-links/rest-2-0/features/buyer-management](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/buyer-management/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/card-flows-operations](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/card-flows-operations/3d-secure](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-functions](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-functions/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-functions/3ds-authentication-challenge](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-functions/3ds-authentication-challenge/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-functions/3ds-fingerprinting](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-functions/3ds-fingerprinting/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/3ds-responses](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/3ds-responses/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/3ds-server-to-server](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/3ds-server-to-server/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/challenges-and-exemptions](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/3d-secure/3ds-implementation/challenges-and-exemptions/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/card-flows-operations/card-on-file](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/card-on-file/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/card-flows-operations/cardholder-name-verification-ani](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/cardholder-name-verification-ani/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/card-flows-operations/merchant-initiated-transactions](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/merchant-initiated-transactions/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/card-flows-operations/non-3d-secure](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/non-3d-secure/) | done | `payments.create` |
+| [additional-links/rest-2-0/features/card-flows-operations/zero-authorization](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/card-flows-operations/zero-authorization/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/dispute-management](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/dispute-management/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/financial-operations](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/financial-operations/account-funding-transactions](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/account-funding-transactions/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/financial-operations/auth-and-settle](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/auth-and-settle/) | done | `payments.settle` |
+| [additional-links/rest-2-0/features/financial-operations/currency-conversion](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/currency-conversion/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/financial-operations/currency-conversion/multiple-currency-pricing-mcp](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/currency-conversion/multiple-currency-pricing-mcp/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/financial-operations/payout](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/payout/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/financial-operations/refund](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/refund/) | done | `payments.refund` and `refund_settle` |
+| [additional-links/rest-2-0/features/financial-operations/void](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/financial-operations/void/) | done | `payments.void` and the `void_` methods |
+| [additional-links/rest-2-0/features/idempotency-support](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/idempotency-support/) | done | `idempotency_key` |
+| [additional-links/rest-2-0/features/payment-tokens](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/payment-tokens/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/retrieving-pix-balances](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/retrieving-pix-balances/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/features/tokenization-in-rest-2-0-payments](https://docs.nuvei.com/documentation/additional-links/rest-2-0/features/tokenization-in-rest-2-0-payments/) | done | `paymentOption.store` |
+| [additional-links/rest-2-0/integration](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/) | planned | `nuvei.v2` has the endpoints; this guide is not fully checked |
+| [additional-links/rest-2-0/integration/response-handling](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/response-handling/) | done | `v2.get_status` and exceptions |
 | [additional-links/rest-2-0/integration/testing-apis-with-postman](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/testing-apis-with-postman/) | out of scope: overview or reference text with nothing to implement |  |
 | [additional-links/rest-2-0/integration/testing-cards](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/testing-cards/) | out of scope: overview or reference text with nothing to implement |  |
-| [additional-links/rest-2-0/integration/webhooks](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/webhooks/) | planned | REST 2.0 client |
-| [additional-links/rest-2-0/network-token-processing](https://docs.nuvei.com/documentation/additional-links/rest-2-0/network-token-processing/) | planned | REST 2.0 client |
+| [additional-links/rest-2-0/integration/webhooks](https://docs.nuvei.com/documentation/additional-links/rest-2-0/integration/webhooks/) | done | `v2.verify_webhook`. Beta |
+| [additional-links/rest-2-0/network-token-processing](https://docs.nuvei.com/documentation/additional-links/rest-2-0/network-token-processing/) | planned | Beta. The example sends `networkTokens`; the OpenAPI file and the SDK have `networkToken` |
 | [additional-links/simply-connect-2-0-2](https://docs.nuvei.com/documentation/additional-links/simply-connect-2-0-2/) | out of scope: browser or mobile SDK |  |
 | [additional-links/simply-connect-2-0-2/event-callbacks](https://docs.nuvei.com/documentation/additional-links/simply-connect-2-0-2/event-callbacks/) | out of scope: browser or mobile SDK |  |
 | [additional-links/simply-connect-2-0-2/features-and-functionality](https://docs.nuvei.com/documentation/additional-links/simply-connect-2-0-2/features-and-functionality/) | out of scope: browser or mobile SDK |  |
@@ -676,7 +676,7 @@ Taken from Nuvei's sitemaps and API references on 2026-12-27. Draft and retired 
 | Method | Status | Note |
 |---|---|---|
 | `dynamic3D` | done | Still served in the sandbox; no payment was made with it |
-| `getOrderDetails` | done | Works in the sandbox |
+| `getOrderDetails` | done |  |
 | `getSubscriptionPlans` | done | Deprecated: the sandbox answers HTTP 404 |
 | `paymentAPM` | done | Still served in the sandbox; no payment was made with it |
 | `paymentCC` | done | Still served in the sandbox; no payment was made with it |
