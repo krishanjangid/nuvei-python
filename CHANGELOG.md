@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Package metadata uses an SPDX licence expression, and the version is read from `nuvei/__init__.py` only
+- Python 3.14 is tested and listed as supported
+
 ## [1.0.2] - 2026-03-12
 
 ### Improved
