@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
+import random
+import time
 import uuid
 from collections.abc import Sequence
 from datetime import datetime, timezone
@@ -16,6 +19,7 @@ from .config import Environment, ServerConfig
 from .exceptions import (
     APIError,
     AuthenticationError,
+    ConfigurationError,
     ConnectError,
     DeclinedError,
     InvalidRequestError,
@@ -40,6 +44,7 @@ from .services.users import UserService
 
 _SOURCE_APPLICATION = "PYTHON_SDK"
 _BODY_EXCERPT_LENGTH = 500
+_DEFAULT_TIMEOUT = 30.0
 
 # https://docs.nuvei.com/documentation/integration/response-handling
 _ERRORS_BY_CODE: dict[int, type[APIError]] = {
@@ -85,6 +90,16 @@ def _invalid_response(response: httpx.Response, endpoint: str) -> InvalidRespons
     )
 
 
+def _is_temporary(error: TransportError) -> bool:
+    """Return whether a lookup that failed with *error* is worth sending again."""
+    status = getattr(error, "http_status", None)
+    return status is None or status >= 500
+
+
+def _retry_delay(attempt: int) -> float:
+    return random.uniform(0.5, 1.0) * 2.0 ** min(attempt, 3)
+
+
 def _err_code(body: dict[str, Any]) -> int:
     try:
         return int(body["errCode"])
@@ -112,19 +127,25 @@ class _ClientBase:
         *,
         algorithm: HashAlgorithm = "sha256",
         request_validation: bool = True,
-        timeout: float = 30.0,
+        timeout: float | httpx.Timeout | None = None,
         auto_inject_ip: bool = False,
         source_application: str | None = None,
         web_master_id: str | None = None,
         raise_on_decline: bool = False,
+        base_url: str | None = None,
+        max_retries: int = 0,
     ) -> None:
+        if isinstance(max_retries, bool) or not isinstance(max_retries, int) or max_retries < 0:
+            raise ConfigurationError("max_retries must be 0 or a positive whole number")
         self.merchant_id = str(merchant_id)
         self.merchant_site_id = str(merchant_site_id)
         self.merchant_secret_key = merchant_secret_key
-        self.server_config = ServerConfig(environment)
+        self.server_config = ServerConfig(environment, base_url=base_url)
         self.algorithm: HashAlgorithm = algorithm
         self.request_validation = request_validation
-        self.timeout = timeout
+        self.timeout = _DEFAULT_TIMEOUT if timeout is None else timeout
+        self._timeout_was_given = timeout is not None
+        self.max_retries = max_retries
         self.auto_inject_ip = auto_inject_ip
         self.source_application = source_application or _SOURCE_APPLICATION
         self.web_master_id = web_master_id or ""
@@ -186,9 +207,12 @@ class _ClientBase:
         if token:
             self._session_token = token
 
-    @staticmethod
-    def _build_request(http: httpx.Client | httpx.AsyncClient, url: str, data: dict[str, Any]) -> httpx.Request:
+    def _build_request(self, http: httpx.Client | httpx.AsyncClient, url: str, data: dict[str, Any]) -> httpx.Request:
+        if http.is_closed:
+            raise NuveiError("The client is closed")
         try:
+            if self._timeout_was_given:
+                return http.build_request("POST", url, json=data, timeout=self.timeout)
             return http.build_request("POST", url, json=data)
         except (TypeError, ValueError) as exc:
             raise ValidationError(f"Request data cannot be sent as JSON ({type(exc).__name__})") from exc
@@ -243,6 +267,17 @@ class _ClientBase:
             http_status=http_status,
         )
 
+    def _delay_before_retry(self, endpoint: Endpoint, error: TransportError, attempt: int) -> float | None:
+        """Return how long to wait before attempt *attempt* + 1, or *None* to give up.
+
+        Only lookups are repeated. A call that moves money or creates something never is.
+        """
+        if not endpoint.read_only or attempt >= self.max_retries or not _is_temporary(error):
+            return None
+        delay = _retry_delay(attempt)
+        logger.warning("Retrying %s in %.1fs (%s)", endpoint.name, delay, type(error).__name__)
+        return delay
+
     def _check_decline(self, endpoint: Endpoint, body: dict[str, Any]) -> dict[str, Any]:
         """Raise ``DeclinedError`` if asked to. A lookup that finds a decline did not itself fail."""
         status = body.get("transactionStatus")
@@ -268,9 +303,10 @@ class Nuvei(_ClientBase):
         session = client.get_session_token()
     """
 
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
+    def __init__(self, *args: Any, http_client: httpx.Client | None = None, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        self._http = httpx.Client(timeout=self.timeout)
+        self._owns_http = http_client is None
+        self._http = httpx.Client(timeout=self.timeout) if http_client is None else http_client
 
         self.authentication = AuthenticationService(self)
         self.payments = PaymentService(self)
@@ -296,7 +332,18 @@ class Nuvei(_ClientBase):
     # -- low-level request --
 
     def _send(self, endpoint: Endpoint, params: dict[str, Any]) -> dict[str, Any]:
-        return self._check_decline(endpoint, self.request(endpoint.name, self._prepare(endpoint, params)))
+        attempt = 0
+        while True:
+            # Built again each time: Nuvei can refuse a clientRequestId it has already seen.
+            data = self._prepare(endpoint, params)
+            try:
+                return self._check_decline(endpoint, self.request(endpoint.name, data))
+            except TransportError as exc:
+                delay = self._delay_before_retry(endpoint, exc, attempt)
+                if delay is None:
+                    raise
+            time.sleep(delay)
+            attempt += 1
 
     def request(self, endpoint: str, data: dict[str, Any]) -> dict[str, Any]:
         """POST *data* as JSON to the given *endpoint* and return the parsed response."""
@@ -304,7 +351,7 @@ class Nuvei(_ClientBase):
         logger.debug("POST %s", url)
         request = self._build_request(self._http, url, data)
         try:
-            resp = self._http.send(request)
+            resp = self._http.send(request, follow_redirects=False)
             resp.raise_for_status()
         except httpx.HTTPStatusError as exc:
             raise self._http_status_error(exc.response, endpoint) from exc
@@ -313,7 +360,9 @@ class Nuvei(_ClientBase):
         return self._read_body(resp, endpoint)
 
     def close(self) -> None:
-        self._http.close()
+        """Close the connection pool, unless it came from ``http_client``."""
+        if self._owns_http:
+            self._http.close()
 
     def __enter__(self) -> Nuvei:
         return self
@@ -342,9 +391,10 @@ class AsyncNuvei(_ClientBase):
         asyncio.run(main())
     """
 
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
+    def __init__(self, *args: Any, http_client: httpx.AsyncClient | None = None, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        self._http = httpx.AsyncClient(timeout=self.timeout)
+        self._owns_http = http_client is None
+        self._http = httpx.AsyncClient(timeout=self.timeout) if http_client is None else http_client
 
         self.authentication = AuthenticationService(self)
         self.payments = PaymentService(self)
@@ -366,14 +416,25 @@ class AsyncNuvei(_ClientBase):
         return await self.orders.open_order(**kwargs)
 
     async def _send(self, endpoint: Endpoint, params: dict[str, Any]) -> dict[str, Any]:
-        return self._check_decline(endpoint, await self.request(endpoint.name, self._prepare(endpoint, params)))
+        attempt = 0
+        while True:
+            # Built again each time: Nuvei can refuse a clientRequestId it has already seen.
+            data = self._prepare(endpoint, params)
+            try:
+                return self._check_decline(endpoint, await self.request(endpoint.name, data))
+            except TransportError as exc:
+                delay = self._delay_before_retry(endpoint, exc, attempt)
+                if delay is None:
+                    raise
+            await asyncio.sleep(delay)
+            attempt += 1
 
     async def request(self, endpoint: str, data: dict[str, Any]) -> dict[str, Any]:
         url = self.server_config.endpoint(endpoint)
         logger.debug("POST %s", url)
         request = self._build_request(self._http, url, data)
         try:
-            resp = await self._http.send(request)
+            resp = await self._http.send(request, follow_redirects=False)
             resp.raise_for_status()
         except httpx.HTTPStatusError as exc:
             raise self._http_status_error(exc.response, endpoint) from exc
@@ -382,7 +443,9 @@ class AsyncNuvei(_ClientBase):
         return self._read_body(resp, endpoint)
 
     async def close(self) -> None:
-        await self._http.aclose()
+        """Close the connection pool, unless it came from ``http_client``."""
+        if self._owns_http:
+            await self._http.aclose()
 
     async def __aenter__(self) -> AsyncNuvei:
         return self

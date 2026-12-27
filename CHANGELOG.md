@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - `ConnectError` (not sent) and `UnknownOutcomeError` (may have been processed), both kinds of `TransportError`
 - `ServerError` for an HTTP 5xx without a Nuvei error; it is both an `UnknownOutcomeError` and an `APIError`
 - `SessionExpiredError` and `InvalidRequestError`, both kinds of `APIError`, and `APIError.http_status`
+- `max_retries` on the client, for lookups only, and `http_client` and `base_url`; `timeout` also accepts `httpx.Timeout`
 - `is_approved(response)`, and `raise_on_decline=True` on the client, which raises `DeclinedError`
 - `ConfigurationError`, which is also a `ValueError`
 - Amounts and other request values can be `Decimal`; they are sent and signed as plain strings
@@ -34,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - `status: "ERROR"` raises `APIError` even when `errCode` is 0; it was returned as a success
 - `errCode` sent as text is converted to `int`
 - Invalid checksum, merchant ID and merchant site ID errors raise `AuthenticationError` on every call, not only `getSessionToken`
+- Using a closed client raises `NuveiError` instead of `RuntimeError`
 
 ### Deprecated
 
