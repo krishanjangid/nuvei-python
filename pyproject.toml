@@ -44,7 +44,7 @@ dev = [
 
 [project.urls]
 Homepage = "https://github.com/krishanjangid/nuvei-python"
-Documentation = "https://docs.nuvei.com"
+Documentation = "https://github.com/krishanjangid/nuvei-python#readme"
 Repository = "https://github.com/krishanjangid/nuvei-python"
 Changelog = "https://github.com/krishanjangid/nuvei-python/blob/main/CHANGELOG.md"
 
