@@ -67,7 +67,7 @@ jobs:
           python -m pip install -e ".[dev]"
 
       - name: Type check
-        run: python -m mypy nuvei
+        run: python -m mypy nuvei tests/typed_consumer.py
 
       - name: Coverage table is up to date
         run: python tools/coverage/generate.py --check

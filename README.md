@@ -31,7 +31,7 @@ A lightweight Python SDK for the **Nuvei REST API v1.0** and **v2.0 (Beta)** —
 - **Sync and async clients** — powered by `httpx`
 - **Automatic checksum calculation** — SHA-256 (default) or MD5
 - **Webhook/DMN verification** — validate `advanceResponseChecksum` on incoming notifications
-- **Type-annotated** — full type hints with `py.typed` marker (PEP 561)
+- **Type-annotated** — request and response types for both APIs, with a `py.typed` marker (PEP 561). See [Types](#types)
 - **Minimal dependencies** — only `httpx`
 
 ## Installation
@@ -606,7 +606,30 @@ client.payments.payment(
 )
 ```
 
-The SDK doesn't check field names, so a misspelled one goes to Nuvei as it is. It always calculates `checksum` itself. It fills in `merchantId`, `merchantSiteId`, `clientRequestId` and `timeStamp` unless you pass them.
+The SDK doesn't check field names when it runs, so a misspelled one goes to Nuvei as it is. [Types](#types) can catch that earlier. It always calculates `checksum` itself. It fills in `merchantId`, `merchantSiteId`, `clientRequestId` and `timeStamp` unless you pass them.
+
+### Types
+
+`nuvei.types` has a `TypedDict` for each REST 1.0 request and response, named after the endpoint and with Nuvei's own field names. Your editor completes the fields, and mypy or Pyright finds a misspelled one before it reaches Nuvei:
+
+```python
+from typing import cast
+
+from nuvei.types import PaymentRequest, PaymentResponse
+
+request: PaymentRequest = {
+    "sessionToken": session_token,
+    "amount": "10.00",
+    "currency": "USD",
+    "paymentOption": {"card": {"ccTempToken": temporary_token, "cardHolderName": "Jane Smith"}},
+}
+payment = cast(PaymentResponse, client.payments.payment(**request))
+print(payment["transactionId"])
+```
+
+The types are optional, and nothing is checked when your code runs. Methods still return a plain `dict[str, Any]`, so existing code doesn't change. Any field can be missing from an answer; use `.get()` for the ones you don't always receive. A field the types don't have yet can go next to them: `payment(**request, newField="x")`.
+
+The older `/paymentCC`, `/paymentAPM`, `/dynamic3D`, `/getOrderDetails` and `/getSubscriptionPlans` have no types, because Nuvei's reference no longer describes them.
 
 ---
 

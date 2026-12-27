@@ -48,3 +48,14 @@ If you can confirm one, please [open an issue](https://github.com/krishanjangid/
 | Is the category field `ChargebackStatusCategory` or `StatusCategory`? | The same guide uses both | `parse_dispute_event` reads both | One name could be dropped |
 | Which ID is `alertDetails.correlationId` in `/preDisputeDecision`? | The [pre-chargeback guide](https://docs.nuvei.com/documentation/features/financial-operations/pre-chargeback/) says "the identifier of the related Ethoca alert". Its example is a GUID, like `EventCorrelationId`; `EthocaId` is not one | Sends what you pass | The README would name the field |
 | Should a failed `/preDisputeDecision` raise? | The answer can be `status: SUCCESS` with `result.status: failure` and a list of errors | Returns the answer without raising | It would raise `APIError` |
+
+## Where the REST 1.0 reference and the sandbox disagree
+
+The SDK follows the sandbox here. The question for Nuvei is which one is right in production.
+
+| Question | What Nuvei's docs say | What the sandbox does | What would change |
+|---|---|---|---|
+| What are the keys of `numOfPMsRange` and `netDepositRange` in the withdrawal lookups? | `fromNumOfPMs` and `toNumOfPMs`, `fromNetDeposit` and `toNetDeposit` | Accepts a signature over `from` and `to` | The signed fields and the types |
+| Is the note on a withdrawal order `comment` or `comments`? | The [advanced reference](https://docs.nuvei.com/api/advanced/indexAdvanced.html) says `comments` for `/settleWithdrawalOrder` and `comment` elsewhere | Accepts a signature over `comment` | The signed field and the type |
+| Are `firstName` and `lastName` required in `/createUser`? | Required | Creates the user without them | They would be required in the type |
+| Are IDs such as `orderId`, `userId` and `userPaymentOptionId` text or numbers in answers? | Mostly text | Sends numbers from `/openOrder`, `/createUser` and `/getUserUPOs` | The types allow both, so one would be dropped |

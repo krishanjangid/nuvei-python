@@ -72,6 +72,7 @@ testpaths = ["tests"]
 [tool.coverage.run]
 source = ["nuvei"]
 branch = true
+omit = ["nuvei/types.py", "nuvei/v2/types/*"]
 
 [tool.coverage.report]
 show_missing = true
