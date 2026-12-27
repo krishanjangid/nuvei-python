@@ -676,7 +676,7 @@ Contributions are welcome! If you find a bug, have a feature request, or want to
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/my-feature`)
 3. Commit your changes and add tests
-4. Open a pull request
+4. Open a pull request with a title such as `fix: ...` or `feat: ...`. The title sets the next version and goes in the changelog
 
 For bugs or questions, [open an issue](https://github.com/krishanjangid/nuvei-python/issues).
 

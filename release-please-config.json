@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "python",
+  "bootstrap-sha": "a0cf5aefcc80f95f65488b371f6cc2ca23dfbb1b",
+  "draft": true,
+  "force-tag-creation": true,
+  "include-component-in-tag": false,
+  "pull-request-title-pattern": "chore: release ${version}",
+  "packages": {
+    ".": {
+      "package-name": "nuvei"
+    }
+  }
+}
