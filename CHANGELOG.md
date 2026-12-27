@@ -8,8 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Added
 
-- `nuvei.v2`: `NuveiV2` and `AsyncNuveiV2`, clients for Nuvei's REST 2.0 API (Beta) with all 49 published operations and typed requests and responses. Not yet run against Nuvei's sandbox
-- `APIError.code` and `DeclinedError.code` for REST 2.0 error codes, and `NuveiError.idempotency_key`
 - `InvalidResponseError`, a `TransportError` with `http_status` and `body_excerpt`
 - `payments.get_transaction_details`, `payments.p2p_payment`, `disputes.pre_dispute_decision`, and `google_pay` with `register_domains`, `unregister_domains` and `get_registered_domains`
 - `ConnectError` (not sent) and `UnknownOutcomeError` (may have been processed), both kinds of `TransportError`
