@@ -123,6 +123,8 @@ Access API endpoints through organized service namespaces:
 
 ### Not Covered Yet
 
+The main gaps are below. [docs/coverage.md](https://github.com/krishanjangid/nuvei-python/blob/main/docs/coverage.md) lists every method and page in Nuvei's documentation with its status.
+
 - `getTransactionDetails`, `p2pPayment`, `preDisputeDecision`
 - Google Pay domain registration and `googlePayMerchantInfoJwt`
 - The withdrawal API (`/ppp/api/withdrawal/`)
