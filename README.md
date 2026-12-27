@@ -626,7 +626,14 @@ client = Nuvei(
 
 ### Testing Webhooks Locally
 
-To receive real sandbox webhooks, open a tunnel to your machine with a tool such as `cloudflared` or `ngrok`, and use its address as `notificationUrl`. Nuvei can't reach `localhost`.
+Nuvei can't reach `localhost`. To receive real sandbox webhooks, open a tunnel to the port your app runs on, with either of these:
+
+| Tool | Command | Setup |
+|------|---------|-------|
+| [Cloudflare Quick Tunnels](https://try.cloudflare.com/) | `cloudflared tunnel --url http://localhost:8000` | Install `cloudflared`. No account needed |
+| [ngrok](https://ngrok.com/) | `ngrok http 8000` | Install `ngrok` and add the authtoken from your account |
+
+Use the `https://` address it prints, plus the path of your webhook handler, as `notificationUrl`. Use tunnels only for testing, with sandbox keys.
 
 To test your handler without Nuvei, sign a webhook yourself with a made-up secret and post it as a form:
 
